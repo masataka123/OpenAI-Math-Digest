@@ -30,10 +30,16 @@ html{scroll-padding-top:130px}
 @media(max-width:700px){.home-hero{grid-template-columns:1fr}.guide-home{display:grid;grid-template-columns:100px minmax(0,1fr);gap:0;align-items:start;margin-top:0}.guide-home .guide-portrait{margin:12px -8px 0 0;border-radius:8px}.guide-home .guide-portrait img{width:100px;height:126px;border-width:3px;object-position:center}.guide-home .guide-speech{padding:18px 17px 18px 20px}.guide-home .guide-speech:before{display:none}.reading-guide:not(.guide-home){align-items:flex-start;gap:13px;padding:15px}.reading-guide:not(.guide-home) img{width:70px;height:70px}.guide-speech p{font-size:1rem}.guide-speech a{font-size:.82rem}.ai-notice{width:calc(100% - 36px);font-size:11px}.home-hero .hero{padding-top:5px}.field-card{padding:22px}.brand{white-space:normal;font-size:1.1rem;line-height:1.4}.brand em{display:inline-block}.masthead .language-switch a{padding:7px 8px}.masthead .language-switch{font-size:11px}.masthead{padding:12px 0}.guide-home .guide-speech .eyebrow{font-size:.6rem}}
 @media(max-width:380px){.brand{max-width:135px;font-size:1rem}.guide-home{grid-template-columns:76px minmax(0,1fr)}.guide-home .guide-portrait img{width:76px;height:102px}.guide-home .guide-speech{padding:15px}.reading-guide:not(.guide-home){flex-direction:column}.reading-guide:not(.guide-home) img{width:92px;height:60px}}
 .masthead .edition-controls{display:flex;align-items:center;justify-self:end;gap:8px;min-width:0}
+.masthead .comics-switch{gap:8px}
 .masthead .comics-entry{display:flex;align-items:center;justify-content:center;min-height:44px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;color:var(--ink);white-space:nowrap;text-decoration:none;font:var(--font-meta)/1.4 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}
 .masthead .comics-entry:hover{text-decoration:underline}
-@media(max-width:800px){.masthead .edition-controls{grid-column:2;grid-row:1}}
-@media(max-width:380px){.normal-header{gap:8px}.normal-header .brand{grid-column:1 / -1;grid-row:1;max-width:none}.normal-header .main-nav{grid-column:1;grid-row:2}.normal-header .edition-controls{grid-column:2;grid-row:2}}
+@media(max-width:800px){
+ .normal-header{gap:8px}
+ .normal-header .edition-controls{display:contents}
+ .normal-header .main-nav{grid-column:1;grid-row:2}
+ .normal-header .comics-switch{grid-column:2;grid-row:2;justify-self:end}
+}
+@media(max-width:480px){.normal-header .comics-entry{padding-inline:7px;font-size:.75rem}}
 .family-header h1{text-wrap:balance}
 .citation-note{margin-top:42px;padding-top:24px;border-top:1px solid var(--line);max-width:900px}.citation-note h2{font-size:1.15rem;margin:0 0 12px}.citation-note p{font-size:1rem;line-height:1.85;margin:9px 0}.citation-note .small{font-size:12px}
 
