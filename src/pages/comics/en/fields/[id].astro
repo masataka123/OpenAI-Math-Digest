@@ -1,0 +1,10 @@
+---
+import ComicField from '../../../../components/ComicField.astro';
+import {activeEnglishComicFields} from '../../../../data/comics.mjs';
+
+export function getStaticPaths(){
+ return activeEnglishComicFields.map(field=>({params:{id:field.id},props:{field}}));
+}
+const {field}=Astro.props;
+---
+<ComicField lang="en" field={field}/>

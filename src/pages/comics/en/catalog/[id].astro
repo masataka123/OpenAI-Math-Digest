@@ -1,0 +1,15 @@
+---
+import ComicsLayout from '../../../../layouts/ComicsLayout.astro';
+import ComicPage from '../../../../components/ComicPage.astro';
+import {comicsForBuild, englishComicsForBuild} from '../../../../data/comics.mjs';
+
+export function getStaticPaths(){
+ return englishComicsForBuild.map(comic=>({params:{id:comic.catalogId},props:{comic}}));
+}
+const {comic}=Astro.props;
+const alternateUrl=comicsForBuild.some(entry=>entry.catalogId===comic.catalogId)
+ ? `${import.meta.env.BASE_URL}comics/catalog/${comic.catalogId}/` : undefined;
+---
+<ComicsLayout lang="en" title={`Catalog ${comic.catalogId} — ${comic.title.en}`} description={comic.scope} prototype={comic.status!=='published'}>
+ <ComicPage lang="en" comic={comic} alternateUrl={alternateUrl}/>
+</ComicsLayout>

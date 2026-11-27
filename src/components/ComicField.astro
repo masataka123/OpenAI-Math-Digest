@@ -1,0 +1,41 @@
+---
+import ComicsLayout from '../layouts/ComicsLayout.astro';
+import {officialOverview} from '../data/site.mjs';
+
+const {field,lang='ja'}=Astro.props;
+const english=lang==='en';
+const home=`${import.meta.env.BASE_URL}comics/${english?'en/':''}`;
+const fieldName=field.title[lang];
+const title=english?`${fieldName} comics`:`${fieldName}の漫画`;
+const description=english?`Browse ${fieldName} comics by official catalog number.`:`${fieldName}の漫画を、公式カタログ番号の順に掲載しています。`;
+const count=field.comics.length;
+const countLabel=english?`${count} ${count===1?'catalog':'catalogs'}`:`${count}カタログ`;
+const prototype=field.comics.some(comic=>comic.status!=='published');
+---
+<ComicsLayout lang={lang} title={title} description={description} pageKind="field" prototype={prototype}>
+ <nav class="breadcrumbs" aria-label={english?'Breadcrumb':'現在位置'}><a href={home}>{english?'English Comics':'漫画版・分野一覧'}</a><span aria-hidden="true">/</span><span aria-current="page">{fieldName}</span></nav>
+ <header class="family-header comic-field-intro">
+  <p class="eyebrow">COMICS · FIELD GUIDE</p><h1>{fieldName}</h1>
+  {!english&&<p class="official" lang="en">{field.title.en}</p>}
+  <p class="lede">{english?'Comics in this field are listed by official catalog number.':'この分野の漫画を、公式カタログ番号の順に掲載しています。'}</p>
+  <a href={`${field.officialOverview??officialOverview}#page=${field.page}`} target="_blank" rel="noopener noreferrer">{english?'Official catalog':'公式カタログ'} · p. {field.page} ↗</a>
+ </header>
+ <section class="comic-catalog-list" aria-labelledby="comic-catalog-heading">
+  <div class="section-head"><h2 id="comic-catalog-heading">{english?'Comics in this field':'この分野の漫画'}</h2><span class="small muted">{countLabel}</span></div>
+  {field.comics.map(comic=>{
+   const url=`${home}catalog/${comic.catalogId}/`;
+   const pages=comic.pages.length;
+   const pageLabel=english?`English comic · ${pages} ${pages===1?'page':'pages'}`:`日本語の漫画・${pages}枚`;
+   return <article class="catalog-row comic-catalog-row" data-comic-catalog={comic.catalogId}>
+    <a class="catalog-number" href={url} aria-label={english?`Catalog ${comic.catalogId} comic`:`カタログ${comic.catalogId}の漫画`}>{comic.catalogId}</a>
+    <div class="comic-catalog-intro">
+     <h3><a href={url}>{comic.title[lang]}</a></h3>
+     {!english&&<p class="official" lang="en">{comic.title.en}</p>}
+     <p class="comic-catalog-meta">{pageLabel}</p>
+     <a class="button primary" href={url}>{english?'Read the comic':'漫画を読む'} <span aria-hidden="true">→</span></a>
+    </div>
+   </article>;
+  })}
+ </section>
+ <nav class="comic-back-links" aria-label={english?'Comics navigation':'漫画版内の移動'}><a href={home}>{english?'← English Comics home':'← 漫画トップ・分野一覧へ'}</a></nav>
+</ComicsLayout>

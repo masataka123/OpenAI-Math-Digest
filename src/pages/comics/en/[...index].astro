@@ -1,0 +1,8 @@
+---
+import ComicsHome from '../../../components/ComicsHome.astro';
+import {englishComicsForBuild} from '../../../data/comics.mjs';
+export function getStaticPaths(){
+ return englishComicsForBuild.length ? [{params:{index:undefined}}] : [];
+}
+---
+<ComicsHome lang="en"/>

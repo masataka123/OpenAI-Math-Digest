@@ -92,6 +92,7 @@ async function releaseFixture(t){
  const root=await temporary(t),run='coordination/comics/runs/test',directory=path.join(root,run),dist='tmp/dist';await mkdir(path.join(root,dist,'comics'),{recursive:true});await mkdir(path.join(root,'src/data'),{recursive:true});
  await writeJSON(path.join(root,'src/data/comics.json'),[{catalogId:'071'}]);await writeJSON(path.join(root,'src/data/comic-catalogs.json'),{catalogs:[]});await writeFile(path.join(root,dist,'comics/index.html'),'checked page');
  const report={run,catalogIds:['071'],steps:{tests:{status:'passed'}},siteFingerprint:'current',manifestHash:'manifest',dist,htmlHashes:{'comics/':hash('checked page')},routes:[{route:'comics/',kind:'home'}],status:'ready'};await writeJSON(path.join(directory,'report.json'),report);
+ await writeJSON(path.join(directory,'manifest.json'),manifest);
  const calls=[],state={staged:[],commits:0,failPush:false,pushFailed:false};
  const gitCommand=async args=>{calls.push(args);const key=args.join(' ');
   if(key==='branch --show-current')return 'main';if(key==='diff --cached --name-only')return state.staged.join('\n');

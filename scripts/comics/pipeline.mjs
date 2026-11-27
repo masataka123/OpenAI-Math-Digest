@@ -10,26 +10,39 @@ export function runDirectory(root,name){
  if(!name)throw Error('Specify --run NAME (or the saved run directory).');
  return inside(root,name.includes('/')||path.isAbsolute(name)?name:'coordination/comics/runs/'+name);
 }
-export function validateManifest(manifest,index){
+export function comicDirectory(id,lang){
+ return `catalog-${id}${lang==='en'?'-en':''}`;
+}
+
+// The first English release can carry the reviewed comics templates and tooling.
+export function isComicSupportFile(file){
+ return /^(src\/(components\/Comics?(?:Home|Field|Page|Viewer)\.astro|layouts\/ComicsLayout\.astro|styles\/comics\.css|data\/comics\.mjs|pages\/comics\/(?:en\/)?(?:index\.astro|\[\.\.\.index\]\.astro|(?:fields|catalog)\/\[id\]\.astro))|scripts\/(?:comics-pipeline\.test\.mjs|comics\/(?:intake\.py|test_intake\.py|pipeline\.mjs|run\.mjs|release\.mjs|browser-review\.mjs|README\.md)))$/.test(file);
+}
+
+export function validateManifest(manifest,index,bibliography){
  if(manifest.version!==1||manifest.sourceCommit!==index.sourceCommit)throw Error('Manifest/source version mismatch');
+ if(!['ja','en'].includes(manifest.lang??'ja'))throw Error('Unknown comics language');
+ if(manifest.siteFiles&&(manifest.lang!=='en'||!Array.isArray(manifest.siteFiles)||manifest.siteFiles.some(file=>!isComicSupportFile(file))))throw Error('Invalid comics template or tooling path');
  if(!manifest.catalogs?.length)throw Error('Empty manifest');const ids=new Set();
  for(const entry of manifest.catalogs){
   const cat=index.catalogs.find(c=>c.id===entry.catalogId);if(!cat||ids.has(entry.catalogId))throw Error('Unknown/duplicate catalogue: '+entry.catalogId);ids.add(entry.catalogId);
   if(!entry.title?.ja?.trim()||!entry.title?.en?.trim()||entry.title.en.includes('\\'))throw Error('Confirm Japanese/English title: '+entry.catalogId);
   if(!entry.scope?.trim()||!entry.targetSourcePaths?.length)throw Error('Record the visible scope and target manuscripts: '+entry.catalogId);
-  if(entry.targetSourcePaths.some(p=>!cat.manuscripts.some(m=>m.path===p)))throw Error('Unknown target manuscript: '+entry.catalogId);
+  const sourceCatalog=manifest.lang==='en'?bibliography?.catalogs.find(c=>c.id===entry.catalogId):cat;
+  if(!sourceCatalog||entry.targetSourcePaths.some(p=>!sourceCatalog.manuscripts.some(m=>m.path===p)))throw Error('Unknown target manuscript: '+entry.catalogId);
   if(!/^v[1-9]\d*$/.test(entry.edition??'v1'))throw Error('Invalid image edition');
   if(!entry.pages?.length||entry.pages.some(p=>!p.input?.file||!/^([a-f0-9]{64})$/.test(p.sha256)||!(p.width>0&&p.height>0)))throw Error('Invalid input pages: '+entry.catalogId);
-  if(entry.supplement&&(entry.supplement.status!=='approved'||!entry.supplement.author?.trim()||!entry.supplement.text?.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(entry.supplement.receivedOn??'')))throw Error('Invalid author-provided supplement: '+entry.catalogId);
+  if(entry.supplement&&(manifest.lang==='en'||entry.supplement.status!=='approved'||!entry.supplement.author?.trim()||!entry.supplement.text?.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(entry.supplement.receivedOn??'')))throw Error('Invalid author-provided supplement: '+entry.catalogId);
  }
 }
-export async function plan(root,{run,inputs=[],catalogs=[],edition,prepend=false,source}){
+export async function plan(root,{run,inputs=[],catalogs=[],edition,prepend=false,source,lang='ja'}){
  const directory=runDirectory(root,run);if(await exists(path.join(directory,'manifest.json')))throw Error('Run already exists; resume it instead of replacing its manifest.');
  const env=await runtime(root),index=await catalogIndex(root,source),entries=await readJSON(path.join(root,'src/data/comics.json')),metadata=await readJSON(path.join(root,'src/data/comic-catalogs.json'));
  if(metadata.sourceCommit!==index.sourceCommit&&!source)throw Error('Comic metadata uses a different source commit');
  let inventory=[];
+ if(lang==='en'&&(prepend||!inputs.length||catalogs.length))throw Error('An English batch requires supplied English images');
  if(prepend&&(!inputs.length||catalogs.length))throw Error('--prepend requires supplied images for existing comics');
- if(inputs.length){await command(env.python,['scripts/comics/intake.py','inventory','--output',path.join(directory,'intake.json'),...(prepend?['--renumber']:[]),...inputs.flatMap(p=>['--input',path.resolve(p)])],{root});inventory=await readJSON(path.join(directory,'intake.json'));}
+ if(inputs.length){await command(env.python,['scripts/comics/intake.py','inventory','--lang',lang,'--output',path.join(directory,'intake.json'),...(prepend?['--renumber']:[]),...inputs.flatMap(p=>['--input',path.resolve(p)])],{root});inventory=await readJSON(path.join(directory,'intake.json'));}
  if(catalogs.length){if(inputs.length)throw Error('Use inputs or existing catalogue numbers, not both.');for(const n of catalogs){const e=entries.find(e=>e.catalogId===n);if(!e)throw Error('No registered comic: '+n);for(const [i,p] of e.pages.entries()){
    // Existing IMAGE_BUILD records preserve the source for every selected page.
    const first=i===0?e.original:e.originalPages?.[i];if(!first)throw Error('Missing original-page record for '+n+'/'+(i+1));
@@ -37,11 +50,16 @@ export async function plan(root,{run,inputs=[],catalogs=[],edition,prepend=false
   }}}
  if(!inventory.length)throw Error('Supply --input PNG/DIRECTORY/ZIP or --catalogs NNN,NNN');
  const normal=await import(pathToFileURL(path.join(root,'src/data/site.mjs')).href);
- const manifest={version:1,createdAt:new Date().toISOString(),sourceCommit:index.sourceCommit,...(source?{sourceDirectory:relative(root,inside(root,source))}:{}),catalogs:[]};
+ const manifest={version:1,createdAt:new Date().toISOString(),sourceCommit:index.sourceCommit,...(lang==='en'?{lang}:{}),...(source?{sourceDirectory:relative(root,inside(root,source))}:{}),catalogs:[]};
  for(const n of [...new Set(inventory.map(e=>e.catalogId))].sort()){
   const cat=index.catalogs.find(e=>e.id===n);if(!cat)throw Error('Unknown official number: '+n);
   const old=entries.find(e=>e.catalogId===n),known=metadata.catalogs.find(e=>e.id===n),normalCat=normal.catalogs.find(c=>c.id===n);
-  manifest.catalogs.push({catalogId:n,edition:edition??(old?.pages[0]?.png.match(/\/(v\d+)\//)?.[1]??'v1'),title:known?.title??{ja:normalCat?.title.ja??null,en:cat.titleNeedsReview?null:cat.title.en},scope:old?.scope??null,targetSourcePaths:old?.targetSourcePaths??(cat.manuscripts.length===1?[cat.manuscripts[0].path]:[]),pages:inventory.filter(e=>e.catalogId===n).sort((a,b)=>a.page-b.page).map(({input,sha256,width,height})=>({input,sha256,width,height}))});
+  if(lang==='en'&&(!old||!known))throw Error('Register the existing bibliography and Japanese comic first: '+n);
+  const current=lang==='en'?old.english:old;
+  const incoming=inventory.filter(e=>e.catalogId===n).sort((a,b)=>a.page-b.page);
+  const pages=incoming.map(({input,sha256,width,height,suppliedPage})=>({input,sha256,width,height,
+   ...(lang==='en'&&incoming.length===2?{label:suppliedPage===2?'General audience':'Specialist'}:{})}));
+  manifest.catalogs.push({catalogId:n,edition:edition??(current?.pages[0]?.png.match(/\/(v\d+)\//)?.[1]??'v1'),title:known?.title??{ja:normalCat?.title.ja??null,en:cat.titleNeedsReview?null:cat.title.en},scope:current?.scope??null,targetSourcePaths:old?.targetSourcePaths??(cat.manuscripts.length===1?[cat.manuscripts[0].path]:[]),pages});
   if(prepend){
    const entry=manifest.catalogs.at(-1);if(!old||old.pages.length!==1||entry.pages.length!==1)throw Error('--prepend currently requires one supplied image and one existing image per comic');
    entry.edition=edition??`v${Number(old.pages[0].png.match(/\/v(\d+)\//)?.[1]??1)+1}`;
@@ -55,14 +73,32 @@ export async function plan(root,{run,inputs=[],catalogs=[],edition,prepend=false
 
 export function registration(oldEntries,oldMetadata,manifest,index,images){
  const entries=structuredClone(oldEntries),metadata=structuredClone(oldMetadata),changed=[];
+ const english=manifest.lang==='en';
  for(const entry of manifest.catalogs){
   const existing=entries.find(e=>e.catalogId===entry.catalogId),official=index.catalogs.find(e=>e.id===entry.catalogId),edition=entry.edition??'v1';
   const known=metadata.catalogs.find(c=>c.id===entry.catalogId);if(known&&JSON.stringify(known.title)!==JSON.stringify(entry.title))throw Error('Existing title differs; make a separate explicit metadata edit.');
+  if(english&&(!existing||!known||JSON.stringify(existing.targetSourcePaths)!==JSON.stringify(entry.targetSourcePaths)))throw Error('English comics must use the existing target manuscripts: '+entry.catalogId);
   if(!known)metadata.catalogs.push({id:entry.catalogId,title:entry.title,manuscripts:official.manuscripts,...(index.sourceCommit!==metadata.sourceCommit?{sourceCommit:index.sourceCommit,sourceDate:index.sourceDate,...(official.subject?{subject:structuredClone(official.subject)}:{})}:{})});
+  const current=english?existing.english:existing;
   const pages=entry.pages.map((p,i)=>{const row=images.find(r=>r.catalogId===entry.catalogId&&r.page===i+1);if(!row)throw Error('Missing image result');const png=row.images.find(a=>a.path.endsWith('.png')&&a.path.startsWith('public/')),webp=row.images.find(a=>a.path.endsWith('.webp'));if(!png||png.dimensions[0]!==p.width||png.dimensions[1]!==p.height)throw Error('Input image dimensions changed');
-   if(p.reuse&&!existing?.pages.some(old=>old.png===p.reuse.png&&old.webp===p.reuse.webp))throw Error('Reused image is not a registered page');
-   return {id:`page-${String(i+1).padStart(3,'0')}`,width:p.width,height:p.height,...(webp?{webp:webp.path.slice(7)}:{}),png:png.path.slice(7),...(p.label?{label:p.label}:{}),alt:p.reuse?.alt??existing?.pages[i]?.alt??`カタログ${entry.catalogId}「${entry.title.ja}」を紹介する日本語の漫画`};});
+   if(p.reuse&&!current?.pages.some(old=>old.png===p.reuse.png&&old.webp===p.reuse.webp))throw Error('Reused image is not a registered page');
+   const alt=english?`${p.label?p.label+' edition of ':''}Catalog ${entry.catalogId}: ${entry.title.en}, an English comic.`:`カタログ${entry.catalogId}「${entry.title.ja}」を紹介する日本語の漫画`;
+   return {id:`page-${String(i+1).padStart(3,'0')}`,width:p.width,height:p.height,...(webp?{webp:webp.path.slice(7)}:{}),png:png.path.slice(7),...(p.label?{label:p.label}:{}),alt:p.reuse?.alt??current?.pages[i]?.alt??alt};});
   const originals=images.filter(r=>r.catalogId===entry.catalogId).sort((a,b)=>a.page-b.page).map(r=>({path:r.images[0].path,sha256:r.images[0].sha256}));
+  if(english){
+   const previousOriginals=current?.originalPages??(current?[current.original]:[]);
+   const sameImages=JSON.stringify(previousOriginals)===JSON.stringify(originals)&&
+    JSON.stringify(current?.pages.map(p=>[p.png,p.webp]))===JSON.stringify(pages.map(p=>[p.png,p.webp]));
+   const previous=Number(current?.pages[0]?.png.match(/\/v(\d+)\//)?.[1]??0);
+   if(current&&!sameImages&&Number(edition.slice(1))<=previous)throw Error('Changed English images need a new edition: '+entry.catalogId);
+   const variant={
+    status:'published',scope:entry.scope,
+    verificationNote:current?.verificationNote??'This AI-generated comic introduces claims made in the manuscripts. Consult the original papers for the precise statements and proofs.',
+    original:originals[0],...(originals.length>1?{originalPages:originals}:{}),pages,
+   };
+   if(JSON.stringify(current)!==JSON.stringify(variant)){existing.english=variant;changed.push(entry.catalogId);}
+   continue;
+  }
   if(existing){
    if(existing.original.sha256===originals[0].sha256&&JSON.stringify(existing.pages)===JSON.stringify(pages)){
     if(existing.scope!==entry.scope||JSON.stringify(existing.targetSourcePaths)!==JSON.stringify(entry.targetSourcePaths))throw Error('Existing scope differs; edit it explicitly outside an image-only replay.');
@@ -80,16 +116,34 @@ export function registration(oldEntries,oldMetadata,manifest,index,images){
 
 function nodes(n,p){return [...(p(n)?[n]:[]),...(n.children??[]).flatMap(c=>nodes(c,p))];}
 export async function inspectBuilt(root,directory,dist){
- const manifest=await readJSON(path.join(directory,'manifest.json'));const {comics,activeComicFields}=await import(pathToFileURL(path.join(root,'src/data/comics.mjs')).href+'?run='+Date.now());
- const targets=comics.filter(e=>manifest.catalogs.some(c=>c.catalogId===e.catalogId));const fields=activeComicFields.filter(f=>f.comics.some(c=>targets.some(t=>t.catalogId===c.catalogId)));
- const routes=[{route:'comics/',kind:'home',count:comics.length,fields:activeComicFields.length},...fields.map(f=>({route:`comics/fields/${f.id}/`,kind:'field',ids:f.comics.map(c=>c.catalogId)})),...targets.map(e=>({route:`comics/catalog/${e.catalogId}/`,kind:'catalog',catalogId:e.catalogId,pages:e.pages,supplement:e.supplement,targetUrls:e.targetPapers.map(p=>p.sourceUrl)}))];
+ const manifest=await readJSON(path.join(directory,'manifest.json'));
+ const site=await import(pathToFileURL(path.join(root,'src/data/comics.mjs')).href+'?run='+Date.now());
+ const english=manifest.lang==='en';
+ const home=english?'comics/en/':'comics/';
+ const comics=english?site.englishComicsForBuild:site.comics;
+ const activeFields=english?site.activeEnglishComicFields:site.activeComicFields;
+ const language=english?{lang:'en'}:{};
+ const targets=comics.filter(e=>manifest.catalogs.some(c=>c.catalogId===e.catalogId));
+ if(targets.length!==manifest.catalogs.length)throw Error('Missing catalog in the built edition');
+ if(english)targets.sort((a,b)=>a.catalogId.localeCompare(b.catalogId));
+ const fields=activeFields.filter(f=>f.comics.some(c=>targets.some(t=>t.catalogId===c.catalogId)));
+ const routes=[
+  ...(english?[{route:'comics/',kind:'entry',link:home}]:[]),
+  {route:home,kind:'home',count:comics.length,fields:activeFields.length,...language},
+  ...fields.map(f=>({route:`${home}fields/${f.id}/`,kind:'field',ids:f.comics.map(c=>c.catalogId),...language})),
+  ...targets.map(e=>({route:`${home}catalog/${e.catalogId}/`,kind:'catalog',catalogId:e.catalogId,pages:e.pages,supplement:e.supplement,targetUrls:e.targetPapers.map(p=>p.sourceUrl),...language})),
+ ];
  const htmlHashes={},checks=[];
  for(const route of routes){const file=inside(dist,route.route+'index.html'),raw=await readFile(file,'utf8'),tree=fromHtml(raw);htmlHashes[route.route]=hash(raw);const links=nodes(tree,n=>n.type==='element'&&n.tagName==='a').map(n=>n.properties.href);const issues=[];
   if(route.kind==='catalog'){
    if(route.targetUrls.some(url=>!links.includes(url)))issues.push('Missing target source');
-   const text=nodes(tree,n=>n.type==='text').map(n=>n.value).join('');if(route.supplement.status==='approved'){for(const p of route.supplement.text?.split('\n\n')??[])if(!text.includes(p))issues.push('Author text differs');}else if(!raw.includes('comic-pending'))issues.push('Missing author-pending status');
+   const text=nodes(tree,n=>n.type==='text').map(n=>n.value).join('');
+   if(route.supplement.status==='approved'){for(const p of route.supplement.text?.split('\n\n')??[])if(!text.includes(p))issues.push('Author text differs');}
+   else if(english){if(raw.includes('id="iwai-notes"'))issues.push('Unexpected author supplement');}
+   else if(!raw.includes('comic-pending'))issues.push('Missing author-pending status');
    for(const page of route.pages)for(const asset of [page.png,page.webp].filter(Boolean))if(!await exists(inside(dist,asset)))issues.push('Missing image: '+asset);
   }else if(route.kind==='field'){const actual=nodes(tree,n=>n.type==='element'&&n.properties.dataComicCatalog).map(n=>n.properties.dataComicCatalog);if(JSON.stringify(actual)!==JSON.stringify(route.ids))issues.push('Field order differs');}
+  else if(route.kind==='entry'&&!links.includes('/OpenAI-Math-Digest/'+route.link))issues.push('Missing English comics entry');
   if(issues.length)throw Error(route.route+': '+issues.join(', '));checks.push({route:route.route,ok:true});
  }
  return {routes,htmlHashes,checks};
@@ -102,7 +156,9 @@ async function saveReport(directory,report){
 }
 export async function prepare(root,{run}){return withLock(root,async()=>{
  const invocationStarted=new Date().toISOString(),invocationClock=performance.now();
- const directory=runDirectory(root,run),manifestFile=path.join(directory,'manifest.json'),manifest=await readJSON(manifestFile),index=await catalogIndex(root,manifest.sourceDirectory);validateManifest(manifest,index);
+ const directory=runDirectory(root,run),manifestFile=path.join(directory,'manifest.json'),manifest=await readJSON(manifestFile),index=await catalogIndex(root,manifest.sourceDirectory);
+ const bibliography=await readJSON(path.join(root,'src/data/comic-catalogs.json'));
+ validateManifest(manifest,index,bibliography);
  const env=await runtime(root),signature=hash(await readFile(manifestFile)),report=await exists(path.join(directory,'report.json'))?await readJSON(path.join(directory,'report.json')):{version:1,createdAt:new Date().toISOString(),run:relative(root,directory),catalogIds:manifest.catalogs.map(e=>e.catalogId),steps:{}};
  if(report.manifestHash&&report.manifestHash!==signature)throw Error('Manifest changed after preparation. Use a new run to preserve its previous evidence.');
  Object.assign(report,{manifestHash:signature,sourceFingerprint:index.sourceFingerprint,runtime:env,status:'preparing',error:null});
@@ -113,7 +169,7 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
   const currentEntries=await readJSON(path.join(root,'src/data/comics.json')),currentMeta=await readJSON(path.join(root,'src/data/comic-catalogs.json'));
   if(currentMeta.sourceCommit!==index.sourceCommit&&!manifest.sourceDirectory)throw Error('Registry/source commit mismatch');
   report.changedCatalogIds=[...new Set([...(report.changedCatalogIds??[]),...(report.steps.registration?.result?.changed??[])])];
-  const owned=file=>['src/data/comics.json','src/data/comic-catalogs.json'].includes(file)||manifest.catalogs.some(c=>file.startsWith(`public/images/comics/catalog-${c.catalogId}/`));
+  const owned=file=>['src/data/comics.json','src/data/comic-catalogs.json'].includes(file)||manifest.catalogs.some(c=>file.startsWith(`public/images/comics/${comicDirectory(c.catalogId,manifest.lang)}/`));
   const protectedBefore=await fingerprint(root,{exclude:owned});
   if(!await exists(path.join(directory,'baseline.json')))await writeJSON(path.join(directory,'baseline.json'),{entries:currentEntries,metadata:currentMeta,head:await git(root,['rev-parse','HEAD'])});
   const imagesFile=path.join(directory,'images.json');
@@ -145,7 +201,11 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
   for(const entry of manifest.catalogs)for(let i=0;i<entry.pages.length;i++){
    if(entry.pages[i].reuse)continue;
    const edition=entry.edition??'v1',name=i===0&&edition==='v1'?'IMAGE_BUILD.json':`IMAGE_BUILD-${edition}-page-${String(i+1).padStart(3,'0')}.json`;
-   report.managedFiles.push(`coordination/comics/catalog-${entry.catalogId}/${name}`);
+   report.managedFiles.push(`coordination/comics/${comicDirectory(entry.catalogId,manifest.lang)}/${name}`);
+  }
+  if(manifest.lang==='en'){
+   const japanese=items=>items.map(({english,...item})=>item);
+   if(JSON.stringify(japanese(baseline.entries))!==JSON.stringify(japanese(nowEntries)))throw Error('Japanese comic registry changed during English preparation');
   }
   if(baseline.entries.some(e=>!changed.includes(e.catalogId)&&JSON.stringify(e)!==JSON.stringify(nowEntries.find(n=>n.catalogId===e.catalogId))))throw Error('Unrelated comic/author supplement changed');
   if(baseline.metadata.catalogs.some(c=>JSON.stringify(c)!==JSON.stringify(nowMeta.catalogs.find(n=>n.id===c.id))))throw Error('Existing bibliography changed');

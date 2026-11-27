@@ -44,6 +44,17 @@ class IntakeTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate'):
             intake.inventory([str(image), str(image)])
 
+    def test_english_zip_orders_the_general_comic_first_even_if_supplied_last(self):
+        file = self.root / 'english.zip'
+        with zipfile.ZipFile(file, 'w') as archive:
+            archive.writestr('folder/Catalog_002_EN.png', self.png)
+            archive.writestr('folder/Catalog_004_EN.png', self.png)
+            archive.writestr('folder/Catalog_002_2_EN.png', self.png)
+            archive.writestr('folder/Catalog_002.png', self.png)
+        rows = intake.inventory([str(file)], lang='en')
+        self.assertEqual([(r['catalogId'], r['page'], r['suppliedPage']) for r in rows],
+                         [('002', 1, 2), ('002', 2, 1), ('004', 1, 1)])
+
     def test_jpeg_with_png_filename_is_recorded_but_other_formats_are_refused(self):
         image = self.root / 'Catalog_362.png'
         Image.new('RGB', (3, 4), (10, 50, 25)).save(image, format='JPEG')

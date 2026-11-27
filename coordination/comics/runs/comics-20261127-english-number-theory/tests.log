@@ -1,0 +1,426 @@
+TAP version 13
+# Subtest: nef route does not incorrectly require the separate volume branch
+ok 1 - nef route does not incorrectly require the separate volume branch
+  ---
+  duration_ms: 1.993708
+  ...
+# Subtest: the final claim requires both branches in prerequisite order
+ok 2 - the final claim requires both branches in prerequisite order
+  ---
+  duration_ms: 0.251709
+  ...
+# Subtest: unknown inputs and cyclic logical dependencies fail visibly
+ok 3 - unknown inputs and cyclic logical dependencies fail visibly
+  ---
+  duration_ms: 0.298542
+  ...
+# Subtest: bilingual entries and cited references stay connected
+ok 4 - bilingual entries and cited references stay connected
+  ---
+  duration_ms: 1.469958
+  ...
+# Subtest: 033 registers five papers in official order without moving the 034 source snapshot
+ok 5 - 033 registers five papers in official order without moving the 034 source snapshot
+  ---
+  duration_ms: 1.690917
+  ...
+# Subtest: retained connection records distinguish 12 inputs and one premise from alternatives
+ok 6 - retained connection records distinguish 12 inputs and one premise from alternatives
+  ---
+  duration_ms: 0.25225
+  ...
+# Subtest: 033 bilingual sections, 44 retained article figures and relative article links survive rendering
+ok 7 - 033 bilingual sections, 44 retained article figures and relative article links survive rendering
+  ---
+  duration_ms: 1491.765667
+  ...
+# Subtest: 033 guide uses the common inventory and retains each result-use record once
+ok 8 - 033 guide uses the common inventory and retains each result-use record once
+  ---
+  duration_ms: 0.827875
+  ...
+# Subtest: catalogue summaries cover the official inventory once, in order, in both languages
+ok 9 - catalogue summaries cover the official inventory once, in order, in both languages
+  ---
+  duration_ms: 2.105292
+  ...
+# Subtest: every connection resolves to a source, application and reading record
+ok 10 - every connection resolves to a source, application and reading record
+  ---
+  duration_ms: 1.11275
+  ...
+# Subtest: 063 uses its pinned single manuscript and preserves official field order
+ok 11 - 063 uses its pinned single manuscript and preserves official field order
+  ---
+  duration_ms: 1.91725
+  ...
+# Subtest: 063 overview, article and external-input records resolve to the same bilingual anchors and assets
+ok 12 - 063 overview, article and external-input records resolve to the same bilingual anchors and assets
+  ---
+  duration_ms: 628.290125
+  ...
+# Subtest: synthesis explains every recorded connection and covers all 14 papers in linked diagrams
+ok 13 - synthesis explains every recorded connection and covers all 14 papers in linked diagrams
+  ---
+  duration_ms: 5.684667
+  ...
+# Subtest: published overview diagrams have matching bilingual link targets with accessible labels
+ok 14 - published overview diagrams have matching bilingual link targets with accessible labels
+  ---
+  duration_ms: 13.932375
+  ...
+# Subtest: browser inspection requires an explicit three-digit catalogue
+ok 15 - browser inspection requires an explicit three-digit catalogue
+  ---
+  duration_ms: 1.773417
+  ...
+# Subtest: registered papers determine bilingual desktop/mobile coverage without fixed paper counts
+ok 16 - registered papers determine bilingual desktop/mobile coverage without fixed paper counts
+  ---
+  duration_ms: 22.607625
+  ...
+# Subtest: cached scan matches legacy links, Unicode anchors, SVG glyphs, assets and language switches
+ok 17 - cached scan matches legacy links, Unicode anchors, SVG glyphs, assets and language switches
+  ---
+  duration_ms: 207.360833
+  ...
+# Subtest: failure diagnostics and duplicate broken references are preserved
+ok 18 - failure diagnostics and duplicate broken references are preserved
+  ---
+  duration_ms: 16.850791
+  ...
+# Subtest: a second invocation detects removed anchors and deleted assets (no persistent cache)
+ok 19 - a second invocation detects removed anchors and deleted assets (no persistent cache)
+  ---
+  duration_ms: 9.6715
+  ...
+# Subtest: CLI used by GitHub Actions exits nonzero for a broken link
+ok 20 - CLI used by GitHub Actions exits nonzero for a broken link
+  ---
+  duration_ms: 1041.964958
+  ...
+# Subtest: author-key citations stay compact in both languages and TeX without changing legacy output
+ok 21 - author-key citations stay compact in both languages and TeX without changing legacy output
+  ---
+  duration_ms: 3.480792
+  ...
+# Subtest: printed page numbers are distinguished from PDF destinations
+ok 22 - printed page numbers are distinguished from PDF destinations
+  ---
+  duration_ms: 0.225625
+  ...
+# Subtest: ranges and unknown citations fail rather than silently produce plausible references
+ok 23 - ranges and unknown citations fail rather than silently produce plausible references
+  ---
+  duration_ms: 0.752791
+  ...
+# Subtest: managed citation markers preserve shared source-line and article structure
+ok 24 - managed citation markers preserve shared source-line and article structure
+  ---
+  duration_ms: 272.765625
+  ...
+# Subtest: every registered new catalogue uses checked citations and fresh diagram outputs
+ok 25 - every registered new catalogue uses checked citations and fresh diagram outputs
+  ---
+  duration_ms: 1458.789208
+  ...
+# Subtest: Japanese and English cite the same records and TeX shares their readable names
+ok 26 - Japanese and English cite the same records and TeX shares their readable names
+  ---
+  duration_ms: 1.494292
+  ...
+# Subtest: generated SVG links keep PDF page positions and the source sets declared on each diagram
+ok 27 - generated SVG links keep PDF page positions and the source sets declared on each diagram
+  ---
+  duration_ms: 3.553
+  ...
+# Subtest: publication registry discovery excludes unregistered drafts but explicit discovery retains them
+ok 28 - publication registry discovery excludes unregistered drafts but explicit discovery retains them
+  ---
+  duration_ms: 79.4595
+  ...
+# Subtest: subprocess reads preserve Japanese characters split across byte chunks
+ok 29 - subprocess reads preserve Japanese characters split across byte chunks
+  ---
+  duration_ms: 153.559333
+  ...
+# Subtest: official source cache checks blob hashes before reusing an index
+ok 30 - official source cache checks blob hashes before reusing an index
+  ---
+  duration_ms: 18.201167
+  ...
+# Subtest: registration is idempotent and retains approved author text exactly
+ok 31 - registration is idempotent and retains approved author text exactly
+  ---
+  duration_ms: 1.801583
+  ...
+# Subtest: new catalogue source editions never replace the registry base edition
+ok 32 - new catalogue source editions never replace the registry base edition
+  ---
+  duration_ms: 0.317666
+  ...
+# Subtest: registration can resume if the previous registry write preceded the bibliography write
+ok 33 - registration can resume if the previous registry write preceded the bibliography write
+  ---
+  duration_ms: 0.551916
+  ...
+# Subtest: explicitly supplied author notes update existing images idempotently
+ok 34 - explicitly supplied author notes update existing images idempotently
+  ---
+  duration_ms: 0.854167
+  ...
+# Subtest: changed image editions preserve supplements and require a new version
+ok 35 - changed image editions preserve supplements and require a new version
+  ---
+  duration_ms: 0.55375
+  ...
+# Subtest: a new first image preserves the old published image as second and keeps author notes
+ok 36 - a new first image preserves the old published image as second and keeps author notes
+  ---
+  duration_ms: 0.833792
+  ...
+# Subtest: unconfirmed scopes, invalid sources and duplicate catalogues stop before registration
+ok 37 - unconfirmed scopes, invalid sources and duplicate catalogues stop before registration
+  ---
+  duration_ms: 0.533
+  ...
+# Subtest: publication options cannot be smuggled through plan and outside registry edits are refused
+ok 38 - publication options cannot be smuggled through plan and outside registry edits are refused
+  ---
+  duration_ms: 0.341167
+  ...
+# Subtest: a concurrent run cannot acquire the same workspace lock
+ok 39 - a concurrent run cannot acquire the same workspace lock
+  ---
+  duration_ms: 9.482375
+  ...
+# Subtest: build fingerprints detect corrupted files even at the same path
+ok 40 - build fingerprints detect corrupted files even at the same path
+  ---
+  duration_ms: 6.06
+  ...
+# Subtest: no publication authorization means no git or network actions
+ok 41 - no publication authorization means no git or network actions
+  ---
+  duration_ms: 15.489334
+  ...
+# Subtest: publication dry run neither stages nor commits nor pushes
+ok 42 - publication dry run neither stages nor commits nor pushes
+  ---
+  duration_ms: 17.185459
+  ...
+# GitHub: completed/success
+# Subtest: publication resumes after a failed push without duplicating the content commit
+ok 43 - publication resumes after a failed push without duplicating the content commit
+  ---
+  duration_ms: 55.88525
+  ...
+# Subtest: public content mismatches fail and leave a failed verification record
+ok 44 - public content mismatches fail and leave a failed verification record
+  ---
+  duration_ms: 10.4995
+  ...
+# Subtest: all supplied comics work without any normal catalogue or article
+ok 45 - all supplied comics work without any normal catalogue or article
+  ---
+  duration_ms: 11.552958
+  ...
+# Subtest: new source editions retain old links and admit a new official catalogue number
+ok 46 - new source editions retain old links and admit a new official catalogue number
+  ---
+  duration_ms: 2.9065
+  ...
+# Subtest: official subject membership orders the supplied fields without adding omitted numbers
+ok 47 - official subject membership orders the supplied fields without adding omitted numbers
+  ---
+  duration_ms: 1.032042
+  ...
+# Subtest: only existing normal articles receive corresponding article links
+ok 48 - only existing normal articles receive corresponding article links
+  ---
+  duration_ms: 0.2605
+  ...
+# Subtest: unpublished comics are absent unless preview is explicitly enabled
+ok 49 - unpublished comics are absent unless preview is explicitly enabled
+  ---
+  duration_ms: 0.5625
+  ...
+# Subtest: registration supports ordered image arrays and prevents false author attribution
+ok 50 - registration supports ordered image arrays and prevents false author attribution
+  ---
+  duration_ms: 0.5175
+  ...
+# Subtest: broken catalogue, target-source, image path and duplicate registrations fail early
+ok 51 - broken catalogue, target-source, image path and duplicate registrations fail early
+  ---
+  duration_ms: 0.816625
+  ...
+# Subtest: a gamma-preserving PNG-only comic needs no WebP source
+ok 52 - a gamma-preserving PNG-only comic needs no WebP source
+  ---
+  duration_ms: 1.154875
+  ...
+# Subtest: an author supplement can be added without being required for other comics
+ok 53 - an author supplement can be added without being required for other comics
+  ---
+  duration_ms: 0.920209
+  ...
+# Subtest: all registered source and optimized image files exist
+ok 54 - all registered source and optimized image files exist
+  ---
+  duration_ms: 26.047791
+  ...
+# Subtest: new and revised catalogues have official inventories and bilingual guides for every owned article
+ok 55 - new and revised catalogues have official inventories and bilingual guides for every owned article
+  ---
+  duration_ms: 3456.036917
+  ...
+# Subtest: missing roles, reference lists, reading purposes and proof targets are rejected
+ok 56 - missing roles, reference lists, reading purposes and proof targets are rejected
+  ---
+  duration_ms: 1.612625
+  ...
+# Subtest: one-paper inventory retains all columns and rejects incomplete rows or wrong official order
+ok 57 - one-paper inventory retains all columns and rejects incomplete rows or wrong official order
+  ---
+  duration_ms: 0.443375
+  ...
+# Subtest: internal references are unprefixed; external references carry defined keys and readable names
+ok 58 - internal references are unprefixed; external references carry defined keys and readable names
+  ---
+  duration_ms: 0.378375
+  ...
+# Subtest: main-theorem proofs and the statements of proof targets cannot be omitted
+ok 59 - main-theorem proofs and the statements of proof targets cannot be omitted
+  ---
+  duration_ms: 1.154083
+  ...
+# Subtest: booklets internalize only the current catalogue and its papers, preserving cross-catalogue source links
+ok 60 - booklets internalize only the current catalogue and its papers, preserving cross-catalogue source links
+  ---
+  duration_ms: 13.198666
+  ...
+# Subtest: booklet print view retains every connection and removes controls and duplicate audit only
+ok 61 - booklet print view retains every connection and removes controls and duplicate audit only
+  ---
+  duration_ms: 3.7125
+  ...
+# Subtest: official-order table rows retain article anchors in print entries
+ok 62 - official-order table rows retain article anchors in print entries
+  ---
+  duration_ms: 1.326792
+  ...
+# Subtest: reruns preserve manual notes and old handoffs, while new failure is never marked approved
+ok 63 - reruns preserve manual notes and old handoffs, while new failure is never marked approved
+  ---
+  duration_ms: 45.858958
+  ...
+# Subtest: handoff retains the selected runtime and runnable retry without inventing model or human review approval
+ok 64 - handoff retains the selected runtime and runnable retry without inventing model or human review approval
+  ---
+  duration_ms: 7.285084
+  ...
+# Subtest: artifact summaries use selected bilingual edition and actual browser outcomes; absent evidence stays absent
+ok 65 - artifact summaries use selected bilingual edition and actual browser outcomes; absent evidence stays absent
+  ---
+  duration_ms: 76.149208
+  ...
+# Subtest: unexpected runner exception is timed and recorded as a failed step
+ok 66 - unexpected runner exception is timed and recorded as a failed step
+  ---
+  duration_ms: 0.742209
+  ...
+# Subtest: requires one explicit registered-format catalogue and rejects mistyped options
+ok 67 - requires one explicit registered-format catalogue and rejects mistyped options
+  ---
+  duration_ms: 2.959542
+  ...
+# Subtest: current PDF is reused without PDF rendering or a second build; browser inspection still runs
+ok 68 - current PDF is reused without PDF rendering or a second build; browser inspection still runs
+  ---
+  duration_ms: 7.984459
+  ...
+# Subtest: stale PDF generation, second build and final check always run sequentially
+ok 69 - stale PDF generation, second build and final check always run sequentially
+  ---
+  duration_ms: 10.520916
+  ...
+# Subtest: build and environment failures stop dependent work and record a retry command
+ok 70 - build and environment failures stop dependent work and record a retry command
+  ---
+  duration_ms: 4.250541
+  ...
+# Subtest: unexpected PDF check failures never trigger destructive regeneration, even with force
+ok 71 - unexpected PDF check failures never trigger destructive regeneration, even with force
+  ---
+  duration_ms: 5.645791
+  ...
+# Subtest: explicit regeneration runs when current, while link failures leave a failed report
+ok 72 - explicit regeneration runs when current, while link failures leave a failed report
+  ---
+  duration_ms: 1.11175
+  ...
+# Subtest: PDF runtime uses project venv/settings and respects explicit environment overrides
+ok 73 - PDF runtime uses project venv/settings and respects explicit environment overrides
+  ---
+  duration_ms: 31.462375
+  ...
+# Subtest: browser failure prevents approval and records the gallery location
+ok 74 - browser failure prevents approval and records the gallery location
+  ---
+  duration_ms: 1.674542
+  ...
+# Subtest: Schnell structure preserves mathematical statements and source links
+ok 75 - Schnell structure preserves mathematical statements and source links
+  ---
+  duration_ms: 68.4385
+  ...
+# Subtest: Japanese and English headings share section anchors
+ok 76 - Japanese and English headings share section anchors
+  ---
+  duration_ms: 29.890958
+  ...
+# Subtest: public article links remain local in previews and print editions
+ok 77 - public article links remain local in previews and print editions
+  ---
+  duration_ms: 6.314792
+  ...
+# Subtest: multiple inline TeX figures have unique IDs and intact citations
+ok 78 - multiple inline TeX figures have unique IDs and intact citations
+  ---
+  duration_ms: 4.468333
+  ...
+# Subtest: older introductions and both math syntaxes are retained
+ok 79 - older introductions and both math syntaxes are retained
+  ---
+  duration_ms: 40.447792
+  ...
+# Subtest: missing diagrams stop the build instead of publishing an empty figure
+ok 80 - missing diagrams stop the build instead of publishing an empty figure
+  ---
+  duration_ms: 5.229458
+  ...
+# Subtest: proof-overview navigation retains the result number from the heading
+ok 81 - proof-overview navigation retains the result number from the heading
+  ---
+  duration_ms: 1.517208
+  ...
+# Subtest: field, catalogue and manuscript references resolve without duplicate records
+ok 82 - field, catalogue and manuscript references resolve without duplicate records
+  ---
+  duration_ms: 0.912125
+  ...
+# Subtest: the first reading route connects both ways and supports shared catalogues
+ok 83 - the first reading route connects both ways and supports shared catalogues
+  ---
+  duration_ms: 0.261459
+  ...
+1..83
+# tests 83
+# suites 0
+# pass 83
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4181.211375

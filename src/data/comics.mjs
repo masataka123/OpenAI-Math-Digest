@@ -56,13 +56,40 @@ export const visibleComics = (items,preview=false) => items.filter(item => item.
   (preview && ['prototype','ready'].includes(item.status)));
 export const comicsForBuild = visibleComics(comics,process.env.COMICS_PREVIEW === '1');
 
+const englishComics = resolveComics(entries.filter(entry => entry.english).map(entry => ({
+  ...entry,
+  imageLanguage:'en',
+  status:entry.english.status,
+  scope:entry.english.scope,
+  verificationNote:entry.english.verificationNote,
+  original:entry.english.original,
+  pages:entry.english.pages,
+  editorialNote:null,
+  supplement:{status:'omitted',text:null},
+})));
+export const englishComicsForBuild = visibleComics(englishComics,process.env.COMICS_PREVIEW === '1');
+
 // Official membership and order come from the shared catalogue, while the
 // visible comics come only from this edition's registry and preview state.
 function ranges(ids){const groups=[];for(const id of ids){const last=groups.at(-1);if(last&&Number(id)===Number(last.at(-1))+1)last.push(id);else groups.push([id]);}return groups.map(g=>g.length===1?g[0]:`${g[0]}–${g.at(-1)}`).join(' / ');}
-export const comicFields = fields.map(field => {
- const subject=official.catalogs.map(c=>c.subject).filter(s=>s?.name===field.title.en).sort((a,b)=>a.sourceDate.localeCompare(b.sourceDate)).at(-1);
- const ids=subject?[...subject.ids,...field.officialIds.filter(id=>!subject.ids.includes(id)&&comicsForBuild.some(c=>c.catalogId===id))]:field.officialIds;
- return {...field,...(subject?{officialIds:ids,range:ranges(ids),page:subject.page,officialOverview:`https://raw.githubusercontent.com/openai/math/${subject.sourceCommit}/overview.pdf`}:{}),comics:ids.flatMap(id=>comicsForBuild.filter(comic=>comic.catalogId===id&&comic.fields.some(f=>f.id===field.id)))};
-});
+const visibleComicIds = new Set([...comicsForBuild,...englishComicsForBuild].map(comic=>comic.catalogId));
+function fieldsForComics(visible) {
+ const comicsById=new Map(visible.map(comic=>[comic.catalogId,comic]));
+ return fields.map(field=>{
+  const subject=official.catalogs.map(c=>c.subject).filter(s=>s?.name===field.title.en)
+   .sort((a,b)=>a.sourceDate.localeCompare(b.sourceDate)).at(-1);
+  const ids=subject
+   ? [...subject.ids,...field.officialIds.filter(id=>!subject.ids.includes(id)&&visibleComicIds.has(id))]
+   : field.officialIds;
+  const comics=ids.map(id=>comicsById.get(id)).filter(comic=>comic?.fields.some(f=>f.id===field.id));
+  return {...field,...(subject?{
+   officialIds:ids,range:ranges(ids),page:subject.page,
+   officialOverview:`https://raw.githubusercontent.com/openai/math/${subject.sourceCommit}/overview.pdf`,
+  }:{}),comics};
+ });
+}
+export const comicFields = fieldsForComics(comicsForBuild);
 export const activeComicFields = comicFields.filter(field => field.comics.length > 0);
+export const englishComicFields = fieldsForComics(englishComicsForBuild);
+export const activeEnglishComicFields = englishComicFields.filter(field=>field.comics.length>0);
 export const additionalComicSources=[...new Map(official.catalogs.filter(c=>c.sourceCommit&&c.sourceCommit!==official.sourceCommit).map(c=>[c.sourceCommit,{date:c.sourceDate,overview:`https://raw.githubusercontent.com/openai/math/${c.sourceCommit}/overview.pdf`}])).values()];

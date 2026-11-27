@@ -1,7 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {hash,readJSON,writeJSON,inside,relative,git,withLock} from './common.mjs';
-import {assertReady,runDirectory,saveReport} from './pipeline.mjs';
+import {assertReady,comicDirectory,isComicSupportFile,runDirectory,saveReport} from './pipeline.mjs';
 
 export function repository(remote){
  const match=remote.match(/^(?:https:\/\/github\.com\/|git@github\.com:)([\w.-]+\/[\w.-]+?)(?:\.git)?$/);
@@ -26,8 +26,8 @@ export async function verifyPublic(root,{run,base='https://masataka123.github.io
  if(proof.passed!==proof.checks)throw Error('Public verification failed; inspect public-checks.json.');return proof;
 }
 
-export function allowedBatchPath(file,ids,run,managedFiles=[]){
- return ['src/data/comics.json','src/data/comic-catalogs.json'].includes(file)||file.startsWith(run+'/')||(managedFiles.includes(file)&&ids.some(id=>['assets/comics/','public/images/comics/','coordination/comics/'].some(prefix=>file.startsWith(prefix+'catalog-'+id+'/'))));
+export function allowedBatchPath(file,ids,run,managedFiles=[],lang){
+ return ['src/data/comics.json','src/data/comic-catalogs.json'].includes(file)||file.startsWith(run+'/')||(managedFiles.includes(file)&&ids.some(id=>['assets/comics/','public/images/comics/','coordination/comics/'].some(prefix=>file.startsWith(prefix+comicDirectory(id,lang)+'/'))));
 }
 export function assertRegistryScope(before,after,ids,key){
  for(const entry of before)if(!ids.includes(entry[key])&&JSON.stringify(entry)!==JSON.stringify(after.find(e=>e[key]===entry[key])))throw Error('Unrelated registry edits would be published: '+entry[key]);
@@ -38,6 +38,7 @@ export async function publish(root,{run,authorized=false,dryRun=false,waitMs=900
  if(!authorized)throw Error('Publication needs the current user instruction; then pass --authorized explicitly.');
  return withLock(root,async()=>{
   const directory=runDirectory(root,run),report=await ready(root,directory),runPath=relative(root,directory);
+  const manifest=await readJSON(path.join(directory,'manifest.json'));
   const invocationClock=performance.now();
   try{
   if(await gitCommand(['branch','--show-current'])!=='main')throw Error('Publish from main after reviewing the target branch.');
@@ -54,10 +55,15 @@ export async function publish(root,{run,authorized=false,dryRun=false,waitMs=900
   if(staged.length&&(!report.release?.stagingFiles||staged.some(f=>!report.release.stagingFiles.includes(f))))throw Error('Existing staged changes must be preserved; resolve them before publishing this batch.');
   for(const file of ['src/data/comics.json','src/data/comic-catalogs.json']){
    const committed=JSON.parse(await gitCommand(['show','HEAD:'+file])),working=await readJSON(path.join(root,file));assertRegistryScope(Array.isArray(committed)?committed:committed.catalogs,Array.isArray(working)?working:working.catalogs,report.catalogIds,file.endsWith('/comics.json')?'catalogId':'id');
+   if(manifest.lang==='en'){
+    const japanese=items=>Array.isArray(items)?items.map(({english,...item})=>item):items;
+    if(JSON.stringify(japanese(committed))!==JSON.stringify(japanese(working)))throw Error('English publication cannot change Japanese comic records or bibliography');
+   }
   }
   const repo=repository(await gitCommand(['remote','get-url','origin']));
   const changed=(await gitCommand(['status','--porcelain','--untracked-files=all'])).split('\n').filter(Boolean).map(line=>line.slice(3));
-  const allowed=file=>allowedBatchPath(file,report.catalogIds,runPath,report.managedFiles);
+  const support=new Set(manifest.lang==='en'?(manifest.siteFiles??[]).filter(isComicSupportFile):[]);
+  const allowed=file=>allowedBatchPath(file,report.catalogIds,runPath,report.managedFiles,manifest.lang)||support.has(file);
   const files=changed.filter(allowed);
   const outside=changed.filter(file=>!allowed(file));
   if(dryRun)return {dryRun:true,repository:repo,files,untouchedChangeCount:outside.length,willCommit:files.some(file=>!file.startsWith(runPath+'/'))};
