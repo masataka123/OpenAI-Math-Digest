@@ -1,6 +1,7 @@
 ---
 import ComicsLayout from '../../layouts/ComicsLayout.astro';
 import CharacterIntro from '../../components/CharacterIntro.astro';
+import GuidePortrait from '../../components/GuidePortrait.astro';
 import {comicFields, activeComicFields, comicsForBuild, additionalComicSources} from '../../data/comics.mjs';
 import {officialOverview, overviewTitle} from '../../data/site.mjs';
 const base=import.meta.env.BASE_URL;
@@ -16,8 +17,8 @@ const prototype=!comicsForBuild.length||comicsForBuild.some(comic=>comic.status!
    <p class="creator-credit">制作者：<a href="https://masataka123.github.io/blog3/" rel="author">岩井 雅崇</a><span class="creator-affiliation">（大阪大学）</span></p>
   </div>
   <aside class="reading-guide guide-home" aria-label="漫画版の案内役">
-   <img src={`${base}images/guide-portrait.png`} width="446" height="520" alt="白と緑の大きな耳の案内役" loading="eager"/>
-   <div class="guide-speech"><p class="eyebrow">漫画から、原典へ。</p><p>分野を選ぶと、掲載中の漫画を探せます。画像はタップすると拡大して読めます。</p></div>
+   <GuidePortrait/>
+   <div class="guide-speech"><p class="eyebrow">漫画から、原典へ。</p><p>分野を選ぶと、掲載中の漫画を探せます。各カタログの漫画はタップすると拡大して読めます。</p></div>
   </aside>
  </div>
  <section id="fields" aria-labelledby="comic-fields-heading">

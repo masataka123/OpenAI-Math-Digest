@@ -1,0 +1,7 @@
+---
+const {lang='ja'}=Astro.props;
+const base=import.meta.env.BASE_URL;
+---
+<a class="guide-portrait" href={`${base}ja/character/`} hreflang="ja">
+ <img src={`${base}images/guide-portrait.png`} width="446" height="520" alt={lang==='en'?'Riefe’s character profile (in Japanese)':'リーフェの設定資料集'} loading="eager"/>
+</a>
