@@ -4,6 +4,7 @@ import '../styles/atlas.css';
 import '../styles/home.css';
 import '../styles/typography.css';
 import {catalogs} from '../data/site.mjs';
+import {comicsForBuild, englishComicsForBuild} from '../data/comics.mjs';
 import ReadingGuide from '../components/ReadingGuide.astro';
 import DiagramViewer from '../components/DiagramViewer.astro';
 const {lang='ja', title, otherPath='', description} = Astro.props;
@@ -11,6 +12,14 @@ const en=lang==='en', base=import.meta.env.BASE_URL;
 const canonical=new URL(Astro.url.pathname, Astro.site);
 const route=Astro.url.pathname;
 const guideKind=route.includes('/fields/')?'field':route.includes('/catalog/')?'catalog':route.includes('/papers/')?'paper':'home';
+const isPaper=guideKind==='paper';
+const comicEdition=en?englishComicsForBuild:comicsForBuild;
+const matchingComic=isPaper
+ ? comicEdition.find(comic=>comic.targetPapers.some(paper=>paper.normalPaperId===Astro.params.id))
+ : undefined;
+const comicLang=isPaper&&en&&englishComicsForBuild.length?'en':'ja';
+const comicsHome=`${base}comics/${comicLang==='en'?'en/':''}`;
+const comicsHref=matchingComic?`${comicsHome}catalog/${matchingComic.catalogId}/`:comicsHome;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -40,7 +49,7 @@ const guideKind=route.includes('/fields/')?'field':route.includes('/catalog/')?'
   <nav class="main-nav" aria-label={en?'Site navigation':'サイト案内'}><a href={`${base}${lang}/#fields`}>{en?'Fields':'分野一覧'}</a></nav>
   <div class="edition-controls">
    <nav class="language-switch" aria-label="日本語 / English">{['ja','en'].map(code=><a id={code!==lang?'language':undefined} class:list={{active:code===lang}} aria-current={code===lang?'page':undefined} href={code===lang?Astro.url.pathname:`${base}${otherPath}`} lang={code} hreflang={code}>{code==='ja'?'日本語':'English'}</a>)}</nav>
-   <a class="comics-entry" href={`${base}comics/`}>{en?'Comics':'漫画版'}</a>
+   <a class="comics-entry" href={comicsHref} hreflang={isPaper?comicLang:undefined} aria-label={matchingComic?(en?'Comics for this article':'この記事の漫画版を読む'):undefined}>{en?'Comics':'漫画版'}</a>
   </div>
  </header></div>
  <div class="ai-notice"><span class="ai-label">{en?'AI-GENERATED GUIDE':'AI生成の解説'}</span><p>{en?'This guide may contain errors or inaccurate explanations. Check important claims and proofs against the original papers.':'このサイトの解説はAIが生成しており、誤りや不正確な説明を含む可能性があります。重要な主張・証明は原論文でご確認ください。'}</p></div>
