@@ -14,6 +14,11 @@ const englishHome=`${japaneseHome}en/`;
 const home=english?englishHome:japaneseHome;
 const editionName=english?'English Comics':'漫画版';
 const fieldsLink=pageKind==='home'?'#fields':`${home}#fields`;
+const comicEditions=[
+ {href:japaneseHome, lang:'ja', label:'日本語漫画'},
+ ...(englishComicsForBuild.length||english?[{href:englishHome, lang:'en', label:'English Comics'}]:[]),
+];
+const desktopComicEditions=pageKind==='home'?comicEditions:comicEditions.filter(edition=>edition.lang===lang);
 ---
 <!doctype html>
 <html lang={lang} class="comics-document">
@@ -32,7 +37,7 @@ const fieldsLink=pageKind==='home'?'#fields':`${home}#fields`;
   <nav class="comics-editions" aria-label={english?'Site editions':'版を選ぶ'}>
    <a href={`${base}ja/`} lang="ja">日本語</a>
    <a href={`${base}en/`} lang="en">English</a>
-   <a href={home} class="active" aria-current={pageKind==='home'?'page':undefined}>{editionName}</a>
+   {desktopComicEditions.map(edition=><a href={edition.href} lang={edition.lang} hreflang={edition.lang} class:list={{active:edition.lang===lang}} aria-current={edition.lang===lang&&pageKind==='home'?'page':undefined}>{edition.label}</a>)}
   </nav>
   <details class="comics-mobile-menu">
    <summary>{english?'Menu':'メニュー'} <span aria-hidden="true">☰</span></summary>
@@ -40,10 +45,7 @@ const fieldsLink=pageKind==='home'?'#fields':`${home}#fields`;
     <a href={fieldsLink}>{english?'Browse comics':'分野一覧'}</a>
     <a href={`${base}ja/`} lang="ja">日本語</a>
     <a href={`${base}en/`} lang="en">English</a>
-    <a href={home} aria-current={pageKind==='home'?'page':undefined}>{english?'English Comics':'漫画版トップ'}</a>
-    {english
-      ? <a href={japaneseHome} lang="ja" hreflang="ja">日本語の漫画</a>
-      : englishComicsForBuild.length>0&&<a href={englishHome} lang="en" hreflang="en">English Comics</a>}
+    {comicEditions.map(edition=><a href={edition.href} lang={edition.lang} hreflang={edition.lang} aria-current={edition.lang===lang&&pageKind==='home'?'page':undefined}>{edition.label}</a>)}
    </nav>
   </details>
  </header></div>

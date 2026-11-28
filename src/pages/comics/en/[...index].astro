@@ -5,4 +5,10 @@ export function getStaticPaths(){
  return englishComicsForBuild.length ? [{params:{index:undefined}}] : [];
 }
 ---
-<ComicsHome lang="en"/>
+<ComicsHome lang="en">
+ <Fragment slot="about">
+  <p>This project started on a whim. I wanted to get a feel for what the theorems say and thought comics might make them easier to understand. Please take their accuracy with a grain of salt. I adapted the Japanese comics into English, and the translation can be awkward to read. I recommend the Japanese version.</p>
+  <p>To plan the panels, I had to understand the results first. That took more work than I expected. It felt like chairing a conference session, following the talk while thinking of questions for the Q&amp;A. Handing the job to ChatGPT only gets you so far. I looked carefully at the steps leading up to the main theorems. The proof sketches are rough, so feel free to read them casually. The further a topic is from my own field, the harder it is for me to explain why the theorem matters. AI can state definitions and theorems. Explaining why a result matters or what motivated it is much harder.</p>
+  <p>I used ChatGPT 6.1 Sol. Each comic took two to four hours to make. I struggled with the way the artwork got worse the more I revised it. AI also seems to struggle with things people can do easily. Even tiny corrections were surprisingly hard, so I left some small mistakes in place.</p>
+ </Fragment>
+</ComicsHome>

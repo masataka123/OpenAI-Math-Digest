@@ -63,7 +63,7 @@ const description=english
  <section id="about-comics" class="comic-about" aria-labelledby="about-comics-heading">
   <h2 id="about-comics-heading">{english?'About the comics':'漫画版について'}</h2>
   <div class="comic-about-body">
-   {english?<p>The comics give a visual introduction to selected results. They use examples to explain the main ideas, and some include a short proof sketch. The linked manuscripts give the precise statements and proofs.</p>:<slot name="about"/>}
+   <slot name="about"/>
   </div>
  </section>
 </ComicsLayout>
