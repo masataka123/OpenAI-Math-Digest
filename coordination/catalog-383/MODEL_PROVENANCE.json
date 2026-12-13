@@ -208,13 +208,14 @@
         "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
         "records": [
           "PREPARATION_REVIEW.md",
-          "RELEASE_CHECKLIST.md"
+          "RELEASE_CHECKLIST.md",
+          "STAGE3_COMPLETION.json"
         ]
       },
       {
         "worker": "visual383",
         "agent": "/root/visual383",
-        "role": "Desktop and mobile browser checks of the bilingual guide, three articles, reference pages and interactions",
+        "role": "Pre- and post-deployment desktop and mobile browser checks of the bilingual guide and all three articles, including reference comparisons before release",
         "requestedModel": "gpt-6.3-astra",
         "requestedReasoningEffort": "high",
         "actualModel": null,
@@ -235,7 +236,7 @@
         "actualReasoningEffort": null,
         "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
         "records": [
-          "RELEASE_CHECKLIST.md"
+          "review/live-stage3.json"
         ]
       },
       {
@@ -251,7 +252,8 @@
           "PREPARATION_REVIEW.md",
           "HANDOFF.md",
           "RELEASE_CHECKLIST.md",
-          "README.md"
+          "README.md",
+          "STAGE3_COMPLETION.json"
         ]
       },
       {

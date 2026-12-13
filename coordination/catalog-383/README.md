@@ -1,6 +1,6 @@
 # 383　Diophantine problems ／ ディオファントス問題
 
-**公開準備完了。** 2026-12-13 10:43 JST、[制作本部の品質判定](../../drafts/catalog-383/overview/status.md)で3篇と案内を受領した。[日本語冊子](../../public/pdf/catalog-383-ja.pdf)と[英語冊子](../../public/pdf/catalog-383-en.pdf)は[紙面点検済み](review/pdf-stage2.md)。第3段階の指示を受けて[実画面検査](review/browser-stage3.md)を完了した。[準備記録](PREPARATION_REVIEW.md)と[引継ぎ](HANDOFF.md)を参照。
+**公開確認済み。** [日本語版](https://masataka123.github.io/OpenAI-Math-Digest/ja/catalog/383/) ・ [英語版](https://masataka123.github.io/OpenAI-Math-Digest/en/catalog/383/) ・ [公開記録](STAGE3_COMPLETION.json)。 2026-12-13 10:43 JST、[制作本部の品質判定](../../drafts/catalog-383/overview/status.md)で3篇と案内を受領した。[日本語冊子](../../public/pdf/catalog-383-ja.pdf)と[英語冊子](../../public/pdf/catalog-383-en.pdf)は[紙面点検済み](review/pdf-stage2.md)。第3段階の指示を受けて[実画面検査](review/browser-stage3.md)を完了した。[準備記録](PREPARATION_REVIEW.md)と[引継ぎ](HANDOFF.md)を参照。
 
 制作セット1.4。2026-12-13 JST、`/Users/iwai/Desktop/GitHub/OpenAI-Math-Digest` の既存ブランチ `main`、起点 `8218e06fe5c1539b01022c7b38e28cc8fecda0cc`。開始時から別件の未追跡ファイルが多数ある。第1段階の成果物は `drafts/catalog-383/` と `coordination/catalog-383/`。第2段階でサイト登録、配布用の図、日英冊子と版情報を加えた。別件の変更は対象外。
 

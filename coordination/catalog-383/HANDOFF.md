@@ -1,8 +1,12 @@
 # カタログ383　公開と引継ぎ
 
+**2026-12-13 公開確認済み。** [日本語版](https://masataka123.github.io/OpenAI-Math-Digest/ja/catalog/383/) ・ [英語版](https://masataka123.github.io/OpenAI-Math-Digest/en/catalog/383/) ・ [公開結果](RELEASE_CHECKLIST.md#公開確認) ・ [版と検査範囲](STAGE3_COMPLETION.json)。
+
 ## 第3段階の再開
 
 2026-12-13 JST。「第3段階を再開して」の指示を受け、[担当5名](MODEL_PROVENANCE.json)で公開前検査を再開した。release383 が共有作業場の384を残して383の差分だけを分離。[独立ビルドと版照合の記録](PREPARATION_REVIEW.md)を参照。第2段階の対象に加え、[CatalogDraftArticle.astro](../../src/components/CatalogDraftArticle.astro) で01の日英のみ狭幅の行内式を修正した。両冊子は[第2段階の点検版と一致](review/pdf-stage3.md)。[実画面と指定見本の確認](review/browser-stage3.md)を終え、release383 が公開準備完了と判定。以後の公開・反映状況は[公開チェックリスト](RELEASE_CHECKLIST.md)を参照。
+
+公開に使ったのは `/tmp/OMD-383-hq` の `main`。[push 時の記録](../../tmp/383-stage3-release/pushing383.log)を参照。共有作業場は Git の `FETCH_HEAD` に書き込めず、公開直後の HEAD は `8218e06`。384を含む共有ファイルを保持した。共有作業場の `dist/` についても[01の日英を更新](../../tmp/383-stage3-release/local-refresh.json)し、383の案内・3記事は採用版に一致した。次回作業では公開先の履歴・手元の差分を照合し、すでに反映した383のファイルを重複して追加しない。
 
 ## 第2段階の引継ぎ（停止時点）
 

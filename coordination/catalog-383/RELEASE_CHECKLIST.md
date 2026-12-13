@@ -11,7 +11,7 @@
 - [x] 2026-12-13、stage2records が第2段階の本部を含む4担当の明示指定受理と実測値未取得を記録。各原稿と図を[受領版に照合](PREPARATION_REVIEW.md)した。
 - [x] 2026-12-13、docs383 が本部 release383、画面 visual383、配布物照合 live383、記録 docs383、追加の冊子照合 book383 の明示指定受理を記録。各実行の個別の実測値は未取得。
 - [x] 第2段階の停止時に残った[実画面の検査](review/browser-stage3.md)を再開後に完了。release383 が[公開準備完了と判定](PREPARATION_REVIEW.md)した。
-- [ ] 第3段階：現在の公開指示を確認し、対象変更の公開と反映確認を記録した。
+- [x] 第3段階：現在の公開指示を確認し、対象変更の公開と反映確認を記録した。
 
 ## 内容と成果物（記事担当・カタログ本部）
 
@@ -96,11 +96,13 @@ npm run catalog:prepare -- --catalog 383
 
 ## 公開（第3段階、release383・live383）
 
-- [ ] 公開する差分・最新Git状態を確認し、通常のcommit・pushで反映。他担当の成果物を消していない。
+2026-12-13 14:29 JST、本部が [383だけの変更を main に反映](../../tmp/383-stage3-release/pushing383.log)した。別件384と組み合わせた[ビルド](../../tmp/383-stage3-release/combined-final-build.log)、[引用](../../tmp/383-stage3-release/combined-final-citations.log)、[テスト](../../tmp/383-stage3-release/combined-final-tests.log)、[内部参照](../../tmp/383-stage3-release/combined-final-links.log)、[全冊照合](../../tmp/383-stage3-release/combined-final-pdf.log)も成功した。[両カタログの日英案内・記事](../../tmp/383-stage3-release/combined-proof.json)のうち383の8件は採用回のHTMLと一致した。
+
+- [x] 公開する差分・最新Git状態を確認し、通常のcommit・pushで反映。他担当の成果物を消していない。
 - [x] 同一版の内容・目視記録とPDFを照合して参照。公開だけを理由に再執筆・再生成・同じ記録の転記をしていない。変更した範囲は再検査した。
-- [ ] GitHub Actionsのbuild/deploy成功を確認。
-- [ ] 公開URLで日英カタログ・記事・画像・PDFが今回の版に更新されたことを確認。
-- [ ] 公開URL・commit・確認結果・残る数学的未確認を報告。
+- [x] GitHub Actionsのbuild/deploy成功を確認。
+- [x] 公開URLで日英カタログ・記事・画像・PDFが今回の版に更新されたことを確認。
+- [x] 公開URL・commit・確認結果・残る数学的未確認を報告。
 
 機械的検査の成功を全証明の独立検証や専門家査読済みと表現しない。
 
@@ -112,7 +114,7 @@ npm run catalog:prepare -- --catalog 383
 | 第1段階の受領・引継ぎ | hq・records | 内容編集済み | [機械検査](review/receipt.json) と [引継ぎ](SITE_HQ_HANDOFF.md) |
 | 組込み・日英PDF | site383・pdf383 | 組込み・冊子点検済み | [計測記録](review/pdf-geometry/README.md)・[紙面検査](review/pdf-stage2.md) |
 | 第2段階の公開前検査 | release383・visual383・docs383 | 公開準備完了 | [実行ごとの確認記録](PREPARATION_REVIEW.md)・[実画面](review/browser-stage3.md) |
-| 公開・反映確認 | release383・live383 | 公開準備完了 | 対象差分・Actions・公開先を確認 |
+| 公開・反映確認 | release383・live383 | 公開確認済み | [反映記録](STAGE3_COMPLETION.json)・[配布先の照合](review/live-stage3.json) |
 
 ## 制作セット1.4の必須形式（実画面・冊子の比較は第2段階）
 
@@ -140,3 +142,12 @@ npm run catalog:prepare -- --catalog 383
 - [x] 一覧・分類カード・図・接続表・説明文の重複を整理し、詳細は記事の該当節へ案内した。
 - [x] 「核心」「戦略」等の節も含め、独立して証明を説明する命題の主張が図前または参照先にある。
 - [x] 図や分類を省いても、確認した関係・原典・未確認範囲の記録と必要な導線を保持している。
+
+## 公開確認
+
+2026-12-13T14:40:14+09:00。release383 が383だけを [main に反映](https://github.com/masataka123/OpenAI-Math-Digest/commit/1025360c5d74ba3f6d64dc09b8a62e17942af768)し、[GitHub Actions](https://github.com/masataka123/OpenAI-Math-Digest/actions/runs/49071830664) の build・deploy 成功を確認。[実行記録](../../tmp/383-stage3-release/actions-1025360c5d74ba3f6d64dc09b8a62e17942af768.json) は14:29:06–14:36:04 JST（6分58秒）。
+
+- [日本語版](https://masataka123.github.io/OpenAI-Math-Digest/ja/catalog/383/) ・ [英語版](https://masataka123.github.io/OpenAI-Math-Digest/en/catalog/383/) ・ [日本語PDF](https://masataka123.github.io/OpenAI-Math-Digest/pdf/catalog-383-ja.pdf) ・ [英語PDF](https://masataka123.github.io/OpenAI-Math-Digest/pdf/catalog-383-en.pdf)
+- live383 が日英のトップ、数論分野、案内、3記事、両冊子、全SVGと配布用TeXの[計86件](review/live-stage3.json)を取得。すべてHTTP 200で、独立ビルドとバイト単位で一致。日英切替、アンカー、公式順と記事間の導線、両冊子への入口、原典のリンク先を照合した。
+- release383 が [公開先の導線](../../tmp/383-stage3-release/live-route.log)を日本語375px、英語1280pxで実際にたどった。トップから数論分野、383案内の全6ページがHTTP 200。画面幅と文書幅が一致し、MathJaxエラーなし。案内から3記事へのリンクと両冊子の応答（HTTP 200、application/pdf）を確認した。 visual383 は[公開後の実画面](review/browser-stage3.md)でも案内・3記事の全16条件を確認。375pxのホイール操作を記録した20画像が公開前と一致した。
+- 版と検査範囲は[公開記録](STAGE3_COMPLETION.json)を参照。[第1段階で明記した留保](SITE_HQ_HANDOFF.md)を維持した。外部文献への全件疎通、証明全体の独立検証、Lean・Comparatorの再実行は含まない。
