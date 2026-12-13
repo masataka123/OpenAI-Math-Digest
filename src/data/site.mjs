@@ -44,7 +44,9 @@ export const sourceCommit = 'adc7f1241b42e322a6451854ab7e4b4c146bf78a';
 export const sourceRoot = `https://github.com/openai/math/blob/${sourceCommit}`;
 export const officialCatalog = `${sourceRoot}/CONTENTS.md`;
 // Subject names and order follow overview.tex / overview.pdf at sourceCommit.
-export const officialOverview = `https://raw.githubusercontent.com/openai/math/${sourceCommit}/overview.pdf`;
+// GitHub previews the pinned edition. Page numbers stay in the link text.
+export const officialOverviewFor = commit => `https://github.com/openai/math/blob/${commit}/overview.pdf`;
+export const officialOverview = officialOverviewFor(sourceCommit);
 export const overviewTitle = 'OpenAI Research Catalog';
 const fieldTranslations = [
   {
@@ -150,7 +152,7 @@ export const fields = subjectSource.subjects.map((subject,index) => {
     description: text(`公式カタログ ${range}。`,`Official catalogue ${range}.`),
     officialIds: subject.ids, range, page: subject.page,
     ...(subject.sourceCommit ? {
-      officialOverview: `https://github.com/openai/math/blob/${subject.sourceCommit}/overview.pdf`,
+      officialOverview: officialOverviewFor(subject.sourceCommit),
       sourceDate: subject.sourceDate,
     } : {}),
   };

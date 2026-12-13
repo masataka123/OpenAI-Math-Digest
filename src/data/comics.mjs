@@ -1,6 +1,6 @@
 import entries from './comics.json' with {type:'json'};
 import official from './comic-catalogs.json' with {type:'json'};
-import {catalogs, fields, papers} from './site.mjs';
+import {catalogs, fields, papers, officialOverviewFor} from './site.mjs';
 
 // Official bibliography is independent of the usual editions' publication state.
 export function resolveComics(records, normalCatalogs=catalogs, normalPapers=papers, bibliography=official) {
@@ -84,7 +84,7 @@ function fieldsForComics(visible) {
   const comics=ids.map(id=>comicsById.get(id)).filter(comic=>comic?.fields.some(f=>f.id===field.id));
   return {...field,...(subject?{
    officialIds:ids,range:ranges(ids),page:subject.page,
-   officialOverview:`https://raw.githubusercontent.com/openai/math/${subject.sourceCommit}/overview.pdf`,
+   officialOverview:officialOverviewFor(subject.sourceCommit),
   }:{}),comics};
  });
 }
@@ -92,4 +92,4 @@ export const comicFields = fieldsForComics(comicsForBuild);
 export const activeComicFields = comicFields.filter(field => field.comics.length > 0);
 export const englishComicFields = fieldsForComics(englishComicsForBuild);
 export const activeEnglishComicFields = englishComicFields.filter(field=>field.comics.length>0);
-export const additionalComicSources=[...new Map(official.catalogs.filter(c=>c.sourceCommit&&c.sourceCommit!==official.sourceCommit).map(c=>[c.sourceCommit,{date:c.sourceDate,overview:`https://raw.githubusercontent.com/openai/math/${c.sourceCommit}/overview.pdf`}])).values()];
+export const additionalComicSources=[...new Map(official.catalogs.filter(c=>c.sourceCommit&&c.sourceCommit!==official.sourceCommit).map(c=>[c.sourceCommit,{date:c.sourceDate,overview:officialOverviewFor(c.sourceCommit)}])).values()];

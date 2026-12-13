@@ -77,5 +77,5 @@ const article=id=>base+lang+'/papers/'+id+'/';
    <li>{en?'All 14 PDF hashes match the recorded source snapshot. This page refers to the commit below, checked on 8 October 2026, and does not incorporate subsequent revisions. Expert review and formal verification have not been performed.':'全14PDFのハッシュが記録済みの参照版と一致することを確認しました。以下のcommitを2026年10月8日に参照しており、その後の改訂は反映していません。専門家査読・形式検証は未実施です。'}</li>
   </ul>
  </section>
- <p class="source-note"><a href={officialOverview+'#page=5'} target="_blank" rel="noopener noreferrer">OpenAI Research Catalog · 034 · p. 5 ↗</a><br/><a href={officialCatalog}>{en?'Official catalogue at the reference commit':'参照commitの公式カタログ'} ↗</a><br/><span class="small">CONTENTS.md: <span lang="en">{c.contentsTitle}</span></span><br/><span class="small muted">{en?'Source snapshot':'参照版'}: <code>{sourceCommit}</code></span></p>
+ <p class="source-note"><a href={officialOverview} target="_blank" rel="noopener noreferrer">OpenAI Research Catalog · 034 · p. 5 ↗</a><br/><a href={officialCatalog}>{en?'Official catalogue at the reference commit':'参照commitの公式カタログ'} ↗</a><br/><span class="small">CONTENTS.md: <span lang="en">{c.contentsTitle}</span></span><br/><span class="small muted">{en?'Source snapshot':'参照版'}: <code>{sourceCommit}</code></span></p>
 </Layout>
