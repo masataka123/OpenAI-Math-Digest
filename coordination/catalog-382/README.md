@@ -1,5 +1,7 @@
 # 382　Arithmetic tensor geometry, periods and transcendence
 
+**2026-12-13 公開確認済み。** [日本語版](https://masataka123.github.io/OpenAI-Math-Digest/ja/catalog/382/) ・ [英語版](https://masataka123.github.io/OpenAI-Math-Digest/en/catalog/382/) ・ [反映記録](STAGE3_COMPLETION.json)。以下は各段階の作業時点の記録。
+
 第1段階。2026年12月13日 JST、既存の main で開始。基点は 5773f3de4af986d37deb163b81206df1b2068db2。共有作業場には開始以前から他カタログの未追跡ファイルがある。対象を限定して取り扱う。
 
 [日本語の案内](../../drafts/catalog-382/overview/article.ja.md) ・ [English guide](../../drafts/catalog-382/overview/article.en.md) ・ [公式順表のデータ](../../drafts/catalog-382/overview/presentation.json) ・ [論文間の接続](../../drafts/catalog-382/overview/connections.json) ・ [第1段階の引継ぎ](SITE_HQ_HANDOFF.md)

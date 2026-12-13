@@ -1,5 +1,7 @@
 # カタログ382　第2段階の引継ぎ
 
+**2026-12-13 公開確認済み。** [日本語版](https://masataka123.github.io/OpenAI-Math-Digest/ja/catalog/382/) ・ [英語版](https://masataka123.github.io/OpenAI-Math-Digest/en/catalog/382/) ・ [反映記録](STAGE3_COMPLETION.json)。以下は各段階の作業時点の記録。
+
 2026-12-13 JST。サイト本部 hq。日英記事と冊子の公開準備を完了。ここで停止する。公開の指示はまだない。
 
 - [採用回の自動HANDOFF](../../tmp/catalog-preparation/382/2026-12-13T00-35-39.266Z-13153/HANDOFF.md) ・ [工程と版情報](../../tmp/catalog-preparation/382/2026-12-13T00-35-39.266Z-13153/report.json) ・ [画像一覧](../../tmp/catalog-preparation/382/2026-12-13T00-35-39.266Z-13153/browser/index.html)

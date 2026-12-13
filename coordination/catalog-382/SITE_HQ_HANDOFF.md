@@ -1,5 +1,7 @@
 # カタログ382のサイト組込み引継ぎ
 
+**2026-12-13 公開確認済み。** [日本語版](https://masataka123.github.io/OpenAI-Math-Digest/ja/catalog/382/) ・ [英語版](https://masataka123.github.io/OpenAI-Math-Digest/en/catalog/382/) ・ [反映記録](STAGE3_COMPLETION.json)。以下は各段階の作業時点の記録。
+
 2026-12-13 JST　制作セット1.4　カタログ本部 hq
 
 ## 作業場所と依頼範囲

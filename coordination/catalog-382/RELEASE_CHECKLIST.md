@@ -1,9 +1,9 @@
 # カタログ382 公開チェックリスト
 
-制作セット1.4。2026-12-13 JST、第2段階の公開準備を完了。公開指示待ち。
+制作セット1.4。2026-12-13 JST、第3段階の公開・反映確認を完了。
 
 - カタログ本部・サイト本部 hq、日英01・02の組版変更の別担当確認 b。
-- 8論文の multi。原典・記事ID・版・担当は [inventory.json](inventory.json)。第1段階の担当設定は [MODEL_PROVENANCE.json](MODEL_PROVENANCE.json)。382の全工程で gpt-6.3-astra / high を使う。
+- 8論文の multi。原典・記事ID・版・担当は [inventory.json](inventory.json)。各段階の担当設定は [MODEL_PROVENANCE.json](MODEL_PROVENANCE.json)。382の全工程で gpt-6.3-astra / high を使う。
 - 照合者、指摘への対応、個別記事・案内・証拠と次の操作は [SITE_HQ_HANDOFF.md](SITE_HQ_HANDOFF.md) と [受領検査](review/receipt.json) に集約した。第1段階の各チェックはこの版に対する担当別の点検記録に基づく。
 - 第2段階の全項目の証拠は [今回の目視記録](PREPARATION_REVIEW.md)、[最終照合](review/stage2-checks.json)、[実行引継ぎ](HANDOFF.md)。
 
@@ -12,7 +12,7 @@
 - [x] 本部の設定と全サブエージェントの起動引数を記録。全8本と案内で執筆者と点検者を分けた。
 - [x] 第1段階の内容、未確認事項、成果物、再開手順を記録。再開にはユーザーの指示が必要。
 - [x] 第2段階：日英サイト・PDFと必要な検査を完了。軽微な体裁調整を際限なく追加せず、公開準備の結果と再開手順を報告。標準運用では停止した。
-- [ ] 第3段階：現在の公開指示を確認し、対象変更の公開と反映確認を記録した。
+- [x] 第3段階：現在の公開指示を確認し、対象変更の公開と反映確認を記録した。
 
 ## 内容と成果物（記事担当・カタログ本部）
 
@@ -73,13 +73,13 @@ npm run catalog:prepare -- --catalog 382
 
 生成コマンドが成功しても目視確認の代わりにはならない。PDF未生成・表示未確認なら、その項目の担当と次の操作を記録し「公開準備完了」にしない。
 
-## 公開（第3段階、現時点では依頼範囲外）
+## 公開（第3段階、2026-12-13 に公開指示受領）
 
-- [ ] 公開する差分・最新Git状態を確認し、通常のcommit・pushで反映。他担当の成果物を消していない。
-- [ ] 同一版の内容・目視記録とPDFを照合して参照。公開だけを理由に再執筆・再生成・同じ記録の転記をしていない。変更した範囲は再検査した。
-- [ ] GitHub Actionsのbuild/deploy成功を確認。
-- [ ] 公開URLで日英カタログ・記事・画像・PDFが今回の版に更新されたことを確認。
-- [ ] 公開URL・commit・確認結果・残る数学的未確認を報告。
+- [x] 公開する差分・最新Git状態を確認し、通常のcommit・pushで反映。他担当の成果物を消していない。
+- [x] 同一版の内容・目視記録とPDFを照合して参照。公開だけを理由に再執筆・再生成・同じ記録の転記をしていない。変更した範囲は再検査した。
+- [x] GitHub Actionsのbuild/deploy成功を確認。
+- [x] 公開URLで日英カタログ・記事・画像・PDFが今回の版に更新されたことを確認。
+- [x] 公開URL・commit・確認結果・残る数学的未確認を報告。
 
 公開が未依頼ならこの節は「依頼範囲外」と明記し、公開前の作業まで完了させる。機械的検査の成功を全証明の独立検証や専門家査読済みと表現しない。
 
@@ -88,7 +88,7 @@ npm run catalog:prepare -- --catalog 382
 | 項目 | 担当 | 状態・理由 | 次の操作／証拠 |
 |---|---|---|---|
 | 組込みと日英PDF、実画面・紙面比較 | サイト本部 | 完了 | PREPARATION_REVIEW.md 最終回 |
-| 公開と反映確認 | サイト本部 | 公開指示待ち | 同手順6 |
+| 公開と反映確認 | サイト本部 | 完了 | STAGE3_COMPLETION.json |
 
 ## 制作セット1.4の必須形式
 
@@ -114,3 +114,12 @@ npm run catalog:prepare -- --catalog 382
 - [x] 一覧・分類カード・図・接続表・説明文の重複を整理し、詳細は記事の該当節へ案内した。
 - [x] 「核心」「戦略」等の節も含め、独立して証明を説明する命題の主張が図前または参照先にある。
 - [x] 図や分類を省いても、確認した関係・原典・未確認範囲の記録と必要な導線を保持している。
+
+## 公開確認
+
+2026-12-13T09:53:08+09:00 サイト本部 hq。ユーザーから第3段階の実行指示を受領。[公開コミット](https://github.com/masataka123/OpenAI-Math-Digest/commit/b71c9d1fb9c26b85ca2f4d982c5acd557474cdb2) と [Actions](https://github.com/masataka123/OpenAI-Math-Digest/actions/runs/49047471812) を確認した。公開前に共有ファイルの並行変更を切り分け、ステージした版だけでテスト・引用同期検査・静的ビルド・内部リンク・全冊子の照合を実施した。第2段階で確認した382の18ページと同じHTMLを生成した。
+
+- [日本語版](https://masataka123.github.io/OpenAI-Math-Digest/ja/catalog/382/) ・ [英語版](https://masataka123.github.io/OpenAI-Math-Digest/en/catalog/382/) ・ [日本語PDF](https://masataka123.github.io/OpenAI-Math-Digest/pdf/catalog-382-ja.pdf) ・ [英語PDF](https://masataka123.github.io/OpenAI-Math-Digest/pdf/catalog-382-en.pdf)
+- 公開先で両言語のトップ・数論・案内・全8記事の内容と導線を照合。日英冊子、全SVGと自己完結TeXを取得しハッシュを照合。ブラウザーでは1280px、375pxで案内の公式順、冊子への導線、記事遷移、図の拡大、言語切替を確認。[反映記録](STAGE3_COMPLETION.json) に対象版と検査範囲を保存した。
+- 原稿・紙面・数学的な確認範囲は [第1段階](SITE_HQ_HANDOFF.md)・[第2段階](PREPARATION_REVIEW.md) を参照。公表後の全外部文献の再検査やLeanの再実行は行っていない。
+- 2026-12-13T09:58:32+09:00 [後続の公式カタログリンク更新](https://github.com/masataka123/OpenAI-Math-Digest/actions/runs/49047586192) の反映後にも全172件を再照合した。両言語のトップはリンク更新後の版、残り170件は382の公開時の版とバイト単位で一致した。
