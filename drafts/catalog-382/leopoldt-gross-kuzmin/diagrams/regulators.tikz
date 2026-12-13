@@ -1,0 +1,5 @@
+\node[card] (c1) {\heading{01}{小行列式の非零性を戻す}{Pull back nonvanishing of minors}$\chi(p)=0,\qquad L(a)\mapsto\chi(a)$};
+\node[card] (c2) [below=18mm of c1] {\heading{02}{単数を埋め込みごとに測る}{Test units at individual embeddings}$\chi_\infty(\sigma u)=\log|j\sigma u|,\qquad\operatorname{rank}=r_1+r_2-1$};
+\flow{c1}{c2}{\Tx{単数では大域ノルムの項が消え、実対数の階数を使える。}{The norm term vanishes for units, so the real logarithm matrix gives the rank.}\\[3pt]\Cite{special}\quad \Cite{unit}};
+\node[result] (c3) [below=18mm of c2] {\heading{03}{別の特殊化で局所ノルムを測る}{Use a second specialization for local norms}$\pi_w\longmapsto f_wh_w(e_w-d/n),\qquad\operatorname{rank}=|S_p(F)|-1$};
+\flow{c2}{c3}{\Tx{今度は付値を中心化し、同じ素点の埋め込みを加える。}{Center the valuations and sum over embeddings inducing each place.}\\[3pt]\Cite{special}\quad \Cite{norm}};

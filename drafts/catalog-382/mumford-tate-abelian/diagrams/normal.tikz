@@ -1,0 +1,9 @@
+\node[card] (n1) {\heading{1}{正規化の失敗をテンソルで検出する}{Detect failure of normalization by a tensor}$\operatorname{Stab}_{\mathrm{Sp}}(\tau)=H,\qquad\Psi(z)=Z_z\tau,\quad d\Psi|_{T_x(H(\mathbb R)x)}\ne0$};
+\node[card,below=2.05cm of n1] (n2) {\heading{2}{レベルを上げて局所化の損失を抑える}{Increase the level to control localization costs}$|\Psi(y_i)-\Psi(y_j)|\ge c/m,\qquad m^C e^{-cn}=O(1)$};
+\flow{n1}{n2}{\Tx{強近似と短い交換子積で分離した中心を作る。}{Use strong approximation and short commutator words to separate centers.}\\[3pt]\Cite{strong}\quad \Cite{word}};
+\node[card,below=2.05cm of n2] (n3) {\heading{3}{ジェットを独立に指定する}{Prescribe jets independently}$d_D=\binom{D-1+N}{N},\qquad R_D=md_D,\qquad a_D\ne0$};
+\flow{n2}{n3}{\Tx{重複度の総和を次数で抑え、爆発上の消滅を使う。}{Bound total multiplicity by degree and apply vanishing on the blow-up.}\\[3pt]\Cite{energy}\quad \Cite{jets}};
+\node[card,below=2.05cm of n3] (n4) {\heading{4}{Taylor 多項式の階数を制限する}{Bound the rank of the Taylor approximation}$q\ge cm/(k+1)^C,\quad P=\lfloor\alpha q^{1/N}D\rfloor,\quad\mathrm{rank}\le qd_D/2$};
+\flow{n3}{n4}{\Tx{共通の標識変更を戻し、多数の共役点を一つの多重円板に入れる。}{Undo one change of marking and place many conjugates in one polydisk.}\\[3pt]\Cite{level}\quad \Cite{chart}};
+\node[result,below=2.05cm of n4] (n5) {\heading{5}{対数の冪で抑えられる高さと矛盾する}{Contradict the polylogarithmic height bound}$0\le C(k+1+n)-c\,m^{1/N}/(k+1)^C,\qquad k+n=O((\log m)^C)$};
+\flow{n4}{n5}{\Tx{少なくとも半数の誤差行を用い、積公式を適用する。}{Use at least half the block as error rows and apply the product formula.}\\[3pt]\Cite{local}\quad \Cite{product}};

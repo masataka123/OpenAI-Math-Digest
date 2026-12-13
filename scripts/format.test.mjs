@@ -11,6 +11,17 @@ import {validateGuide} from './lib/article-guides.mjs';
 const registry=loadCitations('drafts/catalog-063/citations.json'),guide=registry.articleGuides['generalized-mukai'];
 const article=fs.readFileSync('drafts/catalog-063/generalized-mukai/article.ja.md','utf8');
 
+test('a lettered theorem or appendix number must match its source in the main results',()=>{
+ for(const number of ['A','H.1']){
+  const copy=structuredClone(registry);
+  const loc=copy.citations[guide.mainResults[0]].locations[0];
+  loc.result=loc.result.replace('Theorem 1.1',`Theorem ${number}`);
+  const draft=article.replaceAll('Theorem 1.1',`Theorem ${number}`);
+  assert.doesNotThrow(()=>validateGuide(copy,guide,draft));
+  assert.throws(()=>validateGuide(copy,guide,draft.replace(`### Theorem ${number}`,'### Theorem Z')),/Main-result inventory/);
+ }
+});
+
 test('new and revised catalogues have official inventories and bilingual guides for every owned article',async()=>{
  for(const catalog of catalogs.filter(c=>c.id!=='034')){
   const data=JSON.parse(fs.readFileSync(`drafts/catalog-${catalog.id}/overview/presentation.json`));

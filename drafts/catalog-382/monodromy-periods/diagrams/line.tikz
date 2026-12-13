@@ -1,0 +1,5 @@
+\node[card] (n1) {\heading{1}{核に直線を仮定する}{Assume there is a kernel line}$0\ne v\in U_{\mathrm{dR}}(\overline{\mathbb Q}),\qquad e(c_U^{-1}v)=0$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{直線に指数を与える}{Give the line index $n$}$F^0=U_{\mathrm{dR}},\quad F^1=\cdots=F^n=\overline{\mathbb Q}v,\quad F^{n+1}=0$};
+\flow{n1}{n2}{\Tx{点上では横断性が自動的に成り立つ。}{Transversality is automatic at a point.}\\[2pt]\Cite{setup}\qquad \Cite{line}};
+\node[result,below=1.68cm of n2] (n3) {\heading{3}{大きい指数で矛盾する}{Reach a contradiction for large indices}$n=h(F')\le (3-\eta_0)a\dim U/(2\eta_0)$};
+\flow{n2}{n3}{\Tx{旗の定義体上でも移動が張るため、上界を適用できる。}{The translates still span over the field defining the flag.}\\[2pt]\Cite{mean}};

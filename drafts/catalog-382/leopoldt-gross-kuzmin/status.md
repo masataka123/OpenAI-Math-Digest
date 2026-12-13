@@ -1,0 +1,11 @@
+# 382 / leopoldt-gross-kuzmin / b（gpt-6.3-astra / high、今回指定、制作セット1.4）
+- 初稿開始 2026-12-13_09:00:46 JST、締切 10:00:46 JST
+- 状態　初稿引渡し。指定は本部の MODEL_PROVENANCE.json および WORKERS.md を参照。別担当 c の点検前。
+- 成果物　article.ja.md / article.en.md、sources.json、citations.json、diagrams/ の8組の日英 TeX・SVG・原本・ハッシュ。
+- 07 原稿表紙 2026-12-08、配布パス 2026-12-11、SHA-256 一致。§§2–3 の帰着、§§4–11 の二誤差評価と補間・圧縮の要所、§§12–15 の四指数、符号と付値、強い形、共通切断と先頭項を抽出照合。全ての近似定数・階数損失の再計算、標準的背景と引用先の証明、Lean 再実行は未実施。
+- 外部資料は coordination/catalog-382/source/external/ 内の OpenAI26i.pdf、CD14.pdf、DKV18-author.pdf を参照。DKV18.pdf は旧 arXiv 版で式番号とひねりの表記が異なるため、引用には 2018-08-21 の著者版を採用。著者版 p.4 脚注が全素点の積を書いている点については、原稿 pp.77–78 が逆指標成分に寄与する素点だけを取り直すことを確認。
+- 再生成　リポジトリ直下で node scripts/sync-citations.mjs --registry drafts/catalog-382/leopoldt-gross-kuzmin/citations.json の後に python3 drafts/catalog-382/leopoldt-gross-kuzmin/diagrams/render.py。XeLaTeX / xeCJK / Harano Aji / dvisvgm が必要。
+- 共通同期、--check --text-only、renderDraft による全主張・結論アンカー、MathJax 数式、日英の数式集合、図の原典リンク・生成ハッシュを確認。Sharp で全16点を描画し矢印と引用、数式の欠け・重なりなし。034 Schnell、033 Orbifold Iitaka、改訂063・051の構成を参照。実画面・公開コピー・冊子は第2段階。
+- 01 Theorem 1.1 → 07 Lemma 5.3 は直接入力。07 → 08 と 08 §1.3 の逆の帰結を区別。04 は複素版との比較。
+- 初稿終了 2026-12-13 09:10:13 JST（約10分）
+- 09:21 JST 別担当 c の内容点検後に日英 §2.3 を修正。§5.1 p. 23 の P は平面全体での通常の複素スペクトル汎関数の系全てについての上限であり、個々の系に斉次性を課さない。共通引用、数式、図ハッシュ、アンカーを確認。c が再照合済み。図は変更なし。

@@ -1,0 +1,26 @@
+\tikzset{broad/.style={card,text width=17.8cm,minimum height=1.7cm},cell/.style={card,text width=5.05cm,minimum height=2.05cm,inner xsep=8pt},memo/.style={reason,font=\fontsize{8.6}{11.5}\selectfont,text width=5.38cm,anchor=west}}
+\node[broad] (m) at (0,0) {\heading{03}{比較行列と2進 Galois 像を同じ Betti 座標で扱う}{Use the same Betti coordinates for comparison and the 2-adic image}
+$c_U:U_B\otimes\mathbb C\longrightarrow U_{\rm dR}\otimes\mathbb C,\quad\Gamma\subset\operatorname{GL}(U_B\otimes\mathbb Q_2)$};
+\node[cell] (a) at (-6.35,-5.15) {\heading{04}{平均ジェット次数}{Mean jet order}
+$h(F'_p)/q\le C d$};
+\node[cell] (b) at (0,-5.15) {\heading{05}{共役作用の降下}{Conjugation span}
+$S_{\mathbb Q_2}=\langle c_g:g\in\Gamma\rangle_{\mathbb Q_2}$};
+\node[cell] (c) at (6.35,-5.15) {\heading{06}{周期点での評価}{Period evaluation}
+$k[T_N]\hookrightarrow\mathbb C$};
+\node[cell,draw=green,fill=tint] (u) at (-6.35,-10.4) {\heading{04}{複素指数関数}{Complex exponential}
+$\operatorname{trdeg}_{\mathbb Q}\mathbb Q(z,e^z)\ge\mathrm{rk}_{\mathbb Q}z$};
+\node[cell,draw=green,fill=tint] (v) at (0,-10.4) {\heading{05}{全素数での比較}{Every prime}
+$G_\ell=\operatorname{MT}(A)_{\mathbb Q_\ell}$};
+\node[cell,draw=green,fill=tint] (w) at (6.35,-10.4) {\heading{06}{独立性と基底}{Independence and basis}
+$\pi,\zeta(3),\zeta(5),\ldots$\\[3pt]\Tx{Hoffman 基底}{Hoffman basis}};
+\def\link#1#2#3#4#5#6#7{%
+\coordinate (x) at (#1.south -| #3,0);
+\coordinate (y) at (#2.north -| #3,0);
+\draw[edge] (x)--(y);
+\node[memo] at ($(x)!.5!(y)+(.26,0)$) {\Tx{#4}{#5}\\[5pt]#6\\[4pt]#7};}
+\link{m}{a}{-8.99}{横断的な旗の平均次数を抑える。}{Bound orders for a transverse flag.}{\Cite{brief-jet}}{\Cite{meanuse}}
+\link{m}{b}{-2.64}{基底の組の軌道を有理化する。}{Descend the orbit span of a basis.}{\Cite{brief-index}}{\Cite{conjuse}}
+\link{m}{c}{3.71}{トーサー全体で消滅させる。}{Extend vanishing to the torsor.}{\Cite{orbit}}{\Cite{periodtest}}
+\link{a}{u}{-8.99}{部分群を得て留数をとる。代数的端点には固定直線判定を使う。}{Take residues along the subgroup route. Use the fixed line test for algebraic endpoints.}{\Cite{brief-fixed}}{\Cite{brief-sub}}
+\link{b}{v}{-2.64}{正規化群の判定を用いて、降ろした群を比較する。}{Apply the normalizer criterion to compare the descended group.}{\Cite{normal}}{\Cite{brief-mt}}
+\link{c}{w}{3.71}{モチーフの基底と独立性を数値へ移す。}{Transfer the motivic basis and independence to numbers.}{\Cite{brief-zeta}}{\Cite{brief-basis}}

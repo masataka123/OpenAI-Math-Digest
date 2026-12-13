@@ -1,0 +1,5 @@
+\node[card] (c1) {\heading{01}{四つの値が代数的と仮定する}{Assume all four values are algebraic}$\log_p\exp_p(x_i y_j)=x_i y_j$};
+\node[card] (c2) [below=18mm of c1] {\heading{02}{行列式を恒等的に消す}{Obtain a determinant identity}$L_{11}L_{22}=L_{12}L_{21}$};
+\flow{c1}{c2}{\Tx{対数の有理基底を変数に置き換える。}{Replace a rational basis of logarithms by variables.}\\[3pt]\Cite{weak}};
+\node[result] (c3) [below=18mm of c2] {\heading{03}{独立性に反する}{Contradict independence}$L_{11}\mid L_{21}\ \Longrightarrow\ x_2/x_1\in\mathbb Q$};
+\flow{c2}{c3}{\Tx{第1行の一次式は互いに素である。}{The two first-row forms are coprime.}\\[3pt]\Cite{rankone}};

@@ -1,0 +1,24 @@
+\tikzset{broad/.style={card,text width=16.65cm,minimum height=1.8cm},box/.style={card,text width=7.45cm,minimum height=1.9cm},memo/.style={reason,text width=7.38cm,anchor=west}}
+\node[broad] (start) at (0,0) {\heading{01}{平面上で共有添字の重みを測る}{Measure the cost of sharing indices in the plane}
+$w(Y)=\sum_\nu\Delta(I_\nu)\log_2 d_\nu$};
+\node[box] (a) at (-4.6,-4.4) {\heading{02}{各素点で測定する}{Compare local measurements}
+$\sum_v n_v(\mathbb E P_v(T)-H(T))\ge 0$};
+\node[box] (b) at (4.6,-4.4) {\heading{07}{対数の関係を線形化する}{Reduce relations to linear ones}
+$L_i=\log_p\iota_p(\alpha_i),\quad\log_p p=0$};
+\node[box] (c) at (-4.6,-8.8) {\heading{03}{旗の比較と算術的近似}{Flags and arithmetic approximation}
+\Tx{旗には体積、標識には Kummer 理論を使う。}{Volumes for flags, Kummer theory for markings.}};
+\node[box] (d) at (4.6,-8.8) {\heading{08}{代数的端点の場合を除く}{Exclude algebraic endpoints}
+$\exists i:\ E(u_i)\notin\overline{\mathbb Q}$};
+\node[broad,draw=green,fill=tint] (end) at (0,-13.2) {\heading{08}{ジェットの同時実現と補間から階数を求める}{Recover the rank by realizing jets and interpolating}
+$\dim_{\mathbb C_p}\langle dE(z_i)/E(z_i)-dz_i\rangle=r(z)\le\operatorname{trdeg}_{\mathbb Q}\mathbb Q(z,Ez)$};
+\def\link#1#2#3#4#5#6#7{%
+\coordinate (x) at (#1.south -| #3,0);
+\coordinate (y) at (#2.north -| #3,0);
+\draw[edge] (x)--(y);
+\node[memo] at ($(x)!.5!(y)+(.32,0)$) {\Tx{#4}{#5}\\[4pt]#6\\[3pt]$\to$ #7};}
+\link{start}{a}{-8.47}{モジュラー平面から極小の汎関数を選ぶ。}{Choose a minimal functional on a modular plane.}{\Cite{brief-flat}}{\Cite{afe}}
+\link{start}{b}{.73}{トレースと丸めによる損失を抑える。}{Control the loss from the trace and rounding.}{\Cite{brief-tensor}}{\Cite{weakuse}}
+\link{a}{c}{-8.47}{局所上界と積不等式で体積を制御する。}{Control volumes by the product inequality.}{\Cite{brief-vol}}{\Cite{sim}}
+\link{b}{d}{.73}{指数値が全て代数的なら独立性が従う。}{Algebraic outputs would give independence.}{\Cite{brief-log}}{\Cite{weak-use}}
+\link{c}{end}{-8.47}{Kummer 移動で根の選択を制御する。}{Control the choice of roots by Kummer shifts.}{\Cite{brief-kummer}}{\Cite{kummer-use}}
+\link{d}{end}{.73}{極小関係での接触と補間を比較する。}{Compare contact and interpolation.}{\Cite{localtest}}{\Cite{finish}}

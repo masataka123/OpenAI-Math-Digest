@@ -1,0 +1,8 @@
+\node[card] (n0) {\heading{1}{共有添字の積を固定する}{Fix a product of diagonals}
+$Y^{\otimes n}=Z_n+G_n+L_n,\qquad \alpha_n+\beta_n\longrightarrow 0$};
+\node[card,below=1.70cm of n0] (n1) {\heading{2}{一コピー当たりの下界を得る}{Pass to the cost per copy}
+$\liminf_{n\to\infty}\mathcal P(Z_n)/n\ge w(Y)$};
+\node[result,below=1.70cm of n1] (n2) {\heading{3}{最大の項を取り出す}{Extract the largest block}
+$\max_j w(W_j)\ge\mathcal P(Z_n)-\Delta(S)\log_2 m_n\ge nw(Y)-o(n)$};
+\flow{n0}{n1}{\Tx{式 (1.1) を $n$ で割る。全成分数の対数は $n\log_2 D_Y$ となる。}{Divide (1.1) by $n$. The log entry count is $n\log_2 D_Y$.}\\[4pt]\Cite{main}};
+\flow{n1}{n2}{\Tx{直和から制限して和を作り、対数をとる前の加法性を使う。}{Restrict a direct sum to the sum and use additivity before taking logarithms.}\\[4pt]\Cite{cor}};

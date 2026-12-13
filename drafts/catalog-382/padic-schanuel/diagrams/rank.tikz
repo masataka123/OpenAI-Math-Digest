@@ -1,0 +1,9 @@
+\node[card] (c1) {\heading{01}{最小関係を選ぶ}{Choose a minimal relation}$\sum c_i\omega(u_i)=0,\quad \operatorname{trdeg}_{\mathbb Q}\mathbb Q(u,Eu)=n-1$};
+\node[card] (c2) [below=18mm of c1] {\heading{02}{形式像の直線を排除する}{Exclude lines with moving exponential coordinates}$y_1=E(u_1)\notin\overline{\mathbb Q},\quad A_x\cap\mathbb Q^n=0$};
+\flow{c1}{c2}{\Tx{対数の独立性から動く座標を選び、留数で整数方向を検出する。}{Use independent logarithms to find motion and residues to detect integral directions.}\\[3pt]\Cite{weak}\quad \Cite{locus}};
+\node[card] (c3) [below=18mm of c2] {\heading{03}{共通点で核の長さを下から抑える}{Bound the kernel length from below at the common point}$|K^\infty|\ge |J^\infty|-wC_0R^h$};
+\flow{c2}{c3}{\Tx{一様接触評価により各段の条件数を一段下げる。}{Uniform contact saves a power in the number of conditions at each level.}\\[3pt]\Cite{contact}\quad \Cite{kernel}};
+\node[card] (c4) [below=18mm of c3] {\heading{04}{弧上の定数項で上から抑える}{Bound the length from above via constants on an arc}$|K^\infty|\le\sum_\alpha|e_!K^\alpha|\le q(B+2(1-\eta)d-wR)$};
+\flow{c3}{c4}{\Tx{二つの展開を同時に実現し、短い桁区間ごとに補間する。}{Realize both expansions simultaneously and interpolate on short digit intervals.}\\[3pt]\Cite{real}\quad \Cite{constant}\quad \Cite{interp}};
+\node[result] (c5) [below=18mm of c4] {\heading{05}{次数を選んで矛盾を得る}{Choose the degree to force a contradiction}$d=\lfloor R^{n/(n+1)}\rfloor,\quad 2\eta_*R\le O(R^{n/(n+1)})$};
+\flow{c4}{c5}{\Tx{上下界の共通項を消し、変動する次元に一様に比較する。}{Cancel the common terms and compare uniformly in the varying dimension.}\\[3pt]\Cite{end}};

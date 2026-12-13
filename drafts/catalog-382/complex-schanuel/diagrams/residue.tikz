@@ -1,0 +1,7 @@
+\node[card] (n1) {\heading{1}{全端点が代数的な場合を除く}{Exclude the case of algebraic endpoints}$e_0\rho(c)^{-1}P=P(\theta,z),\qquad c=(\theta,z)$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{超越的な端点で最小性を使う}{Use minimality at a transcendental endpoint}$A_x=\omega_x(T_xW),\qquad A_x\cap(0\times\mathbb Q^s)=0$};
+\flow{n1}{n2}{\Tx{移動が双対を張り、代数的関係を排除する。}{Spanning of the dual rules out algebraic relations.}\\[2pt]\Cite{kummer}\qquad \Cite{line}};
+\node[card,below=1.68cm of n2] (n3) {\heading{3}{因子で留数をとる}{Take residues at a divisor}$m_i=\operatorname{ord}_E y_i,\quad m_1\ne0,\qquad m\in\operatorname{im}dF$};
+\flow{n2}{n3}{\Tx{部分群の逆像上のグラフを代数的に閉じる。}{Take the Zariski closure of the graph on the inverse image of the subgroup.}\\[2pt]\Cite{sub}};
+\node[result,below=1.68cm of n3] (n4) {\heading{4}{最小性に反する}{Contradict minimality}$0\ne (0,m)\in A_x,\qquad m\in\mathbb Z^s$};
+\flow{n3}{n4}{\Tx{共役は平行移動をスカラー倍する。極限で元の点へ戻す。}{Conjugation scales translations. Pass to the limit at the original point.}\\[2pt]\Cite{res}};

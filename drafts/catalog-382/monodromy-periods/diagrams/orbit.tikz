@@ -1,0 +1,7 @@
+\node[card] (n1) {\heading{1}{有限拡大で閉包を連結にする}{Pass to a connected closure}$\Gamma\subset G(\mathbb Q_2),\qquad B=\bigoplus_{j=0}^d(U^\vee)^{\otimes j}$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{行の共通核を除く}{Quotient by the common kernel}$K=\bigcap_{g\in G}\ker(eg),\qquad Q=U_B/K,\quad q=\dim Q$};
+\flow{n1}{n2}{\Tx{軌道が張る空間の零化空間から有理方程式を得る。}{The annihilator of the orbit span gives rational equations.}\\[2pt]\Cite{basis}\qquad \Cite{desc}};
+\node[card,below=1.68cm of n2] (n3) {\heading{3}{商で上下界を比較する}{Compare both bounds on the quotient}$2Rq-3aq+2\eta_0 n\le\operatorname{size}X_{Q,(0)}\le(2R+3a)q$};
+\flow{n2}{n3}{\Tx{直線が残るときだけ補助状態の指数和に $n$ が現れる。}{A surviving line contributes $n$ to the auxiliary index sum.}\\[2pt]\Cite{compare}\qquad \Cite{flags}};
+\node[result,below=1.68cm of n3] (n4) {\heading{4}{軌道次元を読む}{Read off the orbit dimension}$G(\mathbb C)c_U^{-1}\subset V(P),\qquad \operatorname{trdeg}_{\mathbb Q}\mathbb Q(c_U)\ge\dim G$};
+\flow{n3}{n4}{\Tx{$n>3aq/\eta_0$ で矛盾する。各単項式に同じ $g$ を作用させる。}{Take $n>3aq/\eta_0$ for a contradiction. Use one $g$ for all monomials.}\\[2pt]\Cite{quot}\qquad \Cite{poly}};

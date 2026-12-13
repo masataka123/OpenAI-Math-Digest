@@ -1,0 +1,5 @@
+\node[card] (c1) {\heading{01}{閉円板に移す}{Pass to a closed disk}$v_p(Z_i)\ge c,\quad |Y_i|_p\le 1,\quad Y_i^p=E(pZ_i)$};
+\node[card] (c2) [below=18mm of c1] {\heading{02}{各片で生成点をとる}{Choose a generic point on each piece}$x=(a,Ea),\quad W=W_x\subset V\cap(L\times T_L),\quad r(a)=\dim L$};
+\flow{c1}{c2}{\Tx{有限個の成分に分け、Baire の定理で余分な代数関係を避ける。}{Separate finitely many components and avoid extra algebraic relations by Baire.}\\[3pt]\Cite{disk}\quad \Cite{generic}};
+\node[result] (c3) [below=18mm of c2] {\heading{03}{閉包を既約成分と同定する}{Identify the closure with an irreducible component}$W\subset Y,\qquad s\ge\dim Y-r\ge\dim W-r=s$};
+\flow{c2}{c3}{\Tx{局所次元公式と、成分上で必要なグラフ方程式の数を比べる。}{Compare the local dimension with the number of graph equations on the component.}\\[3pt]\Cite{local}\quad \Cite{generic}};

@@ -1,0 +1,261 @@
+{
+  "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+  "checkedOn": "2026-12-13",
+  "check": "Official scope and linked statement ranges. No local build, proof audit or Comparator run. See overview for the distinction between statements and proofs.",
+  "ranges": [
+    {
+      "file": "Schanuel.lean",
+      "from": 40,
+      "to": 41,
+      "blob": "8896c30d528065d73fbb4ac8e0f14d34b7c21b0e",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/Schanuel.lean#L40-L41",
+      "declarations": [
+        "schanuel"
+      ]
+    },
+    {
+      "file": "SchanuelDiscrepancies.lean",
+      "from": 18,
+      "to": 26,
+      "blob": "53fef3a809d9a750cc95453b4b876fc0de230a71",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/SchanuelDiscrepancies.lean#L18-L26",
+      "declarations": [
+        "finrank_span_discrepancy",
+        "exists_derivation_discrepancy_eq"
+      ]
+    },
+    {
+      "file": "PadicSchanuel.lean",
+      "from": 29,
+      "to": 36,
+      "blob": "83c1f4317e8787d50dc5ac2755a621f4cf586df2",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/PadicSchanuel.lean#L29-L36",
+      "declarations": [
+        "trdeg_ge_rationalRank",
+        "finrank_span_discrepancy"
+      ]
+    },
+    {
+      "file": "AlgebraicIndependenceEPi.lean",
+      "from": 31,
+      "to": 32,
+      "blob": "420f3790b775c3c00d32d83f58acc219df431d57",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/AlgebraicIndependenceEPi.lean#L31-L32",
+      "declarations": [
+        "algebraicIndependent_e_pi"
+      ]
+    },
+    {
+      "file": "AlgebraicIndependenceExpPi.lean",
+      "from": 12,
+      "to": 17,
+      "blob": "1362b06036b5f66c1c784d3cda50b394c8495d1a",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/AlgebraicIndependenceExpPi.lean#L12-L17",
+      "declarations": [
+        "algebraicIndependent_exp_pi",
+        "algebraicIndependent_e_add_pi_e_mul_pi"
+      ]
+    },
+    {
+      "file": "TranscendentalExpExp.lean",
+      "from": 31,
+      "to": 31,
+      "blob": "03bd49f5235a75e039a603c0191c1ad0d4ddc7c4",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/TranscendentalExpExp.lean#L31",
+      "declarations": [
+        "exp_exp_transcendental"
+      ]
+    },
+    {
+      "file": "ExponentialPowers.lean",
+      "from": 9,
+      "to": 13,
+      "blob": "6d99a1a6e0b78e2edf2b71120bcc85003e122475",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExponentialPowers.lean#L9-L13",
+      "declarations": [
+        "transcendental_two_pow_e",
+        "transcendental_e_pow_e_mul_two_pow_e"
+      ]
+    },
+    {
+      "file": "FourExponentials.lean",
+      "from": 39,
+      "to": 49,
+      "blob": "391302f40d0e8cabf1fad6b97931da0661e2e502",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/FourExponentials.lean#L39-L49",
+      "declarations": [
+        "four_exponentials_conjecture",
+        "two_pow_three_pow_transcendental"
+      ]
+    },
+    {
+      "file": "ComplexFourExponentials.lean",
+      "from": 12,
+      "to": 14,
+      "blob": "6015139dbe4bc1ad7db66cb03368ebcf23a31c02",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ComplexFourExponentials.lean#L12-L14",
+      "declarations": [
+        "four_exponentials_logarithm"
+      ]
+    },
+    {
+      "file": "ComplexLogarithms.lean",
+      "from": 15,
+      "to": 23,
+      "blob": "4d0f088d398c0432cf4db87a0dd76d94d9b830ce",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ComplexLogarithms.lean#L15-L23",
+      "declarations": [
+        "algebraicIndependent_logarithms",
+        "algebraicIndependent_pi_primeLogs"
+      ]
+    },
+    {
+      "file": "PadicLogarithms.lean",
+      "from": 38,
+      "to": 50,
+      "blob": "45ad35ba59534e569da0f7d849c5920b6d179bfb",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/PadicLogarithms.lean#L38-L50",
+      "declarations": [
+        "algebraicIndependent_logarithms",
+        "logarithmRelationIdeal"
+      ]
+    },
+    {
+      "file": "PadicLogarithms.lean",
+      "from": 54,
+      "to": 60,
+      "blob": "45ad35ba59534e569da0f7d849c5920b6d179bfb",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/PadicLogarithms.lean#L54-L60",
+      "declarations": [
+        "logarithmMeasure"
+      ]
+    },
+    {
+      "file": "PadicLogarithms.lean",
+      "from": 64,
+      "to": 68,
+      "blob": "45ad35ba59534e569da0f7d849c5920b6d179bfb",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/PadicLogarithms.lean#L64-L68",
+      "declarations": [
+        "fourExponentials"
+      ]
+    },
+    {
+      "file": "PadicLogarithms.lean",
+      "from": 79,
+      "to": 84,
+      "blob": "45ad35ba59534e569da0f7d849c5920b6d179bfb",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/PadicLogarithms.lean#L79-L84",
+      "declarations": [
+        "leopoldt"
+      ]
+    },
+    {
+      "file": "PadicLogarithms.lean",
+      "from": 93,
+      "to": 104,
+      "blob": "45ad35ba59534e569da0f7d849c5920b6d179bfb",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/PadicLogarithms.lean#L93-L104",
+      "declarations": [
+        "grossKuzmin_localNormLog"
+      ]
+    },
+    {
+      "file": "HoffmanBasis.lean",
+      "from": 56,
+      "to": 59,
+      "blob": "d84faa2b3afcfbc3b4fa2cf0fc1faaa61d1ed5af",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/HoffmanBasis.lean#L56-L59",
+      "declarations": [
+        "algebraicIndependent_pi_oddZeta"
+      ]
+    },
+    {
+      "file": "HoffmanBasis.lean",
+      "from": 62,
+      "to": 65,
+      "blob": "d84faa2b3afcfbc3b4fa2cf0fc1faaa61d1ed5af",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/HoffmanBasis.lean#L62-L65",
+      "declarations": [
+        "hoffman_basis_rat",
+        "hoffman_basis_alg"
+      ]
+    },
+    {
+      "file": "ZagierMZV.lean",
+      "from": 96,
+      "to": 97,
+      "blob": "f11d109b8245a8bc89f1654dc76f850a2d9112af",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ZagierMZV.lean#L96-L97",
+      "declarations": [
+        "zagier_conjecture"
+      ]
+    },
+    {
+      "file": "RiemannZetaValues.lean",
+      "from": 37,
+      "to": 64,
+      "blob": "011ff6bb25781e1584bc27482fe8764a46806978",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/RiemannZetaValues.lean#L37-L64",
+      "declarations": [
+        "irrational_seven",
+        "irrational_nine",
+        "irrational_eleven",
+        "irrational_odd",
+        "transcendental_three"
+      ]
+    },
+    {
+      "file": "CurvePeriodApproximation.lean",
+      "from": 37,
+      "to": 39,
+      "blob": "9036c7a46b7821a684a73bebe8ceedbdfae55d65",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CurvePeriodApproximation.lean#L37-L39",
+      "declarations": [
+        "irrationality_exponent"
+      ]
+    },
+    {
+      "file": "CurvePeriodApproximation.lean",
+      "from": 44,
+      "to": 61,
+      "blob": "9036c7a46b7821a684a73bebe8ceedbdfae55d65",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CurvePeriodApproximation.lean#L44-L61",
+      "declarations": [
+        "polynomial_approximation",
+        "simultaneous_approximation"
+      ]
+    },
+    {
+      "file": "PiPolynomialApproximation.lean",
+      "from": 13,
+      "to": 28,
+      "blob": "ba00d37e9fea5cc395ca576d6a87245ec9684c5b",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/PiPolynomialApproximation.lean#L13-L28",
+      "declarations": [
+        "polynomial_approximation",
+        "simultaneous_approximation"
+      ]
+    },
+    {
+      "file": "CurvePeriodSubspace.lean",
+      "from": 62,
+      "to": 79,
+      "blob": "21f2b2a799c040d4e9d3da2c811168bf233a6e5a",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CurvePeriodSubspace.lean#L62-L79",
+      "declarations": [
+        "projective_subspace"
+      ]
+    },
+    {
+      "file": "CurvePeriodSubspace.lean",
+      "from": 84,
+      "to": 94,
+      "blob": "21f2b2a799c040d4e9d3da2c811168bf233a6e5a",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CurvePeriodSubspace.lean#L84-L94",
+      "declarations": [
+        "integer_subspace"
+      ]
+    }
+  ]
+}

@@ -36,6 +36,7 @@ import inventory340 from '../../coordination/catalog-340/inventory.json' with { 
 import presentation340 from '../../drafts/catalog-340/overview/presentation.json' with { type: 'json' };
 import inventory356 from '../../coordination/catalog-356/inventory.json' with { type: 'json' };
 import inventory357 from '../../coordination/catalog-357/inventory.json' with { type: 'json' };
+import inventory382 from '../../coordination/catalog-382/inventory.json' with { type: 'json' };
 import subjectSource from './catalog-subjects.json' with { type: 'json' };
 export const text = (ja, en) => ({ ja, en });
 export const languages = ['ja', 'en'];
@@ -49,7 +50,7 @@ const fieldTranslations = [
   {
     "id": "number-theory",
     "ja": "数論",
-    "catalogIds": ["003", "004"]
+    "catalogIds": ["003", "004", "382"]
   },
   {
     "id": "algebraic-complex-geometry",
@@ -136,12 +137,22 @@ const fieldTranslations = [
 ];
 export const fields = subjectSource.subjects.map((subject,index) => {
   const translation=fieldTranslations[index];
-  const range=`${subject.ids[0]}–${subject.ids.at(-1)}`;
+  const ranges=[];
+  for(const id of subject.ids){
+    const last=ranges.at(-1);
+    if(last && Number(id)===Number(last.end)+1) last.end=id;
+    else ranges.push({start:id,end:id});
+  }
+  const range=ranges.map(({start,end})=>start===end?start:`${start}–${end}`).join(' / ');
   return {
     ...translation,
     title: text(translation.ja,subject.name), subtitle: subject.name,
     description: text(`公式カタログ ${range}。`,`Official catalogue ${range}.`),
     officialIds: subject.ids, range, page: subject.page,
+    ...(subject.sourceCommit ? {
+      officialOverview: `https://github.com/openai/math/blob/${subject.sourceCommit}/overview.pdf`,
+      sourceDate: subject.sourceDate,
+    } : {}),
   };
 });
 // Official catalogue numbers and internal manuscript IDs are different identifiers.
@@ -291,6 +302,10 @@ export const papers = [...inventory003.manuscripts.map(entry => ({
 })), ...inventory357.manuscripts.map(entry => ({
  id: entry.paperId, catalogId: '357', sourceCommit: inventory357.sourceCommit,
  title: entry.title, path: entry.path.replace(/^preprints\//, ''), version: entry.version,
+ pages: entry.pdfPages, order: entry.order, featured: true,
+})), ...inventory382.manuscripts.map(entry => ({
+ id: entry.paperId, catalogId: '382', sourceCommit: inventory382.sourceCommit,
+ title: entry.title, path: entry.sourceUrl.split('/preprints/')[1], version: entry.version,
  pages: entry.pdfPages, order: entry.order, featured: true,
 }))];
 export const catalogs = [{
@@ -532,6 +547,13 @@ export const catalogs = [{
   description: text('調和座標の尺度ごとの退化を座標値空間で補正し、全点対の距離評価と開像を得る論証を読む。', 'Follow the compensation for scale-dependent degeneration of harmonic coordinates in value space, leading to all-pairs metric bounds and an open image.'),
   paperIds: inventory357.manuscripts.map(p => p.paperId),
   overviewSectionIds: ['inventory', 'sources'],
+}, {
+  id: '382', sourceCommit: inventory382.sourceCommit, mode: 'multi',
+  title: text(inventory382.titleJa, inventory382.overviewTitle),
+  contentsTitle: inventory382.contentsTitle,
+  description: text('テンソルの局所評価から周期の代数的関係へ進む議論と、複素数およびp進数の上でSchanuel予想に至る二つの論証をたどる。', 'Trace the argument from local tensor estimates to algebraic relations among periods, and compare the complex and p-adic arguments for Schanuel’s conjecture.'),
+  paperIds: inventory382.manuscripts.map(p => p.paperId),
+  overviewSectionIds: ['papers', 'diagram-sources', 'comparison', 'orbits', 'schanuel', 'connections', 'sources'],
 }];
 export const paperSource = paper => `https://github.com/openai/math/blob/${paper.sourceCommit ?? sourceCommit}/preprints/${paper.path}`;
 export const catalogsForField = id => fields.find(field => field.id === id).catalogIds.map(id => catalogs.find(catalog => catalog.id === id));

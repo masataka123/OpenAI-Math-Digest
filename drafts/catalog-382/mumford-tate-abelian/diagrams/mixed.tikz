@@ -1,0 +1,7 @@
+\node[card] (n1) {\heading{1}{次数ごとの像を同定する}{Identify the graded images}$\operatorname{gr}^W V=Y\oplus H_1(B)\oplus T,\quad J=H,D$};
+\node[card,below=2.05cm of n1] (n2) {\heading{2}{重さ作用素の持ち上げを比較する}{Compare lifts of the weight operator}$L_J=\{(a,x):x\in\operatorname{Lie}J,\ \operatorname{gr}^W x=aE\},\qquad U_J=\ker(L_J\to\mathbf1)$};
+\flow{n1}{n2}{\Tx{アーベル部分の積に適用し、偏極で Tate 指標を復元する。}{Apply the abelian case to the product and read the Tate character from a polarization.}\\[3pt]\Cite{abelian}\quad \Cite{lift}};
+\node[card,below=2.05cm of n2] (n3) {\heading{3}{包含が真なら純粋な商で検出する}{Detect a strict inclusion by a pure quotient}$D\subset H_{\mathbb Q_\ell},\qquad L_H/L_D\longrightarrow H_1(B)_{\mathbb Q_\ell}\ \Tx{\text{または}}{\text{or}}\ \mathbb Q_\ell(1)$};
+\flow{n2}{n3}{\Tx{部分対象を降下し、重さを下げる写像上で交換子を逆に解く。}{Descend a subobject and invert the bracket on weight-lowering maps.}\\[3pt]\Cite{weights}\quad \Cite{lift}};
+\node[result,below=2.05cm of n3] (n4) {\heading{4}{交換子で商を消す}{Eliminate the quotient by brackets}$[U_H,e]=U_H,\qquad L_H=U_H+L_D=L_D,\qquad D=H_{\mathbb Q_\ell}$};
+\flow{n3}{n4}{\Tx{Kummer 単射性と双対性で Hodge 写像に戻す。}{Recover Hodge maps by Kummer injectivity and duality.}\\[3pt]\Cite{kummer}\quad \Cite{pure}};

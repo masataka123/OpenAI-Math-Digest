@@ -1,0 +1,424 @@
+{
+  "paperId": "complex-schanuel",
+  "title": "Schanuel’s conjecture",
+  "displayName": "Schanuel’s conjecture",
+  "version": "2026-12-09",
+  "releasePathDate": "2026-12-11",
+  "sourceCommit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+  "sha256": "4b5ca366769736b4180acd575dfda50019d01c17b34af0d052d5cb83a38d7da9",
+  "pdfPages": 21,
+  "catalogId": "382",
+  "checkedOn": "2026-12-13",
+  "leanScope": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+  "externalSources": [
+    {
+      "id": "OpenAI26c",
+      "displayName": "Monodromy and algebraic relations among periods",
+      "authors": "OpenAI",
+      "version": "2026-12-09",
+      "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+      "pdfPages": 125,
+      "sha256": "8c873b401b704751da9df4a5edc7367231c7da4816bf3593f349388534adb1e2",
+      "checkedLocations": []
+    },
+    {
+      "id": "AGV73",
+      "displayName": "Théorie des topos et cohomologie étale des schémas (SGA 4)",
+      "authors": "M. Artin, A. Grothendieck, J.-L. Verdier (eds.)",
+      "version": "Exposé XVI, M. Artin, electronic reset, header pagination",
+      "sourceUrl": "https://www.cmls.polytechnique.fr/perso/laszlo/sga4/SGA4-3/sga43.pdf",
+      "pdfPages": 423,
+      "sha256": "598e654c4ed80c74bd9acaf255a883c4b7b123f77083d8e113dd5b6f1b9c69d7",
+      "checkedLocations": [
+        {
+          "printedPage": "138",
+          "pdfPage": 145
+        },
+        {
+          "printedPage": "149",
+          "pdfPage": 156
+        }
+      ]
+    },
+    {
+      "id": "Del71",
+      "displayName": "Théorie de Hodge II",
+      "authors": "Pierre Deligne",
+      "version": "Publ. Math. IHÉS 40 (1971), 5–57",
+      "sourceUrl": "https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf",
+      "pdfPages": 54,
+      "sha256": "748edefb44fded8af67869abfed87062d66977d25b5d12f7d014f1810a063c3f",
+      "checkedLocations": [
+        {
+          "printedPage": "11",
+          "pdfPage": 8
+        },
+        {
+          "printedPage": "13",
+          "pdfPage": 10
+        },
+        {
+          "printedPage": "30",
+          "pdfPage": 27
+        },
+        {
+          "printedPage": "35",
+          "pdfPage": 32
+        }
+      ]
+    },
+    {
+      "id": "Del74",
+      "displayName": "Théorie de Hodge III",
+      "authors": "Pierre Deligne",
+      "version": "Publ. Math. IHÉS 44 (1974), 5–77",
+      "sourceUrl": "https://www.numdam.org/item/PMIHES_1974__44__5_0.pdf",
+      "pdfPages": 74,
+      "sha256": "d78d4f46742916cd669279e7db365e4db6a43f38d2dcdec6862c6d27d07216b3",
+      "checkedLocations": [
+        {
+          "printedPage": "21",
+          "pdfPage": 18
+        },
+        {
+          "printedPage": "43",
+          "pdfPage": 40
+        }
+      ]
+    },
+    {
+      "id": "BG26",
+      "displayName": "On the elementary theory of the real exponential field",
+      "authors": "Alessandro Berarducci, Francesco Gallinaro",
+      "version": "arXiv:2603.08365v3 (2026-09-25)",
+      "sourceUrl": "https://arxiv.org/pdf/2603.08365v3",
+      "pdfPages": 35,
+      "sha256": "6ff90a0f159f4132227875f4a5892aa127f3c169b731fa9d081321afea0f80ba",
+      "checkedLocations": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "line-alg",
+      "from": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "paperId": "monodromy-periods",
+        "locations": [
+          {
+            "result": "Corollary 7.2",
+            "printed": "40",
+            "pdf": "40"
+          }
+        ]
+      },
+      "to": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "paperId": "complex-schanuel",
+        "locations": [
+          {
+            "result": "Proposition 3.2",
+            "printed": "11–12",
+            "pdf": "11–12"
+          }
+        ]
+      },
+      "role": "代数的端点の関係を排除",
+      "hypotheses": "経路の有理独立性により有限拡大後も H=M、評価が双対を張る。",
+      "checking": "供給する記述と適用箇所を照合。証明全体は未検証。",
+      "kind": "direct"
+    },
+    {
+      "id": "gap-return",
+      "from": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "paperId": "monodromy-periods",
+        "locations": [
+          {
+            "result": "Lemmas 4.1–4.2",
+            "printed": "22–24",
+            "pdf": "22–24"
+          }
+        ]
+      },
+      "to": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "paperId": "complex-schanuel",
+        "locations": [
+          {
+            "result": "§4.1",
+            "printed": "12–13",
+            "pdf": "12–13"
+          }
+        ]
+      },
+      "role": "小さい値の消滅と標識を実現する共役点",
+      "hypotheses": "一般点と超越的な座標 y1、共通の持上げ",
+      "checking": "供給する記述と適用箇所を照合。証明全体は未検証。",
+      "kind": "direct"
+    },
+    {
+      "id": "index-plane",
+      "from": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "paperId": "monodromy-periods",
+        "locations": [
+          {
+            "result": "Theorem 6.1",
+            "printed": "34–35",
+            "pdf": "34–35"
+          }
+        ]
+      },
+      "to": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "paperId": "complex-schanuel",
+        "locations": [
+          {
+            "result": "§4.2",
+            "printed": "14",
+            "pdf": "14"
+          }
+        ]
+      },
+      "role": "I1, Id の小さい基底",
+      "hypotheses": "固定次数の双対の Tate 捻りに対応する Hodge 比較",
+      "checking": "供給する記述と適用箇所を照合。証明全体は未検証。",
+      "kind": "direct"
+    },
+    {
+      "id": "index-apply",
+      "from": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "paperId": "monodromy-periods",
+        "locations": [
+          {
+            "result": "Theorem 6.1",
+            "printed": "34–35",
+            "pdf": "34–35"
+          }
+        ]
+      },
+      "to": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "paperId": "complex-schanuel",
+        "locations": [
+          {
+            "result": "§6.2",
+            "printed": "18–20",
+            "pdf": "18–20"
+          }
+        ]
+      },
+      "role": "2進移動の指数上界",
+      "hypotheses": "飽和商の双対、共通の数論像",
+      "checking": "供給する記述と適用箇所を照合。証明全体は未検証。",
+      "kind": "direct"
+    },
+    {
+      "id": "mean-apply",
+      "from": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "paperId": "monodromy-periods",
+        "locations": [
+          {
+            "result": "Proposition 7.1",
+            "printed": "38–40",
+            "pdf": "38–40"
+          }
+        ]
+      },
+      "to": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "paperId": "complex-schanuel",
+        "locations": [
+          {
+            "result": "§6.2",
+            "printed": "18–20",
+            "pdf": "18–20"
+          }
+        ]
+      },
+      "role": "上界をすべての点へ移す",
+      "hypotheses": "部分混合 Hodge 構造、摂動後の旗と標識、段の次元一定",
+      "checking": "供給する記述と適用箇所を照合。証明全体は未検証。",
+      "kind": "direct"
+    },
+    {
+      "id": "artin-path",
+      "from": {
+        "version": "Exposé XVI, M. Artin, electronic reset, header pagination",
+        "sourceUrl": "https://www.cmls.polytechnique.fr/perso/laszlo/sga4/SGA4-3/sga43.pdf",
+        "paperId": "AGV73",
+        "locations": [
+          {
+            "result": "XVI, Corollary 1.6, Theorem 4.1(ii)",
+            "printed": "138, 149",
+            "pdf": "145, 156"
+          }
+        ]
+      },
+      "to": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "paperId": "complex-schanuel",
+        "locations": [
+          {
+            "result": "§§3.1–3.2",
+            "printed": "8–9",
+            "pdf": "8–9"
+          }
+        ]
+      },
+      "role": "冪根の移送",
+      "hypotheses": "有限構成可能係数、標数零",
+      "checking": "供給する記述と適用箇所を照合。証明全体は未検証。",
+      "kind": "direct"
+    },
+    {
+      "id": "relative-path",
+      "from": {
+        "version": "Publ. Math. IHÉS 44 (1974), 5–77",
+        "sourceUrl": "https://www.numdam.org/item/PMIHES_1974__44__5_0.pdf",
+        "paperId": "Del74",
+        "locations": [
+          {
+            "result": "(6.3.2)–(6.3.3), (8.3.8)–(8.3.9)",
+            "printed": "21, 43",
+            "pdf": "18, 40"
+          }
+        ]
+      },
+      "to": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "paperId": "complex-schanuel",
+        "locations": [
+          {
+            "result": "§§3.1–3.2",
+            "printed": "8–9",
+            "pdf": "8–9"
+          }
+        ]
+      },
+      "role": "相対完全列",
+      "hypotheses": "端点と曲線の対",
+      "checking": "供給する記述と適用箇所を照合。証明全体は未検証。",
+      "kind": "direct"
+    },
+    {
+      "id": "log-path",
+      "from": {
+        "version": "Publ. Math. IHÉS 40 (1971), 5–57",
+        "sourceUrl": "https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf",
+        "paperId": "Del71",
+        "locations": [
+          {
+            "result": "(3.2.2), (3.2.5)",
+            "printed": "35",
+            "pdf": "32"
+          }
+        ]
+      },
+      "to": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "paperId": "complex-schanuel",
+        "locations": [
+          {
+            "result": "§§3.1–3.2",
+            "printed": "8–9",
+            "pdf": "8–9"
+          }
+        ]
+      },
+      "role": "対数複体の F1",
+      "hypotheses": "射影直線の0と無限遠に極を許す。",
+      "checking": "供給する記述と適用箇所を照合。証明全体は未検証。",
+      "kind": "direct"
+    },
+    {
+      "id": "strict-apply",
+      "from": {
+        "version": "Publ. Math. IHÉS 40 (1971), 5–57",
+        "sourceUrl": "https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf",
+        "paperId": "Del71",
+        "locations": [
+          {
+            "result": "Theorem 2.3.5(ii)–(iii)",
+            "printed": "30",
+            "pdf": "27"
+          }
+        ]
+      },
+      "to": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "paperId": "complex-schanuel",
+        "locations": [
+          {
+            "result": "§6.2",
+            "printed": "18–20",
+            "pdf": "18–20"
+          }
+        ]
+      },
+      "role": "重みの上界を商へ",
+      "hypotheses": "混合 Hodge 構造の部分商",
+      "checking": "供給する記述と適用箇所を照合。証明全体は未検証。",
+      "kind": "direct"
+    },
+    {
+      "id": "complete-real",
+      "from": {
+        "version": "arXiv:2603.08365v3 (2026-09-25)",
+        "sourceUrl": "https://arxiv.org/pdf/2603.08365v3",
+        "paperId": "BG26",
+        "locations": [
+          {
+            "result": "Theorem 14.4",
+            "printed": "31",
+            "pdf": "31"
+          }
+        ]
+      },
+      "to": {
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "paperId": "complex-schanuel",
+        "locations": [
+          {
+            "result": "Corollary 1.4",
+            "printed": "3–4",
+            "pdf": "3–4"
+          }
+        ]
+      },
+      "role": "実指数体の公理化",
+      "hypotheses": "実 Schanuel が仮定",
+      "checking": "Definition 4.5、Theorem 14.4 と系の証明を照合",
+      "kind": "consequence"
+    }
+  ],
+  "statements": [
+    "Theorems 1.1, 1.5 pp.1,4、Corollaries 1.2–1.4 pp.2–4 の各結論と通常・強い形での係数体。",
+    "Proposition 2.1 p.7 包含と接ベクトル。"
+  ],
+  "proofPassages": [
+    "§1 pp.1–5、§2 pp.6–8 最小性・留数、§3 pp.8–12 Kummer 閉包と固定直線、§§4–5 pp.12–17 両シートと交わり、§§6–7 pp.17–21 平均評価と構成可能性。",
+    "03 pp.22–24,30,33–35,38–43。BG26 pp.2,7,31。Del71 (067の原典を再読)、Del74、AGV73 の対応は externalSources 参照。SGA4 は Exposé XVI の電子組版の柱番号を使用。"
+  ],
+  "unresolved": [
+    "外部比較・完全性の全証明、着想元の原典証明、Lean再実行は未確認。"
+  ]
+}

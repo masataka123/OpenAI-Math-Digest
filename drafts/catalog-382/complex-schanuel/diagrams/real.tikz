@@ -1,0 +1,5 @@
+\node[card] (n1) {\heading{1}{実数列に制限する}{Restrict to real tuples}$z\in\mathbb R^m,\quad\mathrm{rk}_{\mathbb Q}z=m$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{公理系を列挙する}{Enumerate the axioms}$T_{\exp}^{\mathrm{dc}},\qquad\exp'=\exp,\quad\exp(0)=1$};
+\flow{n1}{n2}{\Tx{実 Schanuel 予想を完全性定理に代入する。}{Supply the real Schanuel conjecture to the completeness theorem.}\\[2pt]\Cite{main}\qquad \Cite{complete}};
+\node[result,below=1.68cm of n2] (n3) {\heading{3}{文とその否定の証明を並行探索する}{Search for proofs in parallel}$T_{\exp}^{\mathrm{dc}}\vdash\varphi\quad\text{or}\quad T_{\exp}^{\mathrm{dc}}\vdash\neg\varphi$};
+\flow{n2}{n3}{\Tx{定義可能完備性の公理図式を式ごとに加える。}{Include the supremum scheme one formula at a time.}\\[2pt]\Cite{ax}\qquad \Cite{real}};

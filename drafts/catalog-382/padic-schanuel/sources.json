@@ -1,0 +1,416 @@
+{
+  "catalogId": "382",
+  "paperId": "padic-schanuel",
+  "title": "The p-adic Schanuel conjecture",
+  "displayName": "The p-adic Schanuel conjecture",
+  "version": "2026-12-09",
+  "sourceCommit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+  "downloadUrl": "https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+  "sha256": "4e83f1733cf4768616c16be38f14f172983edf5efe8c749de114d2353dea0694",
+  "pdfPages": 163,
+  "releasePathDate": "2026-12-11",
+  "checkedOn": "2026-12-13",
+  "leanScope": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+  "statements": [
+    "Theorem A p.1, Proposition 1.1 p.2, Theorem 1.2 and Theorem B p.3, including the extension clause. Corollaries 2.6 and 3.8 at pp.12,19 as refinements."
+  ],
+  "proofPassages": [
+    "§§2–4 pp.9–13,17–22. Minimal relations, local descent, formal line exclusion, contact, Baire argument, simplicity.",
+    "§5 pp.25–33 and §12.5 pp.144–146. Cap, projection, two length bounds, consecutive short digit intervals and the choice of parameters. Targeted passages of §§6–9 and Appendix A listed in the dependencies."
+  ],
+  "dependencies": [
+    {
+      "id": "weak",
+      "from": {
+        "id": "OpenAI26g",
+        "result": "Theorem 1.1",
+        "pages": "1",
+        "version": "2026-12-08",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf"
+      },
+      "to": {
+        "id": "padic-schanuel",
+        "result": "Proposition 4.1",
+        "pages": "20–21",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+      },
+      "role": "Exclude algebraicity of all exponentials.",
+      "hypotheses": "The basis lies in the convergence disk including at 2 and its entries are rationally independent.",
+      "kind": "direct",
+      "checking": "b, 2026-12-13. Source statement and use in the indicated passage. See unresolved for limits.",
+      "articleLinks": {
+        "ja": "article.ja.md#proof-1-step-1",
+        "en": "article.en.md#proof-1-step-1"
+      },
+      "unresolved": [
+        "Selective check of statements and applications. No independent reconstruction of all limits or arithmetic transport in §§6–12 and Appendices A–B. Bosch §1.4 checked in April 2008 notes, not the 2014 numbering. No Lean build."
+      ]
+    },
+    {
+      "id": "height",
+      "from": {
+        "id": "OpenAI26c",
+        "result": "Lemma 2.5",
+        "pages": "11",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf"
+      },
+      "to": {
+        "id": "padic-schanuel",
+        "result": "(6.7)",
+        "pages": "39",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+      },
+      "role": "Realize heights of finitely many tests at one closed point.",
+      "hypotheses": "Smooth generic fiber and an arithmetically ample bundle or its generically finite pullback, including vertical tests.",
+      "kind": "direct",
+      "checking": "b, 2026-12-13. Source statement and use in the indicated passage. See unresolved for limits.",
+      "articleLinks": {
+        "ja": "article.ja.md#proof-1-step-3",
+        "en": "article.en.md#proof-1-step-3"
+      },
+      "unresolved": [
+        "Selective check of statements and applications. No independent reconstruction of all limits or arithmetic transport in §§6–12 and Appendices A–B. Bosch §1.4 checked in April 2008 notes, not the 2014 numbering. No Lean build."
+      ]
+    },
+    {
+      "id": "kummer",
+      "from": {
+        "id": "OpenAI26c",
+        "result": "Lemma 3.1",
+        "pages": "18",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf"
+      },
+      "to": {
+        "id": "padic-schanuel",
+        "result": "Lemmas 6.3–6.4",
+        "pages": "43–45",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+      },
+      "role": "Get subpower index and hence short evaluation rows.",
+      "hypotheses": "Smooth geometrically integral cover with unit coordinates, subpower degree and controlled point height.",
+      "kind": "direct",
+      "checking": "b, 2026-12-13. Source statement and use in the indicated passage. See unresolved for limits.",
+      "articleLinks": {
+        "ja": "article.ja.md#proof-1-step-3",
+        "en": "article.en.md#proof-1-step-3"
+      },
+      "unresolved": [
+        "Selective check of statements and applications. No independent reconstruction of all limits or arithmetic transport in §§6–12 and Appendices A–B. Bosch §1.4 checked in April 2008 notes, not the 2014 numbering. No Lean build."
+      ]
+    },
+    {
+      "id": "cusp",
+      "from": {
+        "id": "OpenAI26c",
+        "result": "Theorem 5.4",
+        "pages": "32",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf"
+      },
+      "to": {
+        "id": "padic-schanuel",
+        "result": "§9",
+        "pages": "100",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+      },
+      "role": "Identify limiting flags from weight subquotients.",
+      "hypotheses": "Monodromy-invariant substructures with trivial quotient action at a puncture.",
+      "kind": "direct",
+      "checking": "b, 2026-12-13. Source statement and use in the indicated passage. See unresolved for limits.",
+      "articleLinks": {
+        "ja": "article.ja.md#proof-1-step-3",
+        "en": "article.en.md#proof-1-step-3"
+      },
+      "unresolved": [
+        "Selective check of statements and applications. No independent reconstruction of all limits or arithmetic transport in §§6–12 and Appendices A–B. Bosch §1.4 checked in April 2008 notes, not the 2014 numbering. No Lean build."
+      ]
+    },
+    {
+      "id": "tensor",
+      "from": {
+        "id": "OpenAI26b",
+        "result": "Theorem A.1",
+        "pages": "6",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+      },
+      "to": {
+        "id": "padic-schanuel",
+        "result": "§7",
+        "pages": "48",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+      },
+      "role": "Choose local functionals and apply subharmonicity on clearing poles at p.83.",
+      "hypotheses": "Number field, placed tensors, positive coefficient scale, and archimedean place for subharmonicity.",
+      "kind": "direct",
+      "checking": "b, 2026-12-13. Source statement and use in the indicated passage. See unresolved for limits.",
+      "articleLinks": {
+        "ja": "article.ja.md#proof-1-step-3",
+        "en": "article.en.md#proof-1-step-3"
+      },
+      "unresolved": [
+        "Selective check of statements and applications. No independent reconstruction of all limits or arithmetic transport in §§6–12 and Appendices A–B. Bosch §1.4 checked in April 2008 notes, not the 2014 numbering. No Lean build."
+      ]
+    },
+    {
+      "id": "tpl",
+      "from": {
+        "id": "OpenAI26b",
+        "result": "Theorem B.13",
+        "pages": "41",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+      },
+      "to": {
+        "id": "padic-schanuel",
+        "result": "Proposition 7.3",
+        "pages": "55–56",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+      },
+      "role": "Archimedean two-flag metric in the replica argument.",
+      "hypotheses": "Rescaled archimedean construction with fixed field in the inner limit.",
+      "kind": "direct",
+      "checking": "b, 2026-12-13. Source statement and use in the indicated passage. See unresolved for limits.",
+      "articleLinks": {
+        "ja": "article.ja.md#proof-1-step-3",
+        "en": "article.en.md#proof-1-step-3"
+      },
+      "unresolved": [
+        "Selective check of statements and applications. No independent reconstruction of all limits or arithmetic transport in §§6–12 and Appendices A–B. Bosch §1.4 checked in April 2008 notes, not the 2014 numbering. No Lean build."
+      ]
+    },
+    {
+      "id": "product",
+      "from": {
+        "id": "OpenAI26b",
+        "result": "Theorem E.15",
+        "pages": "130–131",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+      },
+      "to": {
+        "id": "padic-schanuel",
+        "result": "Lemma 9.5",
+        "pages": "107–108",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+      },
+      "role": "Compare the energies of the two flags.",
+      "hypotheses": "The fields and their conjugates have integral monodromy.",
+      "kind": "direct",
+      "checking": "b, 2026-12-13. Source statement and use in the indicated passage. See unresolved for limits.",
+      "articleLinks": {
+        "ja": "article.ja.md#proof-1-step-3",
+        "en": "article.en.md#proof-1-step-3"
+      },
+      "unresolved": [
+        "Selective check of statements and applications. No independent reconstruction of all limits or arithmetic transport in §§6–12 and Appendices A–B. Bosch §1.4 checked in April 2008 notes, not the 2014 numbering. No Lean build."
+      ]
+    },
+    {
+      "id": "transfer",
+      "from": {
+        "id": "OpenAI26b",
+        "result": "Theorem C.29",
+        "pages": "95–96",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+      },
+      "to": {
+        "id": "padic-schanuel",
+        "result": "Proposition 9.6",
+        "pages": "111–113",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+      },
+      "role": "Principal parts and Taylor modes on disjoint disks.",
+      "hypotheses": "Pole control after division and scaled norm bounds.",
+      "kind": "direct",
+      "checking": "b, 2026-12-13. Source statement and use in the indicated passage. See unresolved for limits.",
+      "articleLinks": {
+        "ja": "article.ja.md#proof-1-step-3",
+        "en": "article.en.md#proof-1-step-3"
+      },
+      "unresolved": [
+        "Selective check of statements and applications. No independent reconstruction of all limits or arithmetic transport in §§6–12 and Appendices A–B. Bosch §1.4 checked in April 2008 notes, not the 2014 numbering. No Lean build."
+      ]
+    },
+    {
+      "id": "gauss",
+      "from": {
+        "id": "OpenAI26a",
+        "result": "Theorem A.1",
+        "pages": "92",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+      },
+      "to": {
+        "id": "padic-schanuel",
+        "result": "Appendix A",
+        "pages": "146–147",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+      },
+      "role": "Calculate the mask functional for the change of radix.",
+      "hypotheses": "Additive code, chosen label pairs and conversion to natural logarithms.",
+      "kind": "direct",
+      "checking": "b, 2026-12-13. Source statement and use in the indicated passage. See unresolved for limits.",
+      "articleLinks": {
+        "ja": "article.ja.md#proof-1-step-3",
+        "en": "article.en.md#proof-1-step-3"
+      },
+      "unresolved": [
+        "Selective check of statements and applications. No independent reconstruction of all limits or arithmetic transport in §§6–12 and Appendices A–B. Bosch §1.4 checked in April 2008 notes, not the 2014 numbering. No Lean build."
+      ]
+    },
+    {
+      "id": "aff",
+      "from": {
+        "id": "Bos08",
+        "result": "§1.4, Propositions 2–3",
+        "pages": "22",
+        "version": "Münster, April 2008",
+        "url": "https://www.uni-muenster.de/IVV5WS/WebHop/user/weckerm/heft378.pdf"
+      },
+      "to": {
+        "id": "padic-schanuel",
+        "result": "§3.4, (3.3)",
+        "pages": "17",
+        "version": "2026-12-09",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+      },
+      "role": "Finitely many components and classical points.",
+      "hypotheses": "Strict affinoids over the algebraically closed complete field.",
+      "kind": "consequence",
+      "checking": "b, 2026-12-13. Source statement and use in the indicated passage. See unresolved for limits.",
+      "articleLinks": {
+        "ja": "article.ja.md#proof-3-step-1",
+        "en": "article.en.md#proof-3-step-1"
+      },
+      "unresolved": [
+        "Selective check of statements and applications. No independent reconstruction of all limits or arithmetic transport in §§6–12 and Appendices A–B. Bosch §1.4 checked in April 2008 notes, not the 2014 numbering. No Lean build."
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "OpenAI26a",
+      "displayName": "Arithmetic tensor geometry",
+      "authors": "OpenAI",
+      "version": "2026-12-09",
+      "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+      "pdfPages": 104,
+      "sha256": "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68",
+      "checkedLocations": [
+        {
+          "printedPage": "92",
+          "pdfPage": 92
+        }
+      ],
+      "sourceCommit": "0a7d702ba75db81ba09de7600adeefcd637588c1"
+    },
+    {
+      "id": "OpenAI26b",
+      "displayName": "Adelic comparison for tensors and Hodge filtrations",
+      "authors": "OpenAI",
+      "version": "2026-12-09",
+      "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+      "pdfPages": 218,
+      "sha256": "aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9",
+      "checkedLocations": [
+        {
+          "printedPage": "6",
+          "pdfPage": 6
+        },
+        {
+          "printedPage": "41",
+          "pdfPage": 41
+        },
+        {
+          "printedPage": "95",
+          "pdfPage": 95
+        },
+        {
+          "printedPage": "96",
+          "pdfPage": 96
+        },
+        {
+          "printedPage": "130",
+          "pdfPage": 130
+        },
+        {
+          "printedPage": "131",
+          "pdfPage": 131
+        }
+      ],
+      "sourceCommit": "0a7d702ba75db81ba09de7600adeefcd637588c1"
+    },
+    {
+      "id": "OpenAI26c",
+      "displayName": "Monodromy and algebraic relations among periods",
+      "authors": "OpenAI",
+      "version": "2026-12-09",
+      "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+      "pdfPages": 125,
+      "sha256": "8c873b401b704751da9df4a5edc7367231c7da4816bf3593f349388534adb1e2",
+      "checkedLocations": [
+        {
+          "printedPage": "11",
+          "pdfPage": 11
+        },
+        {
+          "printedPage": "18",
+          "pdfPage": 18
+        },
+        {
+          "printedPage": "32",
+          "pdfPage": 32
+        }
+      ],
+      "sourceCommit": "0a7d702ba75db81ba09de7600adeefcd637588c1"
+    },
+    {
+      "id": "OpenAI26g",
+      "displayName": "The conjectures of Leopoldt and Gross–Kuz’min",
+      "authors": "OpenAI",
+      "version": "2026-12-08",
+      "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf",
+      "pdfPages": 83,
+      "sha256": "01113843367e510fdae19f705d1236bc8b427ff62c4947778062b66af6ef00e6",
+      "checkedLocations": [
+        {
+          "printedPage": "1",
+          "pdfPage": 1
+        }
+      ],
+      "sourceCommit": "0a7d702ba75db81ba09de7600adeefcd637588c1"
+    },
+    {
+      "id": "Bos08",
+      "displayName": "Lectures on Formal and Rigid Geometry",
+      "authors": "Siegfried Bosch",
+      "version": "Münster, April 2008",
+      "sourceUrl": "https://www.uni-muenster.de/IVV5WS/WebHop/user/weckerm/heft378.pdf",
+      "pdfPages": 193,
+      "sha256": "7cb79d83e0d78e8919aa4b7c29fbd6f88d3041344f62a1c38a3088ab113cb1e4",
+      "checkedLocations": [
+        {
+          "printedPage": "22",
+          "pdfPage": 24
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    "Selective check of statements and applications. No independent reconstruction of all limits or arithmetic transport in §§6–12 and Appendices A–B. Bosch §1.4 checked in April 2008 notes, not the 2014 numbering. No Lean build."
+  ]
+}

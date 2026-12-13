@@ -1,0 +1,5 @@
+\node[card] (n1) {\heading{1}{虚部で独立性をみる}{Separate the imaginary part}$(1,i\pi)\longmapsto(e,-1)$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{実対数を加える}{Adjoin the real logarithm}$\operatorname{trdeg}_{\mathbb Q}\mathbb Q(e,\pi,\log\pi)=3$};
+\flow{n1}{n2}{\Tx{$e,\pi$ の独立性から $\log\pi$ は無理数となる。}{Independence of $e,\pi$ makes $\log\pi$ irrational.}\\[2pt]\Cite{main}\qquad \Cite{five}};
+\node[result,below=1.68cm of n2] (n3) {\heading{3}{五つの引数に適用する}{Apply the bound to five arguments}$(1,i\pi,\pi,\log\pi,e\log\pi)\longmapsto(e,-1,e^\pi,\pi,\pi^e)$};
+\flow{n2}{n3}{\Tx{異なる単項式と純虚数を引数に選ぶ。}{Use distinct real monomials and one purely imaginary argument.}\\[2pt]\Cite{five}};

@@ -1,0 +1,7 @@
+\node[card] (n1) {\heading{1}{通常の端点を使って経路を表示する}{Present paths using ordinary endpoints}$T_{\le j}(o,r;\Sigma)\simeq H^j(Y^j,D_j),\qquad o\ne r$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{滑らかなアフィン多様体の直和因子をとる}{Take a summand in smooth affine cohomology}$H^j(Y^j,D_j)(-b)\simeq\epsilon H^{j+b}(Z),\qquad b=j+1$};
+\flow{n1}{n2}{\Tx{境界の各成分にトーラスの次数一次を対応させる。}{Keep degree one from each torus factor.}\\[2pt]\Cite{pair}\qquad \Cite{susp}};
+\node[card,below=1.68cm of n2] (n3) {\heading{3}{逆比較行列の左軌道で関係を保つ}{Propagate relations along the left orbit}$F(P_N^{-1})=0\implies F(hP_N^{-1})=0\quad(h\in H_N(\mathbb C))$};
+\flow{n2}{n3}{\Tx{表示の定義体を拡大しても稠密性が保たれる。}{Density persists over a field of presentation.}\\[2pt]\Cite{present}\qquad \Cite{dense}};
+\node[result,below=1.68cm of n3] (n4) {\heading{4}{右トーサー上で消滅を示す}{Deduce vanishing on the right torsor}$T_N(\mathbb C)=P_N H_N(\mathbb C),\qquad f(P_N)=0\implies f=0$};
+\flow{n3}{n4}{\Tx{行列式の冪で分母を払い、逆行列をとる。}{Clear determinant denominators and invert.}\\[2pt]\Cite{orbit}\qquad \Cite{eval}};

@@ -1,0 +1,7 @@
+\node[card] (n1) {\heading{1}{細かいシート上で左の包含を得る}{Obtain the first inclusion on a fine sheet}$\Phi_p=\Phi(p)^{-1}\Phi,\qquad \Phi_p(S,p)\subset(H,1),\quad Y_p=\Phi_p(W,p)$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{消滅次数の平均を下から抑える}{Bound the mean order from below}$n=Ld,\qquad h(F'_p)/q\ge Ld-C_1h!L^h,\quad h=\dim H$};
+\flow{n1}{n2}{\Tx{右の包含がなければ交わりのジェットが少ない。}{Failure of the other inclusion bounds the number of surviving jets.}\\[2pt]\Cite{contact}\qquad \Cite{jet}};
+\node[card,below=1.68cm of n2] (n3) {\heading{3}{周囲の像に部分群を含める}{Place the subgroup in the ambient image}$L>(3-\eta_0)/\eta_0,\qquad (H,1)\subset Y_p$};
+\flow{n2}{n3}{\Tx{共役点での平均の上界と比べる。}{Compare with the arithmetic bound at conjugate points.}\\[2pt]\Cite{mean}\qquad \Cite{bound}};
+\node[result,below=1.68cm of n3] (n4) {\heading{4}{端点を動かす接ベクトルを得る}{Obtain a tangent moving the endpoint}$(H,1)\subset\Phi(W,x),\quad\omega_x(v)\in\operatorname{Lie}H,\quad dy_1(v)\ne0$};
+\flow{n3}{n4}{\Tx{構成可能性と一般性を使い、存在条件を移す。}{Use constructibility and genericity to transfer existence.}\\[2pt]\Cite{concl}};

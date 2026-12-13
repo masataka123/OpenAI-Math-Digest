@@ -1,0 +1,5 @@
+\node[card] (c1) {\heading{01}{逆指標成分に制限する}{Restrict to the inverse character component}$o:U\simeq X,\quad \lambda:U\twoheadrightarrow X,\quad \dim X=r$};
+\node[card] (c2) [below=18mm of c1] {\heading{02}{最初の候補係数を計算する}{Compute the first possible coefficient}$\det(\lambda o^{-1})\ne0,\qquad\operatorname{ord}_{s=0}L_p(\chi\omega,s)=r$};
+\flow{c1}{c2}{\Tx{座標和零の像を射影し、負の局所対数で先頭項を得る。}{Project the sum-zero image and use negative local logarithms for the coefficient.}\\[3pt]\Cite{reg}\quad \Cite{character}};
+\node[result] (c3) [below=18mm of c2] {\heading{03}{奇表現へ移して係数を動かす}{Induce to odd representations and vary the coefficient}$r=\sum_{v\mid p}\dim\rho^{G_{F_v}},\quad L(a)\mapsto L(a)+t\chi_p(a)$};
+\flow{c2}{c3}{\Tx{誘導で次数が加わり、変形後の分子と分母の次数差になる。}{Induction adds the orders, giving the degree difference after variation.}\\[3pt]\Cite{variation}\quad \Cite{induce}};

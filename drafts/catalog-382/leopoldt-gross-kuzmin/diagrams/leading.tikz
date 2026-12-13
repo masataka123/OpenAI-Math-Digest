@@ -1,0 +1,5 @@
+\node[card] (c1) {\heading{01}{誘導を指標に戻す}{Reduce induction to a character}$\operatorname{Hom}_J(\chi^{-1},W_{\mathbb C_p})\simeq X$};
+\node[card] (c2) [below=18mm of c1] {\heading{02}{次数と符号を相殺する}{Cancel degrees and signs}$R_p(V)=(-1)^r\prod_{v\mid p,\ \chi(v)=1}f_v^{-1}\det(\lambda o^{-1})$};
+\flow{c1}{c2}{\Tx{分岐指数と局所次数の比を各直線でとる。}{Use the ratio of ramification index to local degree on each line.}\\[3pt]\Cite{normal}};
+\node[result] (c3) [below=18mm of c2] {\heading{03}{双対のブロックに移す}{Pass to the dual block}$a_p(V)=\iota_p(A(V))R_p(V),\qquad R_p(\rho)=\Delta_{\rho^\vee}$};
+\flow{c2}{c3}{\Tx{複素側の因子を掛け、異なる行列式の独立性を使う。}{Multiply by the complex factors and use independence of distinct determinants.}\\[3pt]\Cite{gross}\quad \Cite{sub}\quad \Cite{cancel}};

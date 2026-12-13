@@ -1,0 +1,5 @@
+\node[card] (c1) {\heading{01}{最大階数の点を固定する}{Fix a full-rank point}$x=(z,Ez),\quad D=r(z)\le r$};
+\node[card] (c2) [below=18mm of c1] {\heading{02}{零次元の片に絞る}{Restrict to zero-dimensional pieces}$r+s\le D\ \Longrightarrow\ s=0,\quad \dim W_x=D$};
+\flow{c1}{c2}{\Tx{被覆の次元公式で点を有限化し、超越次数から軌跡を決める。}{Use the dimension formula for finiteness and the transcendence bound for the locus.}\\[3pt]\Cite{pieces}\quad \Cite{main}};
+\node[result] (c3) [below=18mm of c2] {\heading{03}{単純零点を有限拡大に降ろす}{Descend simple zeros to a finite extension}$\operatorname{rank}\operatorname{Jac}_x=2n,\qquad [\mathbb Q_p(x):\mathbb Q_p]<\infty$};
+\flow{c2}{c3}{\Tx{グラフ方程式の独立な微分を多項式の余法線で補う。}{Complete independent graph differentials with polynomial conormals.}\\[3pt]\Cite{local}\quad \Cite{descent}\quad \Cite{simple}};

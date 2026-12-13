@@ -1,0 +1,5 @@
+\node[card] (n1) {\heading{1}{対数の有理基底を選ぶ}{Choose a rational basis of logarithms}$e^{u_i}\in\overline{\mathbb Q}^{\,*},\qquad \mathrm{rk}_{\mathbb Q}u=m$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{行列式を多項式恒等式にする}{Obtain a polynomial identity from the determinant}$x_i y_j=L_{ij}(u),\qquad L_{11}L_{22}=L_{12}L_{21}$};
+\flow{n1}{n2}{\Tx{超越次数は対数だけから来る。}{All transcendence degree comes from the logarithms.}\\[2pt]\Cite{main}};
+\node[result,below=1.68cm of n2] (n3) {\heading{3}{係数体上の従属を得る}{Obtain dependence over the coefficient field}$x_2/x_1\in K\quad\text{or}\quad y_2/y_1\in K,\qquad K=\mathbb Q,\ \overline{\mathbb Q}$};
+\flow{n2}{n3}{\Tx{非定数の一次式は素元である。定数の場合は直接比をとる。}{A nonconstant linear form is prime. For constants take a ratio directly.}\\[2pt]\Cite{four}};

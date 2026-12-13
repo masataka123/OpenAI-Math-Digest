@@ -1,0 +1,9 @@
+\node[card] (c1) {\heading{01}{関係式を原始化する}{Make the polynomial primitive}$A(\ell)=0,\quad\ell_i=cL_i,\quad|\ell_i|_p\le p^{-4}$};
+\node[card] (c2) [below=18mm of c1] {\heading{02}{指標の基底を作る}{Construct a character basis}$N=m^k,\quad [L/NL:S]=m,\quad [L/NL:S'+W_N]\ge D$};
+\flow{c1}{c2}{\Tx{Taylor 係数で指標を分離し、ラベル変更後の指数も抑える。}{Separate characters by Taylor coefficients and bound indices after relabeling.}\\[3pt]\Cite{basis}\quad \Cite{stop}};
+\node[card] (c3) [below=18mm of c2] {\heading{03}{微分方向を補正する}{Correct the differential direction}$(\tau,e_*-\gamma)^{\otimes k}-A(\gamma)b_0/u\in W_{A,\mathbb C},\quad |u|_p=1$};
+\flow{c2}{c3}{\Tx{標本を同じ超平面に入れ、複素共役ごとにブロックを反復させる。}{Put every sample in one hyperplane to obtain repetitions at all complex embeddings.}\\[3pt]\Cite{correct}\quad \Cite{compress}};
+\node[card] (c4) [below=18mm of c3] {\heading{04}{複写の値の損失を比較する}{Compare losses in the value of copying}$t\gamma/2-O(U)\le tw(T_{\rm id})-P(Z)\le O(1),\quad t=U^{100}$};
+\flow{c3}{c4}{\Tx{圧縮の損失を累積し、トレース後の二誤差評価と比べる。}{Accumulate the compression loss and apply the two-error estimate after the trace.}\\[3pt]\Cite{blocks}\quad \Cite{two}};
+\node[result] (c5) [below=18mm of c4] {\heading{05}{独立な対数を基底にとる}{Choose independent logarithms as a basis}$I(L_1,\ldots,L_s)=(\sum q_i X_i:\ q_i\in\mathbb Q,\ \sum q_iL_i=0)$};
+\flow{c4}{c5}{\Tx{零点を排除し、残る変数を一次関係で消去する。}{Exclude a zero and eliminate the remaining variables by linear relations.}\\[3pt]\Cite{first}\quad \Cite{ideal}};

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-13",
+  "rows": [
+    {
+      "paperId": "arithmetic-tensor-geometry",
+      "displayName": "Tensor geometry",
+      "result": "Theorem 1.1, Corollary 1.2 · pp. 2–3",
+      "claim": {
+        "ja": "平面の共有添字の重みを凸包の半周長で測り、ノルム誤差と合同誤差を同時に許したときの損失を評価する。",
+        "en": "Half-perimeters give the weights of shared indices. The estimate controls the loss under simultaneous norm and congruence errors."
+      },
+      "role": {
+        "ja": "02 には平坦空間と切断公式、07 には二誤差評価、08 には符号の切断階数公式を与える。",
+        "en": "Supplies flats and cut formulas to 02, the two-error estimate to 07 and the code cut formula to 08."
+      }
+    },
+    {
+      "paperId": "adelic-comparison",
+      "displayName": "Adelic comparison",
+      "result": "Theorems A.1, H.1 · pp. 6, 182",
+      "claim": {
+        "ja": "総虚数体上でテンソルの局所的な測定値を比較する。移送の仮定の下で、指定した二つの埋込みの集合から、有限個の試験の極限が一致する埋込みを一つずつ選ぶ。",
+        "en": "Compares local tensor measurements over a totally imaginary field. Under the transport hypotheses one embedding from each of two packets gives matching limits for finitely many tests."
+      },
+      "role": {
+        "ja": "03 で Hodge 旗の測定を比較する基礎を与える。08 は局所評価と移送の結果も使う。",
+        "en": "Provides the measurements of Hodge flags used in 03. Local estimates and transport also enter 08."
+      }
+    },
+    {
+      "paperId": "monodromy-periods",
+      "displayName": "Monodromy",
+      "result": "Theorem 6.1, Proposition 7.1, Corollary 7.2, Theorem 7.3 · pp. 35, 38–41",
+      "claim": {
+        "ja": "指定のコホモロジー系では、周期行列の逆において消える代数的係数の多項式は、連結な2進モノドロミー群を有理数体上に降ろして得る群の軌道上でも消える。",
+        "en": "For the specified cohomological systems, polynomial relations over the algebraic numbers on the inverse comparison matrix persist on its orbit under the rational form of connected 2-adic monodromy."
+      },
+      "role": {
+        "ja": "04 は平均消滅次数、05 は軌道の有理性、06 は周期軌道を使う。08 にも高さ近似と Kummer 指数を供給する。",
+        "en": "Provides mean vanishing orders to 04, rational orbit spans to 05 and the period orbit to 06. Height approximation and Kummer indices enter 08."
+      }
+    },
+    {
+      "paperId": "complex-schanuel",
+      "displayName": "Complex Schanuel",
+      "result": "Theorems 1.1, 1.5 · pp. 1, 4",
+      "claim": {
+        "ja": "複素数の有限列とその指数値が生成する体の超越次数は、元の列の有理階数以上となる。",
+        "en": "A finite complex tuple together with its exponentials has transcendence degree at least the rational rank of the tuple."
+      },
+      "role": {
+        "ja": "代数的端点を固定直線判定で扱い、超越的端点では局所像に部分群を見いだして留数をとる。",
+        "en": "Uses the fixed line test for algebraic endpoints and a subgroup in the local image followed by residues for transcendental endpoints."
+      }
+    },
+    {
+      "paperId": "mumford-tate-abelian",
+      "displayName": "Mumford–Tate",
+      "result": "Theorems 1.1, 1.2, Corollary 6.1 · pp. 1–2, 19",
+      "claim": {
+        "ja": "複素数体の有限生成部分体上のアーベル多様体と1モチーフの有限直和について、全素数で連結代数的 Galois 群を Mumford–Tate 群のスカラー拡大と同定する。",
+        "en": "For abelian varieties and finite sums of 1-motives over finitely generated subfields of the complex numbers, the connected algebraic Galois group equals the scalar extension of the Mumford–Tate group at every prime."
+      },
+      "role": {
+        "ja": "数体上で共役作用の有理性と正規化群の判定を組み合わせる。全周期行列の超越次数は別の帰結である。",
+        "en": "Combines rationality of the conjugation span with a normalizer criterion over number fields. The transcendence degree of the full period matrix is a separate consequence."
+      }
+    },
+    {
+      "paperId": "odd-zeta-values",
+      "displayName": "Odd zeta values",
+      "result": "Theorems 1.1, 1.2 · p. 1",
+      "claim": {
+        "ja": "円周率と3以上の奇数ゼータ値の代数的独立性を示し、有理数体上と代数的数体全体の上で多重ゼータ値の Hoffman 基底を得る。",
+        "en": "Claims joint algebraic independence of pi and the odd zeta values from weight three, and a Hoffman basis for multiple zeta values over the rationals and the algebraic numbers."
+      },
+      "role": {
+        "ja": "経路の有限段階の周期トーサー上で評価の単射性を示し、モチーフの関係を数値に移す。",
+        "en": "Proves injectivity of evaluation on finite path-period torsors to transfer motivic statements to numerical values."
+      }
+    },
+    {
+      "paperId": "leopoldt-gross-kuzmin",
+      "displayName": "Leopoldt / Gross–Kuz’min",
+      "result": "Theorems 1.1, 1.2 · pp. 1, 3",
+      "claim": {
+        "ja": "非零代数的数の正規化された p 進対数の多項式関係を有理一次関係で生成する。任意の数体と素数で単数と p 単数の階数公式を得る。",
+        "en": "Rational linear relations generate all polynomial relations among normalized p-adic logarithms of nonzero algebraic numbers. The rank formulas hold for every number field and prime."
+      },
+      "role": {
+        "ja": "01 の評価をトレースに適用する。得られた対数の独立性は08でも使う。",
+        "en": "Applies the estimate of 01 to a trace. The resulting independence of logarithms is also an input to 08."
+      }
+    },
+    {
+      "paperId": "padic-schanuel",
+      "displayName": "p-adic Schanuel",
+      "result": "Theorems A, B · pp. 1, 3",
+      "claim": {
+        "ja": "全ての素数について、指数関数の開収束円板で Schanuel の下界を得る。指数グラフと代数多様体との交わりを有限個の部分で覆って次元を記述する。",
+        "en": "Gives the Schanuel bound on the open exponential disk for every prime and a dimension formula for a finite covering of intersections with the exponential graph."
+      },
+      "role": {
+        "ja": "07 で代数的端点の場合を除く。ジェットの同時実現と補間から同じ核の長さに両立しない評価を得る。",
+        "en": "Uses 07 to exclude all-algebraic endpoints. Simultaneous realization of jets and interpolation give incompatible bounds on the length of one kernel."
+      }
+    }
+  ]
+}

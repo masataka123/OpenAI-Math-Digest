@@ -1,0 +1,7 @@
+\node[card] (n1) {\heading{1}{左右の脚を離して増分の不足を測る}{Measure the deficit after separating the legs}$m=H(T)+2g\log d-H(T')\ge0$};
+\node[card,below=1.65cm of n1] (n2) {\heading{2}{移動後の値を入力から復元する}{Recover the displaced value by a local inverse}$H(U)/M\ge H(T)+g\log d-m-o(1)$};
+\flow{n1}{n2}{\Tx{ビットを対にし、中点に符号行列の添字を加える。}{Pair bits and insert a sign index at each midpoint.}\\[3pt]\Cite{bridge}};
+\node[card,below=2.05cm of n2] (n3) {\heading{3}{二進の分母と一次項を相殺する}{Cancel the dyadic denominator against the linear correction}$\|L\|_\infty=2^{-1/2},\qquad \operatorname{diag}(1,2)\quad(v\mid2)$};
+\flow{n2}{n3}{\Tx{無限素点での作用素ノルムと二進での Smith 標準形を使う。}{Use the operator norm at infinity and Smith form above two.}\\[3pt]\Cite{tensor}\quad \Cite{bridgeproof}};
+\node[result,below=1.65cm of n3] (n4) {\heading{4}{Frobenius ノルムの次元項を回収する}{Recover the dimension term in the Frobenius norm}$\frac{\lambda}{2}\log d-2m-g\log_2 d\,\log\cosh(\lambda\log(2)/g)$};
+\flow{n3}{n4}{\Tx{積不等式を適用し、次元を二冪に切り上げた誤差を除く。}{Apply the product inequality and remove the padding error by powers.}\\[3pt]\Cite{bridgeproof}};

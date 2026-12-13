@@ -1,0 +1,1152 @@
+{
+  "catalogId": "382",
+  "productionVersion": "1.4",
+  "checkingScope": "Selected input statements and applications. Missing pairs have no inferred status. Non-input comparisons are outside the dependency diagrams.",
+  "omittedSections": "No fixed classification or selector. The two diagrams give the main branches, the tables and records give the individual uses.",
+  "connections": [
+    {
+      "id": "plane",
+      "from": {
+        "paperId": "arithmetic-tensor-geometry",
+        "result": "Theorem 5.8",
+        "pages": "16",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "citation": "plane-in"
+      },
+      "to": {
+        "paperId": "adelic-comparison",
+        "result": "Lemma A.5",
+        "pages": "11",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "plane-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "平面のモジュラー汎関数を選ぶ。",
+        "en": "Choose a modular functional on the plane."
+      },
+      "hypotheses": {
+        "ja": "$d=2$ とし、有限個の配置の和集合で有理評価を保って $K$ に拡大する。",
+        "en": "Take $d=2$ and extend to $K$ on finite unions of configurations preserving the rational values."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../arithmetic-tensor-geometry/article.ja.md#proof-overview-step-1",
+          "to": "../adelic-comparison/article.ja.md#proof-1-step-1"
+        },
+        "en": {
+          "from": "../arithmetic-tensor-geometry/article.en.md#proof-overview-step-1",
+          "to": "../adelic-comparison/article.en.md#proof-1-step-1"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "strict",
+      "from": {
+        "paperId": "arithmetic-tensor-geometry",
+        "result": "Proposition 3.1",
+        "pages": "8",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "citation": "strict-in"
+      },
+      "to": {
+        "paperId": "adelic-comparison",
+        "result": "Corollary A.9",
+        "pages": "17",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "strict-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "ブロックの冪を制限で模倣する。",
+        "en": "Simulate powers of blocks by restriction."
+      },
+      "hypotheses": {
+        "ja": "Lemma A.8 の余裕により非零テンソルの全ての通常の評価で狭義の比較が成立する。",
+        "en": "The slack in Lemma A.8 gives strict comparison for nonzero tensors at every ordinary spectral point."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../arithmetic-tensor-geometry/article.ja.md#proof-overview-step-2",
+          "to": "../adelic-comparison/article.ja.md#proof-1-step-2"
+        },
+        "en": {
+          "from": "../arithmetic-tensor-geometry/article.en.md#proof-overview-step-2",
+          "to": "../adelic-comparison/article.en.md#proof-1-step-2"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "code",
+      "from": {
+        "paperId": "arithmetic-tensor-geometry",
+        "result": "Theorem A.1",
+        "pages": "92",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "citation": "code-in"
+      },
+      "to": {
+        "paperId": "adelic-comparison",
+        "result": "Lemma A.11 and Lemma B.15",
+        "pages": "23–24, 46",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "code-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "共有ビットの寄与とマスクの対数体積を切断階数から計算する。",
+        "en": "Compute shared-bit contributions and mask log volumes from cut ranks."
+      },
+      "hypotheses": {
+        "ja": "加法符号の指示テンソルを全平坦空間で評価し、階数と汎関数の対数をともに自然対数に直す。",
+        "en": "Use indicators of additive codes on a whole flat and convert both logarithms to natural units."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../arithmetic-tensor-geometry/article.ja.md#sources",
+          "to": "../adelic-comparison/article.ja.md#proof-1-step-3"
+        },
+        "en": {
+          "from": "../arithmetic-tensor-geometry/article.en.md#sources",
+          "to": "../adelic-comparison/article.en.md#proof-1-step-3"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "basis",
+      "from": {
+        "paperId": "arithmetic-tensor-geometry",
+        "result": "Theorem B.1",
+        "pages": "97",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "citation": "basis-in"
+      },
+      "to": {
+        "paperId": "adelic-comparison",
+        "result": "§B7",
+        "pages": "42–43",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "basis-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "外冪の値を列基底上の最大値の期待値に移す。",
+        "en": "Express the exterior-power value by an expected maximum over column bases."
+      },
+      "hypotheses": {
+        "ja": "張る列族にスコアを付ける。有限長の誤差も残して極限に移る。",
+        "en": "Score a spanning family of columns and retain the finite-length error before passing to the limit."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../arithmetic-tensor-geometry/article.ja.md#sources",
+          "to": "../adelic-comparison/article.ja.md#dependencies"
+        },
+        "en": {
+          "from": "../arithmetic-tensor-geometry/article.en.md#sources",
+          "to": "../adelic-comparison/article.en.md#dependencies"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "volume",
+      "from": {
+        "paperId": "adelic-comparison",
+        "result": "Theorem A.1",
+        "pages": "6",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "volume-in"
+      },
+      "to": {
+        "paperId": "monodromy-periods",
+        "result": "Proposition 13.1",
+        "pages": "116–117",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "volume-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "体積の測定値を同時に集中させる。",
+        "en": "Concentrate volume tests simultaneously."
+      },
+      "hypotheses": {
+        "ja": "総虚数体上の非零の試験テンソルに局所上界と積不等式を適用し、非負の差の加重和を高さで抑える。",
+        "en": "Apply the local bound and product inequality to nonzero test tensors over a totally imaginary field. Height controls the weighted sum of nonnegative gaps."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../adelic-comparison/article.ja.md#theorem-a-1",
+          "to": "../monodromy-periods/article.ja.md#dependencies"
+        },
+        "en": {
+          "from": "../adelic-comparison/article.en.md#theorem-a-1",
+          "to": "../monodromy-periods/article.en.md#dependencies"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "bridge",
+      "from": {
+        "paperId": "adelic-comparison",
+        "result": "Proposition A.12",
+        "pages": "26",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "bridge-in"
+      },
+      "to": {
+        "paperId": "monodromy-periods",
+        "result": "Proof of Proposition 13.1",
+        "pages": "118",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "bridge-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "局所上界だけでは得られない次元項 $(\\lambda/2)\\log d$ を下界に残す。",
+        "en": "Retain the dimension term $(\\lambda/2)\\log d$ in the lower bound beyond what the local upper bound provides."
+      },
+      "hypotheses": {
+        "ja": "両側の指定脚の次元の積をそれぞれ $d$ とし、左右に $g>0$ ずつ離す。汎関数の増分の不足分を $\\mu$ とすると、損失は $2\\mu+O(\\lambda^2(\\log d)/g)$ である。",
+        "en": "The designated legs on each side have total dimension $d$. Move each side outward by $g>0$. If $\\mu$ is the shortfall in the increase of the functional, the loss is $2\\mu+O(\\lambda^2(\\log d)/g)$."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../adelic-comparison/article.ja.md#proposition-a-12",
+          "to": "../monodromy-periods/article.ja.md#dependencies"
+        },
+        "en": {
+          "from": "../adelic-comparison/article.en.md#proposition-a-12",
+          "to": "../monodromy-periods/article.en.md#dependencies"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "residue",
+      "from": {
+        "paperId": "adelic-comparison",
+        "result": "Theorem D.9 and §D7",
+        "pages": "108–110",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "residue-in"
+      },
+      "to": {
+        "paperId": "monodromy-periods",
+        "result": "§5.1 and Proposition 7.1",
+        "pages": "27–28, 39",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "residue-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "旗の部分商で同じ測定を比較する。",
+        "en": "Compare the same measurements on flag subquotients."
+      },
+      "hypotheses": {
+        "ja": "上下を切った帯で部分対象と商をとる。次数ごとの操作が代表元の選択によらないことを使う。",
+        "en": "Use subobjects and quotients on capped bands, where the graded operations are independent of the representatives."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../adelic-comparison/article.ja.md#dependencies",
+          "to": "../monodromy-periods/article.ja.md#proof-1-step-3"
+        },
+        "en": {
+          "from": "../adelic-comparison/article.en.md#dependencies",
+          "to": "../monodromy-periods/article.en.md#proof-1-step-3"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "profile",
+      "from": {
+        "paperId": "adelic-comparison",
+        "result": "Theorem H.1(3)",
+        "pages": "182",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "profile-in"
+      },
+      "to": {
+        "paperId": "monodromy-periods",
+        "result": "§§8.4, 9.3",
+        "pages": "62, 73",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "profile-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "カスプで Hodge 旗の標準プロファイルを得る。",
+        "en": "Supply the standard Hodge profile at a cusp."
+      },
+      "hypotheses": {
+        "ja": "直線弧の対数半径を $Ck$ として (H1) を満たし、許容される格子上で上位桁のブロックを測る。",
+        "en": "The straight arc has logarithmic radius $Ck$ as required in (H1). Measure blocks of leading digits on admissible grids."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../adelic-comparison/article.ja.md#theorem-h-1",
+          "to": "../monodromy-periods/article.ja.md#dependencies"
+        },
+        "en": {
+          "from": "../adelic-comparison/article.en.md#theorem-h-1",
+          "to": "../monodromy-periods/article.en.md#dependencies"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "fixed",
+      "from": {
+        "paperId": "monodromy-periods",
+        "result": "Corollary 7.2",
+        "pages": "40",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "fixed-in"
+      },
+      "to": {
+        "paperId": "complex-schanuel",
+        "result": "Proposition 3.2",
+        "pages": "11–12",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "citation": "fixed-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "代数的な端点に対し周期の多項式関係を排除する。",
+        "en": "Exclude polynomial relations for algebraic endpoints."
+      },
+      "hypotheses": {
+        "ja": "$2\\pi i,z_1,\\ldots,z_s$ の有理独立性から、次数を固定した恒等元での評価の移動が有限拡大後も双対を張る。",
+        "en": "Rational independence of $2\\pi i,z_1,\\ldots,z_s$ makes the translates of evaluation at the identity span the bounded-degree dual after every finite extension."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../monodromy-periods/article.ja.md#proof-2",
+          "to": "../complex-schanuel/article.ja.md#proof-2-step-1"
+        },
+        "en": {
+          "from": "../monodromy-periods/article.en.md#proof-2",
+          "to": "../complex-schanuel/article.en.md#proof-2-step-1"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "sheet",
+      "from": {
+        "paperId": "monodromy-periods",
+        "result": "Lemmas 4.1–4.2",
+        "pages": "22–24",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "sheet-in"
+      },
+      "to": {
+        "paperId": "complex-schanuel",
+        "result": "§4",
+        "pages": "12–14",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "citation": "sheet-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "同一の閉点の共役を指定された持ち上げに戻す。",
+        "en": "Return conjugates of one closed point to prescribed lifts."
+      },
+      "hypotheses": {
+        "ja": "細かいシート上での多項式の下界と連結有限エタール被覆を使い、標識ごとに埋込みの集合を確保する。",
+        "en": "Use the polynomial gap on the fine sheet and connected finite étale covers to obtain packets of embeddings for the markings."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../monodromy-periods/article.ja.md#proof-1-step-1",
+          "to": "../complex-schanuel/article.ja.md#proof-3-step-1"
+        },
+        "en": {
+          "from": "../monodromy-periods/article.en.md#proof-1-step-1",
+          "to": "../complex-schanuel/article.en.md#proof-3-step-1"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "index",
+      "from": {
+        "paperId": "monodromy-periods",
+        "result": "Theorem 6.1",
+        "pages": "35",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "index-in"
+      },
+      "to": {
+        "paperId": "complex-schanuel",
+        "result": "§4 and §6.2",
+        "pages": "13–14, 19",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "citation": "index-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "評価行の軌道を有理部分空間に降ろし、格子の指数を抑える。",
+        "en": "Descend the row orbit and bound its lattice index."
+      },
+      "hypotheses": {
+        "ja": "次数と打切りを固定し、低い高さの整係数の行に適用する。指数 $k^{o(1)}$ の損失を桁の精度と比較する。",
+        "en": "Fix the degree and truncation. Apply the estimate to low-height integral rows and compare the index loss $k^{o(1)}$ with digit precision."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../monodromy-periods/article.ja.md#proof-3-step-1",
+          "to": "../complex-schanuel/article.ja.md#proof-3-step-3"
+        },
+        "en": {
+          "from": "../monodromy-periods/article.en.md#proof-3-step-1",
+          "to": "../complex-schanuel/article.en.md#proof-3-step-3"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "jet",
+      "from": {
+        "paperId": "monodromy-periods",
+        "result": "Proposition 7.1",
+        "pages": "38–40",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "jet-in"
+      },
+      "to": {
+        "paperId": "complex-schanuel",
+        "result": "Proposition 6.1, §§6.1–6.2",
+        "pages": "17–20",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "citation": "jet-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "平均ジェット次数を打切りによらず次数の定数倍で抑える。",
+        "en": "Bound the mean jet order by a constant times the degree independently of truncation."
+      },
+      "hypotheses": {
+        "ja": "横断的な旗、安定な有理部分空間の鎖、同時に比較できる標識を用いる。重みと Hodge 指数は絶対値が $2d$ 以下である。",
+        "en": "Use a transverse filtration, a stable rational chain and simultaneous markings. Absolute weights and Hodge indices are bounded by $2d$."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../monodromy-periods/article.ja.md#proposition-7-1",
+          "to": "../complex-schanuel/article.ja.md#proof-3-step-3"
+        },
+        "en": {
+          "from": "../monodromy-periods/article.en.md#proposition-7-1",
+          "to": "../complex-schanuel/article.en.md#proof-3-step-3"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "conjugation",
+      "from": {
+        "paperId": "monodromy-periods",
+        "result": "Theorem 6.1",
+        "pages": "35",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "conjugation-in"
+      },
+      "to": {
+        "paperId": "mumford-tate-abelian",
+        "result": "§§2.1–2.2",
+        "pages": "4–5",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf",
+        "citation": "conjugation-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "共役作用素の張る空間を有理数体上で定義する。",
+        "en": "Define the span of conjugation operators over the rationals."
+      },
+      "hypotheses": {
+        "ja": "$E=\\operatorname{End}(W)$ の基底を一つの組として扱う。偏極とトレース双対性で双対の捻りを $H^1(A)^{\\otimes 2}$ の直和に移し、アフィン曲面で実現する。",
+        "en": "Use one tuple of basis elements of $E=\\operatorname{End}(W)$. Polarization and trace duality realize the twisted dual through copies of $H^1(A)^{\\otimes 2}$ on an affine surface."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../monodromy-periods/article.ja.md#proof-3-step-1",
+          "to": "../mumford-tate-abelian/article.ja.md#proof-1-step-2"
+        },
+        "en": {
+          "from": "../monodromy-periods/article.en.md#proof-3-step-1",
+          "to": "../mumford-tate-abelian/article.en.md#proof-1-step-2"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "periods",
+      "from": {
+        "paperId": "monodromy-periods",
+        "result": "Theorem 7.3",
+        "pages": "41",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "periods-in"
+      },
+      "to": {
+        "paperId": "mumford-tate-abelian",
+        "result": "Periods",
+        "pages": "16",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf",
+        "citation": "periods-use"
+      },
+      "kind": "consequence",
+      "role": {
+        "ja": "全周期行列の超越次数の下界 $\\dim G_2$ を与える。",
+        "en": "Bound the transcendence degree of the full period matrix below by $\\dim G_2$."
+      },
+      "hypotheses": {
+        "ja": "$H^1(A)$ の作用は $H_1(A)$ の双対。05 の Theorem 1.1 を $\\ell=2$ に適用して次元を同定する。",
+        "en": "The action on $H^1(A)$ is dual to that on $H_1(A)$. Apply Theorem 1.1 of 05 at $\\ell=2$ to identify the dimension."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../monodromy-periods/article.ja.md#theorem-7-3",
+          "to": "../mumford-tate-abelian/article.ja.md#proof-1-step-4"
+        },
+        "en": {
+          "from": "../monodromy-periods/article.en.md#theorem-7-3",
+          "to": "../mumford-tate-abelian/article.en.md#proof-1-step-4"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "torsor",
+      "from": {
+        "paperId": "monodromy-periods",
+        "result": "Theorem 7.3",
+        "pages": "41",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "torsor-in"
+      },
+      "to": {
+        "paperId": "odd-zeta-values",
+        "result": "Proposition 5.1",
+        "pages": "13",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+        "citation": "torsor-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "周期点での評価 $k[T_N]\\to\\mathbb C$ の単射性を得る。",
+        "en": "Prove that evaluation $k[T_N]\\to\\mathbb C$ at the period point is injective."
+      },
+      "hypotheses": {
+        "ja": "§3 の実現と Proposition 4.2 の稠密性で群を $H_N$ と同定する。逆行列の分母を払うと、関係はトーサー全体で消える。",
+        "en": "The realization of §3 and density in Proposition 4.2 identify the group with $H_N$. Clear determinants in the inverse matrix to extend vanishing to the entire torsor."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../monodromy-periods/article.ja.md#theorem-7-3",
+          "to": "../odd-zeta-values/article.ja.md#proof-2-step-3"
+        },
+        "en": {
+          "from": "../monodromy-periods/article.en.md#theorem-7-3",
+          "to": "../odd-zeta-values/article.en.md#proof-2-step-3"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "grid",
+      "from": {
+        "paperId": "arithmetic-tensor-geometry",
+        "result": "Theorem 1.1, (1.1)",
+        "pages": "2–3",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "citation": "grid-in"
+      },
+      "to": {
+        "paperId": "leopoldt-gross-kuzmin",
+        "result": "(5.4) and Lemma 5.3",
+        "pages": "28–29",
+        "version": "2026-12-08",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf",
+        "citation": "grid-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "テンソル冪の重みの損失を $O(1)$ に抑える。",
+        "en": "Bound the loss in weight on a tensor power by $O(1)$."
+      },
+      "hypotheses": {
+        "ja": "$Y=T_{\\rm id}^{\\otimes t}$ は共有添字の積。トレースの可除指数 $q$ は丸めの分母指数 $m$ より十分大きく、$(\\alpha+\\beta)\\log D_Y=o(1)$ となる。",
+        "en": "The target $Y=T_{\\rm id}^{\\otimes t}$ is a product of diagonals. Trace divisibility $q$ dominates the rounding exponent $m$ enough that $(\\alpha+\\beta)\\log D_Y=o(1)$."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../arithmetic-tensor-geometry/article.ja.md#theorem-1-1",
+          "to": "../leopoldt-gross-kuzmin/article.ja.md#proof-1"
+        },
+        "en": {
+          "from": "../arithmetic-tensor-geometry/article.en.md#theorem-1-1",
+          "to": "../leopoldt-gross-kuzmin/article.en.md#proof-1"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "weak",
+      "from": {
+        "paperId": "leopoldt-gross-kuzmin",
+        "result": "Theorem 1.1",
+        "pages": "1",
+        "version": "2026-12-08",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf",
+        "citation": "weak-in"
+      },
+      "to": {
+        "paperId": "padic-schanuel",
+        "result": "Proposition 4.1",
+        "pages": "20",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+        "citation": "weak-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "極小関係に超越的な指数値を確保する。",
+        "en": "Force a transcendental exponential in a minimal relation."
+      },
+      "hypotheses": {
+        "ja": "全ての $y_i=E(u_i)$ が代数的なら、開円板上で $\\log_p y_i=u_i$ は有理独立。従って超越次数は $n$ となり Lemma 2.2 に反する。",
+        "en": "If all $y_i=E(u_i)$ were algebraic, the rationally independent $\\log_p y_i=u_i$ on the open disk would give transcendence degree $n$, contradicting Lemma 2.2."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../leopoldt-gross-kuzmin/article.ja.md#theorem-1-1",
+          "to": "../padic-schanuel/article.ja.md#proof-1-step-1"
+        },
+        "en": {
+          "from": "../leopoldt-gross-kuzmin/article.en.md#theorem-1-1",
+          "to": "../padic-schanuel/article.en.md#proof-1-step-1"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "height",
+      "from": {
+        "paperId": "monodromy-periods",
+        "result": "Lemma 2.5",
+        "pages": "11",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "height-in"
+      },
+      "to": {
+        "paperId": "padic-schanuel",
+        "result": "(6.7)",
+        "pages": "39",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+        "citation": "height-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "一つの閉点で有限個の高さを同時に近似する。",
+        "en": "Approximate finitely many heights at one closed point."
+      },
+      "hypotheses": {
+        "ja": "整な射影平坦モデルの一般ファイバーは滑らかで正次元。算術的豊富束または一般に有限な支配射による引戻しを用いる。",
+        "en": "The integral projective flat model has smooth positive-dimensional generic fiber. Use an arithmetically ample bundle or its pullback by a dominant generically finite map."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../monodromy-periods/article.ja.md#sources",
+          "to": "../padic-schanuel/article.ja.md#proof-1-step-3"
+        },
+        "en": {
+          "from": "../monodromy-periods/article.en.md#sources",
+          "to": "../padic-schanuel/article.en.md#proof-1-step-3"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "kummer",
+      "from": {
+        "paperId": "monodromy-periods",
+        "result": "Lemma 3.1",
+        "pages": "18",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "kummer-in"
+      },
+      "to": {
+        "paperId": "padic-schanuel",
+        "result": "Lemma 6.3",
+        "pages": "43–44",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+        "citation": "kummer-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "根の選択に使える Kummer 移動の指数を制御する。",
+        "en": "Control the index of Kummer translations available to choose roots."
+      },
+      "hypotheses": {
+        "ja": "滑らかで幾何学的に整な被覆上で $y_i$ は単元。体次数とグラフの次数を $k^{o(1)}$ に抑える。",
+        "en": "The $y_i$ are units on a smooth geometrically integral cover. The field degree and graph degree are $k^{o(1)}$."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../monodromy-periods/article.ja.md#sources",
+          "to": "../padic-schanuel/article.ja.md#proof-1-step-3"
+        },
+        "en": {
+          "from": "../monodromy-periods/article.en.md#sources",
+          "to": "../padic-schanuel/article.en.md#proof-1-step-3"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "cusp",
+      "from": {
+        "paperId": "monodromy-periods",
+        "result": "Theorem 5.4",
+        "pages": "32",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "cusp-in"
+      },
+      "to": {
+        "paperId": "padic-schanuel",
+        "result": "§9",
+        "pages": "100–101",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+        "citation": "cusp-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "カスプで重み部分商の極限の旗を読み取る。",
+        "en": "Read off the limiting flag of a weight subquotient at a cusp."
+      },
+      "hypotheses": {
+        "ja": "穿孔でユニポテント、選んだ部分商上ではモノドロミーは自明。十分広い帯を固定してから半径 $\\exp(-Ck)$ を選ぶ。",
+        "en": "Monodromy is unipotent at the puncture and trivial on the chosen subquotient. Fix a sufficiently wide band before choosing radius $\\exp(-Ck)$."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../monodromy-periods/article.ja.md#dependencies",
+          "to": "../padic-schanuel/article.ja.md#dependencies"
+        },
+        "en": {
+          "from": "../monodromy-periods/article.en.md#dependencies",
+          "to": "../padic-schanuel/article.en.md#dependencies"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "local",
+      "from": {
+        "paperId": "adelic-comparison",
+        "result": "Theorem A.1",
+        "pages": "6",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "local-in"
+      },
+      "to": {
+        "paperId": "padic-schanuel",
+        "result": "§§7–8",
+        "pages": "48, 83",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+        "citation": "local-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "各素点での測定を同時に選び、無限素点での劣調和性を得る。",
+        "en": "Choose local measurements and obtain subharmonicity at infinity."
+      },
+      "hypotheses": {
+        "ja": "総虚数体上で $\\lambda=\\theta>0$ とする。無限素点の測定を正則な族に制限し、極の寄与を補正する。",
+        "en": "Set $\\lambda=\\theta>0$ over a totally imaginary field. Restrict the archimedean measurement to holomorphic families and correct for poles."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../adelic-comparison/article.ja.md#theorem-a-1",
+          "to": "../padic-schanuel/article.ja.md#proof-1-step-3"
+        },
+        "en": {
+          "from": "../adelic-comparison/article.en.md#theorem-a-1",
+          "to": "../padic-schanuel/article.en.md#proof-1-step-3"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "energy",
+      "from": {
+        "paperId": "adelic-comparison",
+        "result": "Theorem E.15",
+        "pages": "130–131",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "energy-in"
+      },
+      "to": {
+        "paperId": "padic-schanuel",
+        "result": "§9",
+        "pages": "108",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+        "citation": "energy-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "二つの旗を比較した場のエネルギーを両者の和で抑える。",
+        "en": "Bound the energy of the comparison by the sum of the two energies."
+      },
+      "hypotheses": {
+        "ja": "遷移行列が実整行列なので、複素共役をとっても同じ整モノドロミーをもつ。",
+        "en": "Real integral transition matrices give the same integral monodromy after conjugation."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../adelic-comparison/article.ja.md#sources",
+          "to": "../padic-schanuel/article.ja.md#dependencies"
+        },
+        "en": {
+          "from": "../adelic-comparison/article.en.md#sources",
+          "to": "../padic-schanuel/article.en.md#dependencies"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "modes",
+      "from": {
+        "paperId": "adelic-comparison",
+        "result": "Theorem C.29",
+        "pages": "95–96",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "modes-in"
+      },
+      "to": {
+        "paperId": "padic-schanuel",
+        "result": "§9",
+        "pages": "112–113",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+        "citation": "modes-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "主部から別の穴の Taylor 係数への移送を評価する。",
+        "en": "Control transport from a principal part to Taylor coefficients at another hole."
+      },
+      "hypotheses": {
+        "ja": "$(u-a)^{D_*}$ で割って負の次数に移す。他の極は固定因子で抑え、正規化したモード長を上下から抑える。",
+        "en": "Divide by $(u-a)^{D_*}$ to move the jet to negative degrees. Bound other poles by a fixed divisor and normalized mode lengths above and away from zero."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../adelic-comparison/article.ja.md#sources",
+          "to": "../padic-schanuel/article.ja.md#dependencies"
+        },
+        "en": {
+          "from": "../adelic-comparison/article.en.md#sources",
+          "to": "../padic-schanuel/article.en.md#dependencies"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "mask",
+      "from": {
+        "paperId": "arithmetic-tensor-geometry",
+        "result": "Theorem A.1",
+        "pages": "92",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "citation": "mask-in"
+      },
+      "to": {
+        "paperId": "padic-schanuel",
+        "result": "Appendix A",
+        "pages": "147",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+        "citation": "mask-use"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "基数変更後のマスクの費用を計算する。",
+        "en": "Evaluate the masks after changing radix."
+      },
+      "hypotheses": {
+        "ja": "$(u,u+f(x))$ の組が加法符号を定める。平面上の切断階数を自然対数で積分する。",
+        "en": "The pairs $(u,u+f(x))$ define an additive code. Integrate log cut ranks in natural units on the plane."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../arithmetic-tensor-geometry/article.ja.md#sources",
+          "to": "../padic-schanuel/article.ja.md#dependencies"
+        },
+        "en": {
+          "from": "../arithmetic-tensor-geometry/article.en.md#sources",
+          "to": "../padic-schanuel/article.en.md#dependencies"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "adapt",
+      "from": {
+        "paperId": "complex-schanuel",
+        "result": "Proposition 2.1 and Lemma 5.1",
+        "pages": "7, 15",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "citation": "adapt-in"
+      },
+      "to": {
+        "paperId": "padic-schanuel",
+        "result": "§4",
+        "pages": "20, 22",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+        "citation": "adapt-use"
+      },
+      "kind": "background",
+      "role": {
+        "ja": "留数と Noether 性の議論を形式的な直線に適応する。",
+        "en": "Adapt the residue and Noetherian arguments to formal lines."
+      },
+      "hypotheses": {
+        "ja": "局所像に含まれる部分群の代わりに直線との接触を調べる。複素 Schanuel の結論は使わない。",
+        "en": "Test contact with a line in the local image. This does not use the complex Schanuel conclusion."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../complex-schanuel/article.ja.md#proposition-2-1",
+          "to": "../padic-schanuel/article.ja.md#proof-1-step-2"
+        },
+        "en": {
+          "from": "../complex-schanuel/article.en.md#proposition-2-1",
+          "to": "../padic-schanuel/article.en.md#proof-1-step-2"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    },
+    {
+      "id": "reverse",
+      "from": {
+        "paperId": "padic-schanuel",
+        "result": "Theorem A",
+        "pages": "1",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+        "citation": "reverse-in"
+      },
+      "to": {
+        "paperId": "leopoldt-gross-kuzmin",
+        "result": "Theorem 1.1",
+        "pages": "1",
+        "version": "2026-12-08",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf",
+        "citation": "reverse-use"
+      },
+      "kind": "generalization",
+      "role": {
+        "ja": "強い主張から対数の場合も従うという包含関係。",
+        "en": "The full assertion also implies the logarithmic case."
+      },
+      "hypotheses": {
+        "ja": "各数の付値を $p$ の冪で除き、共通の冪をとって $1+D_p$ に移す。08 §1.3 による逆向きの帰結であり、07 の証明の入力ではない。",
+        "en": "Clear valuation denominators, divide out powers of $p$ and take a common power into $1+D_p$. This is the converse implication in §1.3 of 08, outside the proof of 07."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Statement and selected use in the pinned PDFs, see article sources.json and review records. No recursive proof audit."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../padic-schanuel/article.ja.md#proof-1",
+          "to": "../leopoldt-gross-kuzmin/article.ja.md#theorem-1-1"
+        },
+        "en": {
+          "from": "../padic-schanuel/article.en.md#proof-1",
+          "to": "../leopoldt-gross-kuzmin/article.en.md#theorem-1-1"
+        }
+      },
+      "unresolved": "Full proof of input and all auxiliary hypotheses outside the stated scope."
+    }
+  ]
+}

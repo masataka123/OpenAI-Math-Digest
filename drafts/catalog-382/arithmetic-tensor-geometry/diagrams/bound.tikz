@@ -1,0 +1,14 @@
+\node[card] (n0) {\heading{1}{補助 wire で非拡大像を調べる}{Test nonexpansive images with probe wires}
+$d=w-\mathcal P_k(Z)>0,\qquad Y=(Y-L)+L$};
+\node[card,below=1.70cm of n0] (n1) {\heading{2}{境界の下界を計算する}{Compute the boundary lower bound}
+$n=RN,\qquad F_B=Nw_*$};
+\node[card,below=1.70cm of n1] (n2) {\heading{3}{残存する二つの比率を抑える}{Bound both retained fractions}
+$p_L\le\ell,\quad(1+3\epsilon)2^{-\ell}<1,\qquad p_G\le u,\quad uQ-(1-u)B>0$};
+\node[card,below=1.70cm of n2] (n3) {\heading{4}{一単位当たりの上界を境界と比べる}{Compare the upper bound per tile with the flux}
+$w_*-p_Zd+p_LK_L+p_GK_G+\Delta(S)h(p)$};
+\node[result,below=1.70cm of n3] (n4) {\heading{5}{損失に必要な補正量を得る}{Recover the required correction cost}
+$\theta d\le\alpha K_L+\beta K_G+\Delta(S)h(\theta,\alpha,\beta)$};
+\flow{n0}{n1}{\Tx{和が零となる条件から記号を復元し、各方向で境界の入力を決める。}{Recover symbols by zero-sum checks and determine the incoming boundary legs.}\\[4pt]\Cite{probe}\quad \Cite{box}};
+\flow{n1}{n2}{\Tx{符号付き置換でノルムを平均してから、残った因子を合同条件で選ぶ。}{Average norms with signed permutations before testing divisibility.}\\[4pt]\Cite{cut}};
+\flow{n2}{n3}{\Tx{同じ出現回数をまとめる。項を指定する費用はエントロピーで抑える。}{Collect equal counts and bound the cost of selecting terms by entropy.}\\[4pt]\Cite{ent}};
+\flow{n3}{n4}{\Tx{境界の下界と両立するように $\ell\downarrow\alpha,\ u\downarrow\beta$ とする。}{Let $\ell\downarrow\alpha,\ u\downarrow\beta$ and use the boundary lower bound.}\\[4pt]\Cite{flux}\quad \Cite{bound}};

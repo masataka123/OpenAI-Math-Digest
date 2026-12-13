@@ -1,0 +1,59 @@
+{
+  "catalogId": "382",
+  "order": 1,
+  "paperId": "arithmetic-tensor-geometry",
+  "title": "Arithmetic tensor geometry",
+  "displayName": "Arithmetic tensor geometry",
+  "citationKey": "OpenAI26a",
+  "author": "OpenAI",
+  "version": "2026-12-09",
+  "releasePathDate": "2026-12-11",
+  "sourceCommit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "pdfPages": 104,
+  "sha256": "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68",
+  "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+  "downloadUrl": "https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+  "checkedOn": "2026-12-13",
+  "externalSources": [
+    {
+      "id": "flat",
+      "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+      "authors": "OpenAI",
+      "version": "2026-11-24",
+      "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "pdfPages": 86,
+      "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+      "displayName": "Euclidean geometry in the asymptotic spectrum of tensors"
+    }
+  ],
+  "statements": [
+    "Theorem 1.1 pp. 2–3, including the factor on the difference in (1.1) checked against the page image",
+    "Corollary 1.2 p. 3, both assertions",
+    "Theorem 8.1 p. 27, grid and norm-only variants, excess and singleton cases"
+  ],
+  "proofPassages": [
+    "pp. 3, 8, 10–13, 15–16, 18–19, 23, 26–31, 33–36, 72–74. Statements and selected arguments, especially the two cutoffs and entropy estimate.",
+    "pp. 75, 79, 82–83, 92, 97 on uses and other inputs to companion papers",
+    "Editorial pass §7, pp. 23, 26. Integral decoding and the loss in norm, not the full interpolation construction."
+  ],
+  "dependencies": [
+    {
+      "from": "OpenAI26i Lemma 2.3 p. 10",
+      "to": "Proposition 3.1 p. 8, proof of Theorem 1.1 p. 74",
+      "role": "preserve jointly all rational evaluations under extension to C"
+    },
+    {
+      "from": "OpenAI26i §4.4 pp. 22–23",
+      "to": "Lemma 5.6 and Proposition 5.7 pp. 15–16",
+      "role": "fill isometric cube corners in a complete geodesic spectral space"
+    },
+    {
+      "from": "OpenAI26i Theorem 5.3 p. 25",
+      "to": "Theorem 4.2 pp. 10–11",
+      "role": "whole flat in the pointed ultralimit at an interior point"
+    }
+  ],
+  "unresolved": [
+    "Full construction and routing cost in §§9–15, proof of the boundary flux lemma, all arithmetic transfer hypotheses in §16 and proofs of the appendices were not independently checked. General tensor bounds outside Comparator scope."
+  ]
+}

@@ -1,0 +1,14 @@
+\node[card] (n0) {\heading{1}{次元帰納法で次の次元が存在しないと仮定する}{Assume the next dimension is missing}
+$\exists X:\mathbb R^k\hookrightarrow X,\qquad\forall X:\mathbb R^{k+1}\not\hookrightarrow X$};
+\node[card,below=1.70cm of n0] (n1) {\heading{2}{恒等テンソルの近似を比較する}{Compare the bounds for an approximate identity}
+$2E-o(E)\le\mathcal P_k(C)\le 2E-d_*E/2,\qquad d_*>0$};
+\node[card,below=1.70cm of n1] (n2) {\heading{3}{平面の有理評価を複素数体へ延長する}{Extend planar evaluations from the rationals}
+$\mathbb Q\subset\mathbb C,\qquad H=\Delta(S)\log_2\varphi_S$};
+\node[card,below=1.70cm of n2] (n3) {\heading{4}{共有添字の費用を固定する}{Fix the cost of the shared indices}
+$H(Y)=w(Y)=\sum_\nu\Delta(I_\nu)\log_2 d_\nu$};
+\node[result,below=1.70cm of n3] (n4) {\heading{5}{二種類の誤差による損失を抑える}{Bound the loss due to the two errors}
+$(1-\alpha-\beta)\bigl(w(Y)-\mathcal P(Z)\bigr)\le(\alpha+\beta)\operatorname{diam}(S)\log_2 D_Y+\Delta(S)\log_2 3$};
+\flow{n0}{n1}{\Tx{立方体の距離のずれを使って配線を圧縮し、元の座標対に戻す。}{Use the cube discrepancy to compress routing and return to the original pairs.}\\[4pt]\Cite{acc}\quad \Cite{recover}};
+\flow{n1}{n2}{\Tx{反対向きの端点での下界に矛盾する。次元を上げて平面を得る。}{The lower bound for opposite terminals rules this out. Increase the dimension.}\\[4pt]\Cite{rail}\quad \Cite{flat}};
+\flow{n2}{n3}{\Tx{有限配置上の同時評価を保ち、対角を平均幅で測る。}{Preserve joint evaluations and measure a diagonal by mean width.}\\[4pt]\Cite{scalar}\quad \Cite{diag}};
+\flow{n3}{n4}{\Tx{底を $2$ とし、三項のエントロピーを $\log_2 3$ で抑える。}{Use radix $2$ and bound the three-term entropy by $\log_2 3$.}\\[4pt]\Cite{bound}\quad \Cite{grid}};

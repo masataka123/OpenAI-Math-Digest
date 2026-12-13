@@ -1,0 +1,364 @@
+{
+  "catalogId": "382",
+  "paperId": "adelic-comparison",
+  "id": "OpenAI26b",
+  "title": "Adelic comparison for tensors and Hodge filtrations",
+  "displayName": "Adelic comparison for tensors and Hodge filtrations",
+  "authors": "OpenAI",
+  "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+  "version": "2026-12-09",
+  "releasePathDate": "2026-12-11",
+  "sourceCommit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "pdfPages": 218,
+  "sha256": "aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9",
+  "checkedOn": "2026-12-13",
+  "externalSources": [
+    {
+      "paperId": "arithmetic-tensor-geometry",
+      "id": "OpenAI26a",
+      "title": "Arithmetic tensor geometry",
+      "displayName": "Arithmetic tensor geometry",
+      "authors": "OpenAI",
+      "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+      "version": "2026-12-09",
+      "releasePathDate": "2026-12-11",
+      "sourceCommit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "pdfPages": 104,
+      "sha256": "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68",
+      "checkedLocations": [
+        {
+          "printedPage": "8",
+          "pdfPage": 8
+        },
+        {
+          "printedPage": "9",
+          "pdfPage": 9
+        },
+        {
+          "printedPage": "10",
+          "pdfPage": 10
+        },
+        {
+          "printedPage": "16",
+          "pdfPage": 16
+        },
+        {
+          "printedPage": "92",
+          "pdfPage": 92
+        },
+        {
+          "printedPage": "97",
+          "pdfPage": 97
+        }
+      ]
+    },
+    {
+      "id": "OpenAI26i",
+      "displayName": "Euclidean geometry in the asymptotic spectrum of tensors",
+      "authors": "OpenAI",
+      "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "version": "2026-11-24",
+      "pdfPages": 86,
+      "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+      "checkedLocations": [
+        {
+          "printedPage": "9",
+          "pdfPage": 9
+        },
+        {
+          "printedPage": "25",
+          "pdfPage": 25
+        }
+      ]
+    },
+    {
+      "id": "WZ25",
+      "displayName": "Asymptotic spectra: Theory, applications and extensions",
+      "authors": "Avi Wigderson and Jeroen Zuiddam",
+      "sourceUrl": "https://staff.fnwi.uva.nl/j.zuiddam/papers/convexity.pdf",
+      "version": "2025-08-05",
+      "pdfPages": 136,
+      "sha256": "8d4ccae38d685e2de6cefcaf725365be821c9be7c1932497af01e37f87a5684d",
+      "checkedLocations": [
+        {
+          "printedPage": "19",
+          "pdfPage": 19
+        },
+        {
+          "printedPage": "20",
+          "pdfPage": 20
+        },
+        {
+          "printedPage": "31",
+          "pdfPage": 31
+        },
+        {
+          "printedPage": "38",
+          "pdfPage": 38
+        }
+      ]
+    }
+  ],
+  "statements": [
+    "Theorem A.1 p. 6 (1)–(4), conventions pp. 5–7",
+    "Theorem H.1 p. 182 (1)–(3) with §§H1a–H1c pp. 180–182, consequence p. 183",
+    "Proposition A.12 p. 26 including the error bound"
+  ],
+  "proofPassages": [
+    "§A2 pp. 8, 10–12. Lemma A.6 opening p. 12, Lemma A.8 and Corollary A.9 p. 17, trace argument pp. 18–20. Envelope, parity and selection pp. 20–25. Bridge pp. 26–27.",
+    "§B6–B8 pp. 41–43, 46, §B10 p. 50, C.29 p. 95. G.9–G.12 pp. 172–177, G10 normalization p. 177.",
+    "§H3 pp. 190–191, H.9 and calibration pp. 192–196. Rank two and H.10 pp. 197–199. Path choice p. 199, H.12 p. 201, H.14 pp. 205–206, H9 reduction and H.16 pp. 207, 209–212, H10 simultaneous choice pp. 212–215."
+  ],
+  "dependencies": [
+    {
+      "id": "strict-early",
+      "from": {
+        "paperId": "arithmetic-tensor-geometry",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "Proposition 3.1",
+            "printed": "8",
+            "pdf": "8"
+          },
+          {
+            "result": "Theorem 3.4",
+            "printed": "9",
+            "pdf": "9"
+          },
+          {
+            "result": "Theorem 4.2",
+            "printed": "10",
+            "pdf": "10"
+          }
+        ]
+      },
+      "to": {
+        "paperId": "adelic-comparison",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "§A2",
+            "printed": "8",
+            "pdf": "8"
+          }
+        ]
+      },
+      "kind": "direct",
+      "role": "Strict comparison, curvature and width.",
+      "hypotheses": "Nonnegative weight, nonzero products with a shared label, restriction to a flat.",
+      "checking": "a, 2026-12-13. Statement and use as described in the bilingual article. No independent proof audit."
+    },
+    {
+      "id": "plane-extend",
+      "from": {
+        "paperId": "arithmetic-tensor-geometry",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "Theorem 5.8",
+            "printed": "16",
+            "pdf": "16"
+          }
+        ]
+      },
+      "to": {
+        "paperId": "adelic-comparison",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "Lemmas A.4–A.5",
+            "printed": "10–12",
+            "pdf": "10–12"
+          },
+          {
+            "result": "Corollary A.9 and §A6",
+            "printed": "17–20",
+            "pdf": "17–20"
+          }
+        ]
+      },
+      "kind": "direct",
+      "role": "Modular plane before scalar extension.",
+      "hypotheses": "Rationally placed tensors, compatible first and second coordinates.",
+      "checking": "a, 2026-12-13. Statement and use as described in the bilingual article. No independent proof audit."
+    },
+    {
+      "id": "cut-bits",
+      "from": {
+        "paperId": "arithmetic-tensor-geometry",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "Theorem A.1",
+            "printed": "92",
+            "pdf": "92"
+          }
+        ]
+      },
+      "to": {
+        "paperId": "adelic-comparison",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "Lemma A.11",
+            "printed": "23–24",
+            "pdf": "23–24"
+          }
+        ]
+      },
+      "kind": "direct",
+      "role": "Whole-flat rate of an additive code.",
+      "hypotheses": "Unsigned binary code from a parity network on a whole Euclidean spectral flat.",
+      "checking": "a, 2026-12-13. Statement and use as described in the bilingual article. No independent proof audit."
+    },
+    {
+      "id": "cut-mask",
+      "from": {
+        "paperId": "arithmetic-tensor-geometry",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "Theorem A.1",
+            "printed": "92",
+            "pdf": "92"
+          }
+        ]
+      },
+      "to": {
+        "paperId": "adelic-comparison",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "Lemma B.15",
+            "printed": "46",
+            "pdf": "46"
+          }
+        ]
+      },
+      "kind": "direct",
+      "role": "Evaluate the cold volume of the mask generator by Gaussian cuts.",
+      "hypotheses": "Additive code indicator on a whole Euclidean spectral flat. Ranks are converted to natural logarithms.",
+      "checking": "a, 2026-12-13. Statement and use as described in the bilingual article. No independent proof audit."
+    },
+    {
+      "id": "exterior-wire",
+      "from": {
+        "paperId": "arithmetic-tensor-geometry",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "Theorem B.1",
+            "printed": "97",
+            "pdf": "97"
+          }
+        ]
+      },
+      "to": {
+        "paperId": "adelic-comparison",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "§B7",
+            "printed": "42–43",
+            "pdf": "42–43"
+          }
+        ]
+      },
+      "kind": "direct",
+      "role": "Scored exterior powers compare the two alternatives in a switch.",
+      "hypotheses": "Spanning columns over the data field with input subsets of a finite color set. Retain the finite-length error.",
+      "checking": "a, 2026-12-13. Statement and use as described in the bilingual article. No independent proof audit."
+    },
+    {
+      "id": "estrict-early",
+      "from": {
+        "paperId": "OpenAI26i",
+        "version": "2026-11-24",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "Lemma 2.2",
+            "printed": "9",
+            "pdf": "9"
+          },
+          {
+            "result": "Theorem 5.3",
+            "printed": "25",
+            "pdf": "25"
+          }
+        ]
+      },
+      "to": {
+        "paperId": "adelic-comparison",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "§A2",
+            "printed": "8",
+            "pdf": "8"
+          }
+        ]
+      },
+      "kind": "direct",
+      "role": "Strict comparison and shared-label width, also used through OpenAI26a.",
+      "hypotheses": "Same nonnegative weights and shared-label products.",
+      "checking": "a, 2026-12-13. Statement and use as described in the bilingual article. No independent proof audit."
+    },
+    {
+      "id": "preorder-extend",
+      "from": {
+        "paperId": "WZ25",
+        "version": "2025-08-05",
+        "sourceUrl": "https://staff.fnwi.uva.nl/j.zuiddam/papers/convexity.pdf",
+        "locations": [
+          {
+            "result": "Definition 2.4",
+            "printed": "19–20",
+            "pdf": "19–20"
+          },
+          {
+            "result": "Theorem 3.22",
+            "printed": "38",
+            "pdf": "38"
+          },
+          {
+            "result": "Definition 3.1",
+            "printed": "31",
+            "pdf": "31"
+          }
+        ]
+      },
+      "to": {
+        "paperId": "adelic-comparison",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "locations": [
+          {
+            "result": "Lemmas A.4–A.5",
+            "printed": "10–12",
+            "pdf": "10–12"
+          }
+        ]
+      },
+      "kind": "direct",
+      "role": "Spectral comparison after extending scalar data.",
+      "hypotheses": "Strassen preorder on tensor classes with ordinary integer comparison, projections and bounds by sums of units.",
+      "checking": "a, 2026-12-13. Statement and use as described in the bilingual article. No independent proof audit."
+    }
+  ],
+  "unresolved": [
+    "Not a proof audit of A4–A6, §§B–G, H7 radii, their full analytic estimates or all external inputs. Comparator scope in lean/docs/382.md excludes this general comparison."
+  ]
+}

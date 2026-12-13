@@ -1,0 +1,7 @@
+\node[card] (n1) {\heading{1}{有限生成体を滑らかな底の関数体とする}{Realize the field as the function field of a smooth base}$F\subset\mathbb C,\quad x\in S(\mathbb C),\qquad G_\ell(B)\subset\operatorname{MT}(B)_{\mathbb Q_\ell}$};
+\node[card,below=2.05cm of n1] (n2) {\heading{2}{数体上の定理を各代数点に使う}{Apply the number field theorem at each algebraic point}$\operatorname{MT}(B_b)_{\mathbb Q_\ell}=G_\ell(B_b)\subset G_\ell(B)$};
+\flow{n1}{n2}{\Tx{有限捩れの比較で近傍の代数点の作用を同じ座標に移す。}{Use finite torsion to compare nearby algebraic fibers in a common marking.}\\[3pt]\Cite{absolute}\quad \Cite{specialproof}};
+\node[card,below=2.05cm of n2] (n3) {\heading{3}{Hodge 射を極限で回収する}{Recover the Hodge morphism by continuity}$J=\langle\operatorname{MT}(B_b)\rangle,\quad h_x(\mathbb C^\times)\subset J(\mathbb R)$};
+\flow{n2}{n3}{\Tx{有限積の閉包で最大次元をとり、基礎体の拡大と生成を交換する。}{Take a maximal-dimensional product closure to commute generation with base change.}\\[3pt]\Cite{abelian}\quad \Cite{specialproof}};
+\node[result,below=2.05cm of n3] (n4) {\heading{4}{全素数で 1-モチーフの比較を得る}{Compare 1-motives at every prime}$G_\ell(P)=\operatorname{MT}(P)_{\mathbb Q_\ell}$};
+\flow{n3}{n4}{\Tx{代数点の稠密性を使い、有限拡大でも重さの議論を適用する。}{Use density of algebraic points and repeat the weight argument over finite extensions.}\\[3pt]\Cite{pure}\quad \Cite{specialproof}};

@@ -1,0 +1,9 @@
+\node[card] (n1) {\heading{1}{二進像の連結成分を比較する}{Compare the connected dyadic image}$D=G_2\subset M_2,\qquad Z(D)^\circ=Z(M_2)^\circ,\qquad \operatorname{End}_D=\operatorname{End}_{M_2}$};
+\node[card,below=2.05cm of n1] (n2) {\heading{2}{有理部分群を取り出す}{Recover a rational subgroup}$S_{\mathbb Q_2}=\langle c_g:g\in\Gamma\rangle,\quad R=\{g\in M:c_g\in S\}^\circ$};
+\flow{n1}{n2}{\Tx{行列単位を一度に動かし、共役作用の張る空間を降下させる。}{Move all matrix units together to descend the span of conjugations.}\\[3pt]\Cite{orb}\quad \Cite{conjugate}};
+\node[card,below=2.05cm of n2] (n3) {\heading{3}{各単純因子について正規化を移す}{Transfer normalization factor by factor}$R_{\mathbb Q_2}=D,\qquad H\subset R^{\mathrm{der}}\ \Longrightarrow\ M\subset N(H)$ \Tx{（各概単純因子）}{(each almost simple factor)}};
+\flow{n2}{n3}{\Tx{内部微分と共通の可換環を用いて余分な接ベクトルを除く。}{Use inner derivations and the common commutant to remove extra directions.}\\[3pt]\Cite{basic}\quad \Cite{recover}};
+\node[card,below=2.05cm of n3] (n4) {\heading{4}{全素数での等式と周期の下界を結ぶ}{Use the equality at every prime in the period bound}$G_\ell=M_{\mathbb Q_\ell},\qquad\dim G_2=\dim M$};
+\flow{n3}{n4}{\Tx{補イデアルを消し、二進での階数の一致を全素数に移す。}{Kill the complementary ideal and pass from rank equality at two to all primes.}\\[3pt]\Cite{normal}\quad \Cite{rank}};
+\node[result,below=2.05cm of n4] (n5) {\heading{5}{全周期行列の超越次数を得る}{Obtain the transcendence degree of the full period matrix}$\operatorname{trdeg}_{\overline{\mathbb Q}}\overline{\mathbb Q}(P_A)=\dim M$};
+\flow{n4}{n5}{\Tx{双対表現の軌道次元を Deligne の上界と合わせる。}{Combine the dual orbit dimension with Deligne’s upper bound.}\\[3pt]\Cite{lower}\quad \Cite{upper}};

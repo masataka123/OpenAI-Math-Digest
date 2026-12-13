@@ -1,0 +1,5 @@
+\node[card] (c1) {\heading{01}{単数の像をとる}{Take the image of the units}$\mathcal U=\lambda_1(U_{\mathbb C_p})\subset\mathbb C_p[G]$};
+\node[card] (c2) [below=18mm of c1] {\heading{02}{商への射影を合成する}{Compose with the quotient projection}$\operatorname{rank}(\pi_Z\lambda_1)\ge\operatorname{rank}(\pi_Z|_Y)$};
+\flow{c1}{c2}{\Tx{一般の同変写像で非零の小行列式を保つ。}{Genericity preserves each nonzero minor.}\\[3pt]\Cite{equiv}};
+\node[result] (c3) [below=18mm of c2] {\heading{03}{共通部分の次元を比較する}{Compare intersection dimensions}$\dim(\mathcal U\cap Z)\le\dim(Y\cap Z)$};
+\flow{c2}{c3}{\Tx{局所正規基底の変更は右加群を保つ。}{Changes of local normal basis preserve the right module.}\\[3pt]\Cite{intersection}};

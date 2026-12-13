@@ -1,0 +1,11 @@
+# 382 adelic-comparison / a
+- 制作セット1.4。gpt-6.3-astra / high 指定（今回の指定、MODEL_PROVENANCE.json参照）。
+- 初稿 2026-12-13 08:52 JST 開始、09:52 JST 締切。
+- 09:00:23 JST 初稿引渡し（約8分）。日英記事、sources.json、citations.json、diagrams/ 内の日英3組の図、自己完結TeXと生成記録。別担当 b の内容点検待ち。
+- 原典読解・照合は sources.json の statements / proofPassages / dependencies を参照。02、01 と外部共有キャッシュ OpenAI26i、WZ25 の該当記述を照合。参照した Theorem A.1 は自論文のアデール比較と 01 の切断公式を区別。01 Theorems 8.1, 16.4 は関連する証明手法として扱う。公式 Lean 対象外の記述は lean/docs/382.md の Scope。
+- 再生成はリポジトリ直下から node scripts/sync-citations.mjs --registry drafts/catalog-382/adelic-comparison/citations.json と python3 drafts/catalog-382/adelic-comparison/diagrams/render.py。node、Python、XeLaTeX、xeCJK、Harano Aji、dvisvgm が必要。
+- --check --text-only 成功。renderDraft 日英の全主張・結論アンカー、図数、マーカー消去を確認。共通表示が英字段落番号をまだ自動付与しないため、両主定理の見出しに空の span でアンカーを明示した。現行の共通処理は同じ ID がある場合の二重付与を避ける。sharp で日英全 SVG を画像化し、見出し・式・矢印・引用に欠けと重なりがないことを目視。各言語20リンク。
+- 034 Schnell の主張から図・段階への順序、033 Orbifold Iitaka の図前文献案内、改訂063・051の主張欄を構成上の見本にした。実画面比較、サイトとの同期、冊子PDFと公開は対象外。数学的未確認は sources.json と両記事末尾。全証明の独立検証なし。
+- 09:11 JST 表示用追補。依存表の空行を除き renderDraft で日英とも表1組・見出し込み7行を確認。数式・主張・図の変更なし。
+- 09:13 JST 編集用の依存記録に引用台帳の版・箇所・URLと適用仮定を構造化して収録し、--check --text-only を再確認。
+- 09:20 JST 別担当 b の内容点検を受領。依存記録の構造化後の指紋も含め coordination/catalog-382/review/b.md に記録。今回の点検範囲の未処理修正なし。

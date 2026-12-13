@@ -1,0 +1,9 @@
+\node[card] (n1) {\heading{1}{各 Hodge 成分に格子点を置く}{Place a grid node on each Hodge summand}$V^{i,j}\longmapsto W_{ij},\qquad J(y)\le o(r/k)\operatorname{area}(C)$};
+\node[card,below=2.05cm of n1] (n2) {\heading{2}{両基準状態への距離から大きさを得る}{Determine size from the two anchor distances}$d(y,b_m)^2=d(x,b_e)^2,\qquad \mathrm{size}(y)=\lim d_0u_k\log(2)/r$};
+\flow{n1}{n2}{\Tx{主部をジェットに移し、二方向のせん断を較正する。}{Transport principal parts to jets and calibrate both shear directions.}\\[3pt]\Cite{mero}\quad \Cite{leak}};
+\node[card,below=2.05cm of n2] (n3) {\heading{3}{二つの集合で対数体積を同じ値に集中させる}{Concentrate log volumes around one target in both packets}$1+\log k+h_b+A=o(\delta S),\qquad |\mathrm{vol}-E_\infty|/R_0\to0$ \Tx{（確率）}{in probability}};
+\flow{n2}{n3}{\Tx{生成経路を共通化し、行列級数の係数の増大率を抑える。}{Choose common paths and bound the coefficient growth of the matrix series.}\\[3pt]\Cite{angle}\quad \Cite{series}};
+\node[card,below=2.05cm of n3] (n4) {\heading{4}{矩形の距離から変位を復元する}{Read the displacement from a rectangle}$D_{H,J}=d_{\mathrm{rect}}^2-(H^2+J^2)a^2,\qquad H=J^3$};
+\flow{n3}{n4}{\Tx{次元項を回収し、同じ試料で非有界な反復数を残す。}{Recover the dimension term and retain unbounded replica levels in one sample.}\\[3pt]\Cite{volume}\quad \Cite{selecth}};
+\node[result,below=2.05cm of n4] (n5) {\heading{5}{試験の全リストで同じ選択を使う}{Use the same choices for the entire test list}$\lim_{\mathrm{Ref}}d(y,gy)^2=\lim_{\mathrm{Comp}}d(y,gy)^2\ge 2\lim H(gE\mid E)/r$};
+\flow{n4}{n5}{\Tx{環上の比較で基準側のエントロピー下界を移す。}{Transport the reference entropy bound by comparison on the annulus.}\\[3pt]\Cite{annulus}\quad \Cite{limit}};

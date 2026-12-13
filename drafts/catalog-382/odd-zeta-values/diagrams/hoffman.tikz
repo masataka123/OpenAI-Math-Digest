@@ -1,0 +1,5 @@
+\node[card] (n1) {\heading{1}{動機的代数を斉次基底で表す}{Expand the motivic algebra in a homogeneous basis}$\mathcal H=\bigoplus_{u\in\{2,3\}^*}\mathbb Q\,\zeta^{\mathfrak m}(u)$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{重みの異なる関係も排除する}{Rule out relations across weights}$E[\mathrm{MZV}]=\bigoplus_{w\ge0}\bigoplus_{\mathrm{wt}(u)=w,\ u\in\{2,3\}^*} E\,\zeta(u)$};
+\flow{n1}{n2}{\Tx{両係数体で周期同型を使う。}{Apply the period isomorphism over both fields.}\\[2pt]\Cite{brown}\qquad \Cite{period}};
+\node[result,below=1.68cm of n2] (n3) {\heading{3}{次元母関数を得る}{Compute the Hilbert series}$D(t)=1+(t^2+t^3)D(t),\qquad D(t)=(1-t^2-t^3)^{-1}$};
+\flow{n2}{n3}{\Tx{空語を数え、非空語を末尾の文字で分ける。}{Count the empty word and split by final letter.}\\[2pt]\Cite{basis}\qquad \Cite{dimension}};

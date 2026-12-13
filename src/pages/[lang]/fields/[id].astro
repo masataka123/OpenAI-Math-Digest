@@ -6,7 +6,7 @@ const {field}=Astro.props, lang=Astro.params.lang, en=lang==='en', base=import.m
 ---
 <Layout lang={lang} title={field.title[lang]} otherPath={`${en?'ja':'en'}/fields/${field.id}/`}>
  <nav class="breadcrumbs" aria-label={en?'Breadcrumb':'現在位置'}><a href={`${base}${lang}/`}>{en?'Fields':'分野一覧'}</a><span aria-hidden="true">/</span><span aria-current="page">{field.title[lang]}</span></nav>
- <header class="family-header"><p class="eyebrow">FIELD GUIDE</p><h1>{field.title[lang]}</h1><p class="official" lang="en">{field.title.en}</p><p class="lede">{field.description[lang]}</p><a href={`${officialOverview}#page=${field.page}`} target="_blank" rel="noopener noreferrer">{en?'Open the official catalogue':'公式カタログと見比べる'} · p. {field.page} ↗</a></header>
+ <header class="family-header"><p class="eyebrow">FIELD GUIDE</p><h1>{field.title[lang]}</h1><p class="official" lang="en">{field.title.en}</p><p class="lede">{field.description[lang]}</p><a href={field.officialOverview??`${officialOverview}#page=${field.page}`} target="_blank" rel="noopener noreferrer">{en?'Open the official catalogue':'公式カタログと見比べる'}{field.sourceDate && ` · ${field.sourceDate}`} · p. {field.page} ↗</a></header>
  <section>
   <div class="section-head"><h2>{en?'Catalogues in this field':'この分野のカタログ'}</h2><span class="small muted">{en?'Official catalogue numbers':'公式カタログ番号'}</span></div>
   {catalogsForField(field.id).map(c=>{

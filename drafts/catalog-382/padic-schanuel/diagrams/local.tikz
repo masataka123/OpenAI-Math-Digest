@@ -1,0 +1,5 @@
+\node[card] (c1) {\heading{01}{有理関係の格子をとる}{Take the lattice of rational relations}$\{m\in\mathbb Z^n:mz=0\},\quad F_i=Y_i/E(Z_i)$};
+\node[card] (c2) [below=18mm of c1] {\heading{02}{残る方程式を選ぶ}{Select the remaining equations}$F^m=1\quad(1\le j\le r(z),\ m=m_j)$};
+\flow{c1}{c2}{\Tx{飽和格子の基底を整可逆行列の行に延長する。}{Complete the saturated lattice basis to a unimodular matrix.}\\[3pt]\Cite{germ}};
+\node[result] (c3) [below=18mm of c2] {\heading{03}{滑らかな芽の次元を得る}{Compute the dimension of the smooth germ}$\dim_x(W_x^{\rm an}\cap\Gamma_n)=\dim W_x-r(z)=\delta(z)$};
+\flow{c2}{c3}{\Tx{微分の階数が残った方程式の数に等しい。}{The differential rank equals the number of remaining equations.}\\[3pt]\Cite{main}\quad \Cite{germ}};

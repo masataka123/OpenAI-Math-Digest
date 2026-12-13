@@ -1,0 +1,133 @@
+{
+  "catalogId": "382",
+  "operatingPolicy": "2026-10-20 + 382 user override",
+  "stage": 3,
+  "assignments": [
+    {
+      "role": "hq, author 01 and overview, sources, Lean, diagram and receipt",
+      "agent": "/root",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": "gpt-6.3-astra",
+      "actualReasoningEffort": "high",
+      "selectionEvidence": "Codex read_thread 01a26ca8-174c-7800-81db-7ac259f11e99 thread.model and reasoningEffort",
+      "worker": "hq",
+      "authored": [
+        "arithmetic-tensor-geometry",
+        "overview"
+      ],
+      "contentReviews": [],
+      "records": [
+        "review/receipt.json",
+        "SITE_HQ_HANDOFF.md"
+      ]
+    },
+    {
+      "role": "author, bilingual diagrams, independent content review",
+      "agent": "/root/a",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) accepted, list_agents running. No separate runtime model fields returned.",
+      "worker": "a",
+      "authored": [
+        "adelic-comparison",
+        "mumford-tate-abelian"
+      ],
+      "contentReviews": [
+        "monodromy-periods",
+        "complex-schanuel",
+        "odd-zeta-values"
+      ],
+      "records": [
+        "review/a.md"
+      ]
+    },
+    {
+      "role": "author, bilingual diagrams, independent content review",
+      "agent": "/root/b",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) accepted, list_agents running. No separate runtime model fields returned.",
+      "worker": "b",
+      "authored": [
+        "leopoldt-gross-kuzmin",
+        "padic-schanuel"
+      ],
+      "contentReviews": [
+        "arithmetic-tensor-geometry",
+        "adelic-comparison",
+        "mumford-tate-abelian",
+        "overview"
+      ],
+      "records": [
+        "review/b.md",
+        "review/overview.md",
+        "review/01.md"
+      ]
+    },
+    {
+      "role": "author, bilingual diagrams, independent content review",
+      "agent": "/root/c",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) accepted, list_agents running. No separate runtime model fields returned.",
+      "worker": "c",
+      "authored": [
+        "monodromy-periods",
+        "complex-schanuel",
+        "odd-zeta-values"
+      ],
+      "contentReviews": [
+        "leopoldt-gross-kuzmin",
+        "padic-schanuel"
+      ],
+      "records": [
+        "review/c.md"
+      ]
+    }
+  ],
+  "stage2": {
+    "date": "2026-12-13",
+    "assignments": [
+      {
+        "agent": "/root",
+        "role": "Site integration, PDF production, equation label typography, automation, visual review and handoff",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": "gpt-6.3-astra",
+        "actualReasoningEffort": "high",
+        "selectionEvidence": "Codex read_thread 01a26ca8-174c-7800-81db-7ac259f11e99 thread.model and reasoningEffort (rechecked on second turn)"
+      },
+      {
+        "agent": "/root/b",
+        "role": "Independent comparison of 01 and 02 after equation label change, review/stage2-b.md",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": null,
+        "actualReasoningEffort": null,
+        "selectionEvidence": "followup_task to the same /root/b explicitly launched in stage 1. No new agent or separate runtime model information."
+      }
+    ]
+  },
+  "stage3": {
+    "date": "2026-12-13",
+    "authorization": "2026-12-13 じゃあ公開してください.",
+    "assignments": [
+      {
+        "agent": "/root",
+        "role": "Release isolation, commit and push, Actions and public verification",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": "gpt-6.3-astra",
+        "actualReasoningEffort": "high",
+        "selectionEvidence": "Codex read_thread 01a26ca8-174c-7800-81db-7ac259f11e99 thread.model and reasoningEffort rechecked for publication"
+      }
+    ]
+  }
+}

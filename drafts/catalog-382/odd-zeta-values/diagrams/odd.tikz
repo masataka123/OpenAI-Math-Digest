@@ -1,0 +1,5 @@
+\node[card] (n1) {\heading{1}{有限個の語を同じ比較点で評価する}{Evaluate finitely many words at one point}$v=\alpha\beta^{n_1-1}\cdots\alpha\beta^{n_r-1},\qquad \zeta(u)=\langle\gamma,P_N^{-1}v\rangle$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{周期写像の核を消す}{Eliminate the kernel of the period map}$k[T_N]\hookrightarrow\mathbb C,\qquad k\otimes_{\mathbb Q}\mathcal H\simeq k[\mathrm{MZV}]$};
+\flow{n1}{n2}{\Tx{経路の表示と算術像の稠密性を軌道定理に合わせる。}{Combine the path presentation and density with the orbit theorem.}\\[2pt]\Cite{orbit}\qquad \Cite{eval}};
+\node[result,below=1.68cm of n2] (n3) {\heading{3}{偶数の生成元から円周率に移る}{Pass from the even generator to pi}$\pi^2=6\zeta(2),\qquad \pi,\ \zeta(3),\ \zeta(5),\ldots$};
+\flow{n2}{n3}{\Tx{異なる単項式の shuffle 展開は台が交わらない。}{Distinct monomials have disjoint shuffle supports.}\\[2pt]\Cite{period}\qquad \Cite{shuffle}};

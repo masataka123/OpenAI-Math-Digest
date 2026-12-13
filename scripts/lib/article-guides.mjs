@@ -24,9 +24,9 @@ export function validateGuide(registry,guide,markdown,figures=''){
  const sections=markdown.split(/(?=^## )/m).filter(s=>s.includes('](diagrams/'));
  if(!guide.proofTargets?.length||sections.length!==guide.proofTargets.length)throw Error('Every proof section needs a target');
  if(!guide.mainResults?.length||!guide.statements)throw Error('Missing main results or statement inventory');
- const resultName=id=>registry.citations[id]?.locations[0].result.match(/^(?:Theorem|Corollary|Proposition|Lemma) \d+(?:\.\d+)*/)?.[0];
+ const resultName=id=>registry.citations[id]?.locations[0].result.match(/^(?:Theorem|Corollary|Proposition|Lemma) (?:\d+|[A-Z])(?:\.\d+)*\b/)?.[0];
  const resultsSection=markdown.split(/(?=^## )/m).find(s=>/^## .*?(?:主要結果|main results)/i.test(s));
- const declared=[...resultsSection?.matchAll(/^### ((?:Theorem|Corollary|Proposition|Lemma) \d+(?:\.\d+)*)/gm)??[]].map(m=>m[1]);
+ const declared=[...resultsSection?.matchAll(/^### ((?:Theorem|Corollary|Proposition|Lemma) (?:\d+|[A-Z])(?:\.\d+)*\b)/gm)??[]].map(m=>m[1]);
  if(JSON.stringify(declared)!==JSON.stringify(guide.mainResults.map(resultName)))throw Error('Main-result inventory must cover every presented result');
  for(const id of guide.mainResults)if(!guide.proofTargets.includes(id))throw Error(`Missing main-result proof: ${id}`);
  if(!guide.conclusionCoverage?.length)throw Error('Missing conclusion coverage');
@@ -35,7 +35,7 @@ export function validateGuide(registry,guide,markdown,figures=''){
  sections.forEach((s,i)=>{
   const cite=registry.citations[guide.proofTargets[i]];
   if(!cite||cite.source!==guide.selfSource||!s.includes(`<!-- proof-target:${i+1} -->`))throw Error(`Missing proof target ${i+1}`);
-  const target=cite.locations[0].result.match(/^(?:Theorem|Corollary|Proposition|Lemma) \d+(?:\.\d+)*/)?.[0]??cite.locations[0].result;
+  const target=cite.locations[0].result.match(/^(?:Theorem|Corollary|Proposition|Lemma) (?:\d+|[A-Z])(?:\.\d+)*\b/)?.[0]??cite.locations[0].result;
   if(!s.split('\n')[0].includes(target))throw Error(`Proof heading must name ${target}`);
   const id=guide.proofTargets[i],anchor=guide.statements[id];
   if(!anchor)throw Error(`Missing statement: ${id}`);

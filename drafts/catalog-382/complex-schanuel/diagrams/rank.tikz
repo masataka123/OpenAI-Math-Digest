@@ -1,0 +1,5 @@
+\node[card] (n1) {\heading{1}{ループ周期を加えて最小反例をとる}{Adjoin the loop period and take a minimal counterexample}$\theta=2\pi i,\quad y_j=e^{z_j},\quad w(z_j)=dz_j-dy_j/y_j$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{微分の階数を決める}{Determine the differential rank}$\dim_{\mathbb C}\langle w(z_j)\rangle=\mathrm{rk}_{\mathbb Q}z$};
+\flow{n1}{n2}{\Tx{代数的端点では固定直線を、動く端点では部分群と留数を使う。}{Use the fixed line test or the subgroup and residue argument.}\\[2pt]\Cite{alg}\qquad \Cite{sub}\qquad \Cite{res}};
+\node[result,below=1.68cm of n2] (n3) {\heading{3}{超越次数の下界を得る}{Bound the transcendence degree}$\operatorname{trdeg}_{\mathbb Q}\mathbb Q(z,e^z)\ge\mathrm{rk}_{\mathbb Q}z$};
+\flow{n2}{n3}{\Tx{超越基底の微分が張る空間に含める。}{Embed this span in that of the differentials of a transcendence basis.}\\[2pt]\Cite{diff}\qquad \Cite{eq}};

@@ -1,0 +1,7 @@
+\node[card] (n1) {\heading{1}{標識を指定する}{Prescribe the markings}$e_i=eg_i,\qquad m=\lfloor\epsilon\log_2 k\rfloor$};
+\node[card,below=1.68cm of n1] (n2) {\heading{2}{同じ行に戻す}{Recover the original row}$e_i g_i^{-1}=e\pmod {2^j},\qquad j\le m$};
+\flow{n1}{n2}{\Tx{各区間を標識の精度に収める。}{Split into bands no wider than the marking depth.}\\[2pt]\Cite{packets}\qquad \Cite{transport}};
+\node[card,below=1.68cm of n2] (n3) {\heading{3}{像の上界を足す}{Sum the upper bounds on the images}$\operatorname{size}X_{(0)}\le\sum_i\operatorname{size}(e_!X_{(i)})\le 2Rq+(3-2\eta_0)aq$};
+\flow{n2}{n3}{\Tx{全区間・全行の像を同じ埋込みで比較する。}{Compare all row images on all bands at the same embeddings.}\\[2pt]\Cite{compare}\qquad \Cite{grading}};
+\node[result,below=1.68cm of n3] (n4) {\heading{4}{指数和を評価する}{Bound the sum of indices}$\displaystyle \limsup_{k\to\infty} h(F'_b)/q\le(3-\eta_0)a/(2\eta_0)$};
+\flow{n3}{n4}{\Tx{共通項を消し、重みの上界を使う。}{Cancel the common term and bound the weight sum.}\\[2pt]\Cite{flags}\qquad \Cite{sum}};
