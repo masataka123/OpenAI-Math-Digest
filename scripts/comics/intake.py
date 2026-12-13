@@ -15,8 +15,8 @@ import zipfile
 
 from PIL import Image
 
-NAME = re.compile(r'^Catalog_(\d{3})(?:_(\d{1,3}))?\.png$', re.I)
-ENGLISH_NAME = re.compile(r'^Catalog_(\d{3})(?:_(2))?_EN\.png$', re.I)
+NAME = re.compile(r'^Catalog_(\d{3})(?:_(\d{1,3}|A|B))?\.png$', re.I)
+ENGLISH_NAME = re.compile(r'^Catalog_(\d{3})(?:_(2|A|B))?_EN\.png$', re.I)
 MAX_IMAGE_BYTES = 100 * 1024 * 1024
 
 
@@ -60,8 +60,9 @@ def inventory(inputs, renumber=False, lang='ja'):
     for source in candidates:
         name = PurePosixPath(source.get('member', source['file'])).name
         match = filename.fullmatch(name)
-        number, page = match[1], int(match[2] or 1)
-        if page < 1 or (number, page) in seen:
+        number, suffix = match[1], (match[2] or '').upper()
+        page = suffix if suffix in ('A', 'B') else int(suffix or 1)
+        if page == 0 or (number, page) in seen:
             raise ValueError(f'Duplicate/invalid catalogue page: {name}')
         seen.add((number, page))
         data = read_source(source)
@@ -75,18 +76,33 @@ def inventory(inputs, renumber=False, lang='ja'):
                          'mode': image.mode, 'sourceFormat': image.format, 'gamma': image.info.get('gamma')})
     if not rows:
         raise ValueError('No named comic PNGs found')
-    for number in {r['catalogId'] for r in rows}:
-        pages = sorted(r['page'] for r in rows if r['catalogId'] == number)
-        if lang == 'ja' and not renumber and pages != list(range(1, len(pages) + 1)):
-            raise ValueError(f'Page sequence must start at 1 without gaps: {number}')
-    rows = sorted(rows, key=lambda r: (r['catalogId'], -r['page'] if lang == 'en' else r['page']))
-    if renumber or lang == 'en':
-        counters = {}
-        for row in rows:
-            row['suppliedPage'] = row['page']
-            counters[row['catalogId']] = counters.get(row['catalogId'], 0) + 1
-            row['page'] = counters[row['catalogId']]
-    return rows
+    ordered = []
+    for number in sorted({r['catalogId'] for r in rows}):
+        group = {r['page']: r for r in rows if r['catalogId'] == number}
+        general, specialist = ('General audience', 'Specialist') if lang == 'en' else ('一般向け', '専門向け')
+        labels = {}
+        if 'A' in group or 'B' in group:
+            if set(group) not in ({'A', 'B'}, {2, 'A', 'B'}):
+                raise ValueError(f'Expected A and B with optional _2: {number}')
+            labels = {2: general, 'A': specialist + ' A', 'B': specialist + ' B'}
+            order = [key for key in labels if key in group]
+        elif set(group) == {1, 2} and PurePosixPath(
+                group[2]['input'].get('member', group[2]['input']['file'])).stem.upper().endswith(('_2', '_2_EN')):
+            order = [2, 1]
+            labels = {2: general, 1: specialist}
+        else:
+            order = sorted(group)
+            if lang == 'ja' and not renumber and order != list(range(1, len(order) + 1)):
+                raise ValueError(f'Page sequence must start at 1 without gaps: {number}')
+        for position, key in enumerate(order, 1):
+            row = group[key]
+            if renumber or lang == 'en' or labels:
+                row['suppliedPage'] = key
+            if key in labels:
+                row['label'] = labels[key]
+            row['page'] = position
+            ordered.append(row)
+    return ordered
 
 
 def prepare(manifest, root):

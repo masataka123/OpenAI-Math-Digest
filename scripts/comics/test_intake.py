@@ -33,6 +33,25 @@ class IntakeTest(unittest.TestCase):
         self.assertEqual([r['page'] for r in result], [1, 2])
         self.assertEqual(intake.read_source(result[0]['input']), self.png)
 
+    def test_general_then_specialist_parts(self):
+        for lang, end in [('ja', ''), ('en', '_EN')]:
+            files = [self.root / f'Catalog_382{suffix}{end}.png' for suffix in ('_B', '_2', '_A')]
+            for file in files:
+                file.write_bytes(self.png)
+            rows = intake.inventory(files, lang=lang)
+            self.assertEqual([row['suppliedPage'] for row in rows], [2, 'A', 'B'])
+            self.assertEqual([row['page'] for row in rows], [1, 2, 3])
+            with self.assertRaisesRegex(ValueError, 'A and B'):
+                intake.inventory(files[:2], lang=lang)
+
+    def test_japanese_general_first(self):
+        files = [self.root / f'Catalog_383{suffix}.png' for suffix in ('', '_2')]
+        for file in files:
+            file.write_bytes(self.png)
+        rows = intake.inventory(files)
+        self.assertEqual([r['label'] for r in rows], ['一般向け', '専門向け'])
+        self.assertEqual([r['suppliedPage'] for r in rows], [2, 1])
+
     def test_duplicate_and_unsafe_zip_names_are_refused(self):
         file = self.root / 'input.zip'
         with zipfile.ZipFile(file, 'w') as archive:

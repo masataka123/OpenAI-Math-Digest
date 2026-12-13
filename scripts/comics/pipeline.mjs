@@ -57,8 +57,8 @@ export async function plan(root,{run,inputs=[],catalogs=[],edition,prepend=false
   if(lang==='en'&&(!old||!known))throw Error('Register the existing bibliography and Japanese comic first: '+n);
   const current=lang==='en'?old.english:old;
   const incoming=inventory.filter(e=>e.catalogId===n).sort((a,b)=>a.page-b.page);
-  const pages=incoming.map(({input,sha256,width,height,suppliedPage})=>({input,sha256,width,height,
-   ...(lang==='en'&&incoming.length===2?{label:suppliedPage===2?'General audience':'Specialist'}:{})}));
+  const pages=incoming.map(({input,sha256,width,height,label})=>({input,sha256,width,height,
+   ...(label?{label}:{})}));
   manifest.catalogs.push({catalogId:n,edition:edition??(current?.pages[0]?.png.match(/\/(v\d+)\//)?.[1]??'v1'),title:known?.title??{ja:normalCat?.title.ja??null,en:cat.titleNeedsReview?null:cat.title.en},scope:current?.scope??null,targetSourcePaths:old?.targetSourcePaths??(cat.manuscripts.length===1?[cat.manuscripts[0].path]:[]),pages});
   if(prepend){
    const entry=manifest.catalogs.at(-1);if(!old||old.pages.length!==1||entry.pages.length!==1)throw Error('--prepend currently requires one supplied image and one existing image per comic');

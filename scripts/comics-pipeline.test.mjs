@@ -127,3 +127,10 @@ test('publication resumes after a failed push without duplicating the content co
 test('public content mismatches fail and leave a failed verification record',async t=>{
  const f=await releaseFixture(t);await assert.rejects(verifyPublic(f.root,{run:f.run,fetcher:async()=>new Response('stale page')}),/verification failed/);const proof=await readJSON(path.join(f.directory,'public-checks.json'));assert.equal(proof.passed,0);
 });
+
+test('family anchors delimit December manuscript lists',()=>{
+ const tex=String.raw`\resultentry{244}{Logic}
+\resultentry{382}{Arithmetic}`;
+ const raw='**244. Logic**\n&emsp;[Logic](preprints/logic/paper.pdf)\n<a name="family-382"></a>**382. Arithmetic**\n&emsp;[Arithmetic](preprints/arithmetic/paper.pdf)\n';
+ assert.deepEqual(parseCatalogues(tex,raw).map(c=>c.manuscripts.map(p=>p.title)),[['Logic'],['Arithmetic']]);
+});
