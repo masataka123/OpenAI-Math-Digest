@@ -1,0 +1,14 @@
+\node[card] (n0) {\heading{1}{臨界線外の零点を仮定する}{Assume there is a zero off the line}
+$\zeta_k(\rho)=0,\qquad 0<\Re\rho<1,\quad \Re\rho\ne 1/2$};
+\node[card,below=1.90cm of n0] (n1) {\heading{2}{正規閉包で関数等式を使い右半分の零点をとる}{Use the functional equation in the normal closure}
+$\zeta_K(\rho_*)=0,\qquad \Re\rho_*>1/2+10\delta,\qquad m=q^u\asymp X^{1/2-\delta}$};
+\node[card,below=1.90cm of n1] (n2) {\heading{3}{一つの零点または共役対を分離する}{Isolate one zero or a conjugate pair}
+$W=\mathbf1_{[0,b]}*\mathcal N(0,c\log X),\qquad b=\log q,\qquad f_{\rho_0}(w)\ge -1/2+8\delta$};
+\node[card,below=1.90cm of n2] (n3) {\heading{4}{正の寄与が残る共役類と伸縮率を選ぶ}{Choose a class and dilations with a positive contribution}
+$\sum_{p\ \mathrm{unramified}} d_p\log p\, F_C(\operatorname{Frob}_p) W_0(\log(sp/X))\ge b/d+X^{-1/2+7\delta}$};
+\node[result,below=1.90cm of n3] (n4) {\heading{5}{同じ基本領域の内部で全伸縮率を扱う}{Use the same trimmed domain for all dilations}
+$S_C(X,s;L^\circ)\ge(\log q)/d+m^{-1+\xi}\quad(s\in\mathcal H),\qquad h^{-1}\in C$};
+\flow{n0}{n1}{\Tx{巡回群への制限で位数を抑え、自明指標の零点を保つ。}{Bound orders by cyclic restriction to retain the trivial character's zero.}\\[4pt]\Cite{a34}\quad\Cite{asmooth}};
+\flow{n1}{n2}{\Tx{明示公式で虚部の大きな零点をガウス因子により抑える。}{The Gaussian in the explicit formula suppresses zeros with large ordinates.}\\[4pt]\Cite{aexplicit}\quad\Cite{asmooth}};
+\flow{n2}{n3}{\Tx{留数の符号か位相を選び、重みを切って素数冪を除く。}{Select the residue sign or phase, truncate, and remove higher prime powers.}\\[4pt]\Cite{ares}\quad\Cite{a35}};
+\flow{n3}{n4}{\Tx{各区間を確率的に持ち上げ、端の余裕を使って網点から全域へ移る。}{Lift cells at random and use the trim margin to pass from a net to the band.}\\[4pt]\Cite{acell}\quad\Cite{aweight}};

@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{角度の変化でビット乗算の変位を測る}{Measure displacement of bit multiplication by direction}
+$t=s/\ell,\qquad \Delta t_{\rm total}\ge 1/(3q)>2kv_0$};
+\node[card,below=1.9cm of n0] (n1) {\heading{2}{速い側の一つの窓で補助ラベルを導入する}{Introduce pads in one fast window}
+$b=L_A/\gamma-A/\gamma,\qquad L_A=\gamma b+A$};
+\node[card,below=1.9cm of n1] (n2) {\heading{3}{検査素数で残る項にタグを付ける}{Tag the remaining terms at the test prime}
+$s_i=d_0v/8,\qquad l[v/4,8v]\subset(s_i,qs_i)$};
+\node[result,below=1.9cm of n2] (n3) {\heading{4}{剰余を読む際の補正を無料にする}{Make the residue correction free}
+$z-\beta_j o\bmod\alpha^N\quad\Tx{\text{は }s_+\text{ 上既知}}{\text{is known on }s_+}$};
+\flow{n0}{n1}{\Tx{冪等性と順序付き因数分解で、遅い項と速い項を分ける。}{Use idempotence and ordered factorization to separate slow and fast terms.}\\[4pt]\Cite{d191}\quad \Cite{d193}};
+\flow{n1}{n2}{\Tx{補助ラベルを少なくとも $m$ 個含む項を整数環で差し引く。}{Subtract terms containing at least $m$ pads using integral numerators.}\\[4pt]\Cite{d203}\quad \Cite{d204}};
+\flow{n2}{n3}{\Tx{同じ補正を剰余環で調べる。補助ラベルの変位が窓の下端に届かない。}{In the residue ring a pad cannot reach the lower end of its window.}\\[4pt]\Cite{d204lem}\quad \Cite{d207end}};

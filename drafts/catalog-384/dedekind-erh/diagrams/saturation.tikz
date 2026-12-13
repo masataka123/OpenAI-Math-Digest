@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{次数ごとに接線を引き、深い余りを除く}{Quotient out deep remainders relative to a tangent}
+$\ell_i(P)+\ell_j(P')=\ell_{i+j}(P+P'),\qquad \mathcal N_i\mathcal D_j\subseteq\mathcal N_{i+j}$};
+\node[card,below=1.9cm of n0] (n1) {\heading{2}{形式的な冪を復元する}{Recover the formal power}
+$o^*\equiv (u^*)^k,\qquad (u^*)^k=u-(u^{\rm rem})^k$};
+\node[card,below=1.9cm of n1] (n2) {\heading{3}{殻上での節約を比較する}{Compare the savings on the shell}
+$E(c(1+\sigma))-E(c)\ge c\sigma(D_+-O_q(B^{-2}))$};
+\node[result,below=1.9cm of n2] (n3) {\heading{4}{対象の扇形で各桁の寄与を取り出す}{Recover the digit contribution in the aperture}
+$f_a=\tau F,\qquad J_{\bar o}(\tau F,\ldots,\tau F)/n\ge\tau\Delta\log q-O_q(1/R)$};
+\flow{n0}{n1}{\Tx{両因子が浅い分解をもつ出力は選別を通る。}{Output bins receiving shallow products pass the filter.}\\[4pt]\Cite{d183loc}\quad \Cite{d183mult}};
+\flow{n1}{n2}{\Tx{余りを評価し、出力の追加深さを置換後の信号に移す。}{Bound the remainders to transfer extra depth to the permuted signal.}\\[4pt]\Cite{d183pow}\quad \Cite{d182}};
+\flow{n2}{n3}{\Tx{凸性で延長し、入力プローブを外して有限読み取りへ移る。}{Extrapolate by convexity, remove the input probes and use finite reads.}\\[4pt]\Cite{d182c}\quad \Cite{d183proof}};

@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{信号の分割を各多面体で共有する}{Share a decomposition on the polytopes}
+$\sum_i u_i=x,\qquad f=\min_i h_{K_i}$};
+\node[card,below=1.85cm of n0] (n1) {\heading{2}{正規化増分の符号を決める}{Determine the sign of the normalized increment}
+$I_x(f)=\Delta_{\rm read}-B\ge0$};
+\node[card,below=1.85cm of n1] (n2) {\heading{3}{零の読み取りを計算する}{Evaluate the read of zero}
+$B=(\log |G|)\int\bigl(\sum_i h_{K_i}-f\bigr)\,d\mu$};
+\node[result,below=1.85cm of n2] (n3) {\heading{4}{プロファイルの増加分だけで抑える}{Charge only the increase in the profile}
+$I_x(g)-I_x(f)\le(\log |G|)\int(g-f)_+\,d\mu$};
+\flow{n0}{n1}{\Tx{既存の分割を引き、配置の凸性を使う。}{Subtract an available decomposition and use convexity in the positions.}\\[4pt]\Cite{b62}\quad \Cite{b63proof}};
+\flow{n1}{n2}{\Tx{零和条件で最後の成分を復元し、複写の費用を比較する。}{Recover the missing share by the zero-sum constraint and compare copying costs.}\\[4pt]\Cite{b61}\quad \Cite{b63proof}};
+\flow{n2}{n3}{\Tx{対ごとの凸包で最大値を実現し、基準値の差を引く。}{Realize the maximum by pairwise convex hulls and subtract the baseline change.}\\[4pt]\Cite{b63proof}};

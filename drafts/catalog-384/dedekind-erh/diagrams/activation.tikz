@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{各尺度で標数零の非零セクターを選ぶ}{Choose a nonzero sector in characteristic zero at each scale}
+$[Y^e](z+Y)^aY^b=\binom{a}{a+b-e}z^{a+b-e},\qquad 0\le k\le D_f$};
+\node[card,below=1.85cm of n0] (n1) {\heading{2}{超極限を取ってから切片で微分する}{Differentiate in the intercepts after taking the ultralimit}
+$b_i=\partial_i B\ge0,\qquad\sum_{i\ {\rm on}\ W} b_i=\bar k$};
+\node[card,below=1.85cm of n1] (n2) {\heading{3}{素点に応じて切片を下げる}{Lower intercepts separately at each selected place}
+$\sigma_i=cn_i(v)d_p\log p,\qquad\overline{\sup_{\mathcal P}(R_{\mathcal P}-R_H)}\le B'_v-B$};
+\node[result,below=1.85cm of n2] (n3) {\heading{4}{全センサーの高さと二項係数で利得を抑える}{Bound gains by heights and binomial terms for all sensors}
+$\sum_i b_i\gamma_i\le\sum_W\bigl(\bar k h_z+\bar k\log(e\overline{D_f}/\bar k)\bigr)$};
+\flow{n0}{n1}{\Tx{一斉移動で得点が $uk$ 増し、ダミー圧力は変わらない。}{A common shift adds $uk$ to the rate and preserves dummy pressure.}\\[4pt]\Cite{cdiff}};
+\flow{n1}{n2}{\Tx{活性集合の近傍で証明書が包絡線の下落分を覆う。}{Certificates near the active sets cover the drop in the envelope.}\\[4pt]\Cite{cenvelope}\quad\Cite{clocal}};
+\flow{n2}{n3}{\Tx{同一セクターに積公式を用い、$c$ で割ってから $c\downarrow0$ とする。}{Apply the product formula to one sector, divide by $c$, then let $c\downarrow0$.}\\[4pt]\Cite{cadelic}\quad\Cite{ccommon}};

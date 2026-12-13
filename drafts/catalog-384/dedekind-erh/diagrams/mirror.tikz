@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{同一の置換で第2面の全レーンを並べ替える}{Apply one permutation throughout the second plane}
+$t_n(U)=J(T_n(U))-W(S)\log(n!)$};
+\node[card,below=1.9cm of n0] (n1) {\heading{2}{各面の値を保ったまま極限をとる}{Take the limit preserving the values on each plane}
+$t(U)=\sup_n t_n(U)/n$};
+\node[card,below=1.9cm of n1] (n2) {\heading{3}{共有区間の上下へ二つの面を開く}{Unfold along the common interval}
+$t(E_{D'})=2\log D',\qquad V=(-1,1)\longmapsto V'=(-1,-1)$};
+\node[result,below=1.9cm of n2] (n3) {\heading{4}{反射した弧の寄与を残す}{Retain the contribution of the reflected arc}
+$\lim_{n\to\infty} C_n/(n\log q)\ge\int_{s>0,\,s<r\le Ts}(r-s)\,d\mu$};
+\flow{n0}{n1}{\Tx{ブロックごとの置換で超加法性を得る。}{Block permutations give superadditivity.}\\[4pt]\Cite{d166}};
+\flow{n1}{n2}{\Tx{両端で独立にベクトルを選び、ワイヤの上界を達成する。}{Choose independent vectors at the two ends to attain the wire bound.}\\[4pt]\Cite{d164}\quad \Cite{d167}};
+\flow{n2}{n3}{\Tx{共有点を追加する費用の差を、元の平面と開いた帯で計算する。}{Compare the cost of adding the shared point on the plane and in the unfolded strip.}\\[4pt]\Cite{d168}\quad \Cite{d16end}};

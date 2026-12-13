@@ -1,0 +1,2816 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "384",
+  "citationStyle": "author-key",
+  "sources": {
+    "P": {
+      "recordFile": "sources.json",
+      "recordId": "self",
+      "pagination": "same"
+    },
+    "Bom74": {
+      "recordFile": "sources.json",
+      "recordId": "Bom74",
+      "guideRole": {
+        "ja": "比較の背景。曲線上で極位数により非消滅を保ち、Frobenius で高い多重度を得る",
+        "en": "Background for the comparison. Pole orders ensure nonvanishing and Frobenius gives high multiplicity on the curve"
+      }
+    },
+    "Neu": {
+      "recordFile": "sources.json",
+      "recordId": "Neu",
+      "guideRole": {
+        "ja": "単数格子と類体対応、Hecke 関数の正則性、Brauer 誘導と Artin 関数の分解",
+        "en": "Unit lattice, class field theory, holomorphy of Hecke functions, Brauer induction and Artin factorization"
+      }
+    },
+    "Hoe": {
+      "recordFile": "sources.json",
+      "recordId": "Hoe",
+      "guideRole": {
+        "ja": "各群で独立な有界確率変数の和の下側偏差",
+        "en": "Lower tails for weighted sums of independent bounded variables within each group"
+      }
+    },
+    "Hes": {
+      "recordFile": "sources.json",
+      "recordId": "hesselholt-witt",
+      "guideRole": {
+        "ja": "Lemma 6.5 で Witt 座標の Frobenius と Verschiebung を使い、巡回群の直積を桁上がりごと扱う",
+        "en": "Use Frobenius and Verschiebung in Witt coordinates to retain carries in products of cyclic groups in Lemma 6.5"
+      }
+    },
+    "Edm": {
+      "recordFile": "sources.json",
+      "recordId": "edmonds-greedy",
+      "guideRole": {
+        "ja": "§7.5.3 で最大重み基底の重みの変化を、各閾値での階数差から計算する",
+        "en": "Compute the change in maximum basis weight from ranks at each threshold in §7.5.3"
+      }
+    },
+    "LO": {
+      "recordFile": "sources.json",
+      "recordId": "LO",
+      "guideRole": {
+        "ja": "Chebotarev の密度定理、巡回群への帰着、Hecke L 関数の零点と対数微分の評価。ページは再組版に従う",
+        "en": "Chebotarev density, cyclic reduction and estimates for zeros and logarithmic derivatives of Hecke L-functions. Pages refer to the typeset edition"
+      },
+      "pagination": "same"
+    },
+    "BH99": {
+      "recordFile": "sources.json",
+      "recordId": "bridson-haefliger",
+      "guideRole": {
+        "ja": "Lemma 16.4 で距離の第一変分を角度で表し、接空間での三角形の平坦性を得る",
+        "en": "Express first variation by an angle and identify flat triangles in the tangent limit in Lemma 16.4"
+      }
+    },
+    "Hall35": {
+      "recordFile": "sources.json",
+      "recordId": "hall-representatives",
+      "guideRole": {
+        "ja": "Lemma 16.7 で行列対の正則二部グラフから完全マッチングを取る",
+        "en": "Find a perfect matching of the regular bipartite graph of matrix pairs in Lemma 16.7"
+      }
+    },
+    "OpenAI26QR78": {
+      "recordFile": "sources.json",
+      "recordId": "OpenAI26QR78",
+      "guideRole": {
+        "ja": "既知の零点排除領域との比較",
+        "en": "Comparison with the earlier zero-free half-plane"
+      },
+      "pagination": "same"
+    },
+    "OpenAI26a": {
+      "recordFile": "sources.json",
+      "recordId": "OpenAI26a",
+      "guideRole": {
+        "ja": "有限アーベル群の符号と外積の計算を、有限読み取りと対称代数の計算と比較する",
+        "en": "Compare the code and exterior-power calculations with finite reads and the symmetric algebra"
+      },
+      "pagination": "same"
+    },
+    "OpenAI26b": {
+      "recordFile": "sources.json",
+      "recordId": "OpenAI26b",
+      "guideRole": {
+        "ja": "全虚数体上の比較不等式から、全数体に共通の幾何学的汎関数を選ぶ",
+        "en": "Use comparison over totally imaginary fields to select a geometric functional common to all number fields"
+      },
+      "pagination": "same"
+    },
+    "OpenAI26i": {
+      "recordFile": "sources.json",
+      "recordId": "OpenAI26i",
+      "guideRole": {
+        "ja": "体の拡大と閉包での評価、厳密比較、スペクトル空間の測地的拡大と平面上の幅",
+        "en": "Bounds under scalar extension and closure, strict comparison, geodesic extension of spectral spaces and widths on a plane"
+      },
+      "pagination": "same"
+    }
+  },
+  "citations": {
+    "hmain": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 1.1",
+          "printed": "1",
+          "pdf": "1"
+        }
+      ]
+    },
+    "hcor": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Corollary 1.2",
+          "printed": "1",
+          "pdf": "1"
+        }
+      ]
+    },
+    "hregular": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 3.2",
+          "printed": "20",
+          "pdf": "20"
+        }
+      ]
+    },
+    "hprime": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 3.3, (3.4)",
+          "printed": "20",
+          "pdf": "20"
+        }
+      ]
+    },
+    "hclosure": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proposition 3.4",
+          "printed": "21",
+          "pdf": "21"
+        }
+      ]
+    },
+    "hpair": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 4.2",
+          "printed": "29",
+          "pdf": "29"
+        }
+      ]
+    },
+    "hj": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 4.3",
+          "printed": "30",
+          "pdf": "30"
+        }
+      ]
+    },
+    "hexcess": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§5.1, (5.1)",
+          "printed": "33",
+          "pdf": "33"
+        }
+      ]
+    },
+    "hbudget": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§§5.2–5.3, (5.2)–(5.5)",
+          "printed": "33–36",
+          "pdf": "33–36"
+        }
+      ]
+    },
+    "hupper": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 5.5",
+          "printed": "36",
+          "pdf": "36"
+        }
+      ]
+    },
+    "hlower": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 5.6",
+          "printed": "36",
+          "pdf": "36"
+        }
+      ]
+    },
+    "hproof": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§5.4",
+          "printed": "36–37",
+          "pdf": "36–37"
+        }
+      ]
+    },
+    "hfinish": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§20.8",
+          "printed": "142",
+          "pdf": "142"
+        }
+      ]
+    },
+    "hcurve": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§2.2, (2.2)",
+          "printed": "7–8",
+          "pdf": "7–8"
+        }
+      ]
+    },
+    "hbom": {
+      "source": "Bom74",
+      "locations": [
+        {
+          "result": "§II, Theorem 1, (6)–(7)",
+          "printed": "236–239",
+          "pdf": "4–7"
+        }
+      ]
+    },
+    "hdet": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§2.1, (2.1)",
+          "printed": "7",
+          "pdf": "7"
+        }
+      ]
+    },
+    "hinterval": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(1.5)–(1.10)",
+          "printed": "3–4",
+          "pdf": "3–4"
+        }
+      ]
+    },
+    "hrank": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§2.4, (2.5)",
+          "printed": "9–11",
+          "pdf": "9–11"
+        }
+      ]
+    },
+    "hpower": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(1.12)–(1.14)",
+          "printed": "5",
+          "pdf": "5"
+        }
+      ]
+    },
+    "hlocal": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§2.5, (2.6)–(2.7)",
+          "printed": "11–12",
+          "pdf": "11–12"
+        }
+      ]
+    },
+    "htags": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§2.6",
+          "printed": "13–14",
+          "pdf": "13–14"
+        }
+      ]
+    },
+    "hdigits": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§2.7, (2.9)–(2.14)",
+          "printed": "15–17",
+          "pdf": "15–17"
+        }
+      ]
+    },
+    "hexample": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Example 5.2",
+          "printed": "35",
+          "pdf": "35"
+        }
+      ]
+    },
+    "hscale": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§2.3, (2.3)–(2.4)",
+          "printed": "8–9",
+          "pdf": "8–9"
+        }
+      ]
+    },
+    "hmotivation": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§§2.1–2.4",
+          "printed": "7–11",
+          "pdf": "7–11"
+        }
+      ]
+    },
+    "hrules": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§§6–8",
+          "printed": "37–62",
+          "pdf": "37–62"
+        }
+      ]
+    },
+    "hpressure": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§§9–12",
+          "printed": "62–86",
+          "pdf": "62–86"
+        }
+      ]
+    },
+    "hassembly": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§§13–14",
+          "printed": "86–94",
+          "pdf": "86–94"
+        }
+      ]
+    },
+    "hseed": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 17.1",
+          "printed": "107–108",
+          "pdf": "107–108"
+        }
+      ]
+    },
+    "hhigh": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 20.1",
+          "printed": "129–130",
+          "pdf": "129–130"
+        }
+      ]
+    },
+    "hguide": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Table 2.2",
+          "printed": "18",
+          "pdf": "18"
+        }
+      ]
+    },
+    "hsmoothing": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§§3.2–3.4",
+          "printed": "21–25",
+          "pdf": "21–25"
+        }
+      ]
+    },
+    "hcert": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 10.1",
+          "printed": "69",
+          "pdf": "69"
+        }
+      ]
+    },
+    "hlocaltag": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 9.2",
+          "printed": "63",
+          "pdf": "63"
+        }
+      ]
+    },
+    "hactivate": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 11.2",
+          "printed": "76",
+          "pdf": "76"
+        }
+      ]
+    },
+    "hextract": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§12.3",
+          "printed": "82–83",
+          "pdf": "82–83"
+        }
+      ]
+    },
+    "hmirror": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 16.1",
+          "printed": "98",
+          "pdf": "98"
+        }
+      ]
+    },
+    "hsaturate": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proposition 18.3",
+          "printed": "118",
+          "pdf": "118"
+        }
+      ]
+    },
+    "hdigit": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 13.2",
+          "printed": "89",
+          "pdf": "89"
+        }
+      ]
+    },
+    "hcombine": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proposition 14.3",
+          "printed": "91",
+          "pdf": "91"
+        }
+      ]
+    },
+    "hprecision": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§14.4",
+          "printed": "93–94",
+          "pdf": "93–94"
+        }
+      ]
+    },
+    "a33": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 3.3",
+          "printed": "20",
+          "pdf": "20"
+        }
+      ]
+    },
+    "a32": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 3.2",
+          "printed": "20",
+          "pdf": "20"
+        }
+      ]
+    },
+    "a31": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 3.1",
+          "printed": "19",
+          "pdf": "19"
+        }
+      ]
+    },
+    "a34": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proposition 3.4",
+          "printed": "21",
+          "pdf": "21"
+        }
+      ]
+    },
+    "a34use": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§3.2",
+          "printed": "21",
+          "pdf": "21"
+        }
+      ]
+    },
+    "aweight": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(3.2)–(3.3)",
+          "printed": "20",
+          "pdf": "20"
+        }
+      ]
+    },
+    "ares": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(3.6)–(3.7)",
+          "printed": "22",
+          "pdf": "22"
+        }
+      ]
+    },
+    "aexplicit": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(3.8)",
+          "printed": "22–23",
+          "pdf": "22–23"
+        }
+      ]
+    },
+    "a35": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 3.5",
+          "printed": "23",
+          "pdf": "23"
+        }
+      ]
+    },
+    "asmooth": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§3.3",
+          "printed": "23–24",
+          "pdf": "23–24"
+        }
+      ]
+    },
+    "acell": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§3.4",
+          "printed": "24–25",
+          "pdf": "24–25"
+        }
+      ]
+    },
+    "aconv": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§3.5",
+          "printed": "26",
+          "pdf": "26"
+        }
+      ]
+    },
+    "arep": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(3.10)",
+          "printed": "26",
+          "pdf": "26"
+        }
+      ]
+    },
+    "abounds": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§5.4",
+          "printed": "36–37",
+          "pdf": "36–37"
+        }
+      ]
+    },
+    "acor": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§20.8",
+          "printed": "142",
+          "pdf": "142"
+        }
+      ]
+    },
+    "alod": {
+      "source": "LO",
+      "locations": [
+        {
+          "result": "(1.1)",
+          "printed": "2",
+          "pdf": "2"
+        }
+      ]
+    },
+    "aloc": {
+      "source": "LO",
+      "locations": [
+        {
+          "result": "Lemma 4.1",
+          "printed": "16",
+          "pdf": "16"
+        }
+      ]
+    },
+    "alop": {
+      "source": "LO",
+      "locations": [
+        {
+          "result": "(3.3)–(3.6)",
+          "printed": "10–11",
+          "pdf": "10–11"
+        }
+      ]
+    },
+    "aloh": {
+      "source": "LO",
+      "locations": [
+        {
+          "result": "(5.5)–(5.9)",
+          "printed": "18–19",
+          "pdf": "18–19"
+        }
+      ]
+    },
+    "alob": {
+      "source": "LO",
+      "locations": [
+        {
+          "result": "Lemmas 5.4, 5.6, 6.2",
+          "printed": "20, 22, 25",
+          "pdf": "20, 22, 25"
+        }
+      ]
+    },
+    "ahoe": {
+      "source": "Hoe",
+      "locations": [
+        {
+          "result": "Theorem 2",
+          "printed": "16",
+          "pdf": "4"
+        }
+      ]
+    },
+    "aunit": {
+      "source": "Neu",
+      "locations": [
+        {
+          "result": "Theorem I.7.3",
+          "printed": "40",
+          "pdf": "53"
+        }
+      ]
+    },
+    "acf": {
+      "source": "Neu",
+      "locations": [
+        {
+          "result": "Theorem VI.6.1",
+          "printed": "395",
+          "pdf": "404"
+        }
+      ]
+    },
+    "ahil": {
+      "source": "Neu",
+      "locations": [
+        {
+          "result": "Proposition VI.6.9",
+          "printed": "399",
+          "pdf": "408"
+        }
+      ]
+    },
+    "ahol": {
+      "source": "Neu",
+      "locations": [
+        {
+          "result": "Corollary VII.8.6",
+          "printed": "503",
+          "pdf": "511"
+        }
+      ]
+    },
+    "arec": {
+      "source": "Neu",
+      "locations": [
+        {
+          "result": "VII.10.2–10.4",
+          "printed": "521–522",
+          "pdf": "529–530"
+        }
+      ]
+    },
+    "abr": {
+      "source": "Neu",
+      "locations": [
+        {
+          "result": "VII.10.3–10.4",
+          "printed": "522",
+          "pdf": "530"
+        }
+      ]
+    },
+    "afact": {
+      "source": "Neu",
+      "locations": [
+        {
+          "result": "Corollary VII.10.5",
+          "printed": "524",
+          "pdf": "532"
+        }
+      ]
+    },
+    "aab": {
+      "source": "Neu",
+      "locations": [
+        {
+          "result": "Theorem VII.10.6",
+          "printed": "526",
+          "pdf": "534"
+        }
+      ]
+    },
+    "b42": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 4.2",
+          "printed": "29",
+          "pdf": "29"
+        }
+      ]
+    },
+    "bsetup": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§§4.1–4.2",
+          "printed": "27–28",
+          "pdf": "27–28"
+        }
+      ]
+    },
+    "bach": {
+      "source": "OpenAI26b",
+      "locations": [
+        {
+          "result": "Theorem A.1(1)–(3)",
+          "printed": "6",
+          "pdf": "6"
+        }
+      ]
+    },
+    "bcompare": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proof of Theorem 4.2",
+          "printed": "29–30",
+          "pdf": "29–30"
+        }
+      ]
+    },
+    "bmove": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(4.1)",
+          "printed": "28",
+          "pdf": "28"
+        }
+      ]
+    },
+    "b43": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 4.3",
+          "printed": "30–31",
+          "pdf": "30–31"
+        }
+      ]
+    },
+    "b41": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 4.1",
+          "printed": "27",
+          "pdf": "27"
+        }
+      ]
+    },
+    "b51": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§5.1, (5.1)",
+          "printed": "33",
+          "pdf": "33"
+        }
+      ]
+    },
+    "b61": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 6.1",
+          "printed": "38–39",
+          "pdf": "38–39"
+        }
+      ]
+    },
+    "bbudget": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§5.2, (5.2)–(5.3)",
+          "printed": "33–34",
+          "pdf": "33–34"
+        }
+      ]
+    },
+    "bvirt": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 5.1",
+          "printed": "34–35",
+          "pdf": "34–35"
+        }
+      ]
+    },
+    "btag": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 5.3",
+          "printed": "35–36",
+          "pdf": "35–36"
+        }
+      ]
+    },
+    "b55": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorems 5.5–5.6",
+          "printed": "36",
+          "pdf": "36"
+        }
+      ]
+    },
+    "b62": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 6.2",
+          "printed": "39",
+          "pdf": "39"
+        }
+      ]
+    },
+    "b63": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 6.3",
+          "printed": "40",
+          "pdf": "40"
+        }
+      ]
+    },
+    "b63proof": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proof of Theorem 6.3",
+          "printed": "40–41",
+          "pdf": "40–41"
+        }
+      ]
+    },
+    "b64": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Corollary 6.4",
+          "printed": "41–42",
+          "pdf": "41–42"
+        }
+      ]
+    },
+    "b65": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 6.5",
+          "printed": "42–43",
+          "pdf": "42–43"
+        }
+      ]
+    },
+    "b66": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 6.6",
+          "printed": "43–44",
+          "pdf": "43–44"
+        }
+      ]
+    },
+    "bgeom": {
+      "source": "OpenAI26i",
+      "locations": [
+        {
+          "result": "Lemmas 2.1, 2.3",
+          "printed": "9–10",
+          "pdf": "9–10"
+        }
+      ]
+    },
+    "bhes": {
+      "source": "Hes",
+      "locations": [
+        {
+          "result": "Lemmas 8, 12",
+          "printed": "6, 8",
+          "pdf": "6, 8"
+        }
+      ]
+    },
+    "b71": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 7.1",
+          "printed": "45",
+          "pdf": "45"
+        }
+      ]
+    },
+    "b71eq": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(7.1)",
+          "printed": "46",
+          "pdf": "46"
+        }
+      ]
+    },
+    "b72": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 7.2",
+          "printed": "46",
+          "pdf": "46"
+        }
+      ]
+    },
+    "b76": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 7.6",
+          "printed": "48–49",
+          "pdf": "48–49"
+        }
+      ]
+    },
+    "b74": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§7.4, (7.2)",
+          "printed": "49–50",
+          "pdf": "49–50"
+        }
+      ]
+    },
+    "b78": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 7.8",
+          "printed": "51",
+          "pdf": "51"
+        }
+      ]
+    },
+    "b79": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 7.9",
+          "printed": "51–52",
+          "pdf": "51–52"
+        }
+      ]
+    },
+    "b710": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 7.10",
+          "printed": "52–53",
+          "pdf": "52–53"
+        }
+      ]
+    },
+    "bedm": {
+      "source": "Edm",
+      "locations": [
+        {
+          "result": "(17)–(22)",
+          "printed": "130",
+          "pdf": "4"
+        }
+      ]
+    },
+    "bins": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§7.5.3",
+          "printed": "53",
+          "pdf": "53"
+        }
+      ]
+    },
+    "bread": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 7.11 and §7.6",
+          "printed": "54",
+          "pdf": "54"
+        }
+      ]
+    },
+    "b712": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 7.12",
+          "printed": "54",
+          "pdf": "54"
+        }
+      ]
+    },
+    "b712proof": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proof of Theorem 7.12",
+          "printed": "54–55",
+          "pdf": "54–55"
+        }
+      ]
+    },
+    "bprod": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§7.1",
+          "printed": "45–46",
+          "pdf": "45–46"
+        }
+      ]
+    },
+    "benv": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Remark 7.13",
+          "printed": "55–56",
+          "pdf": "55–56"
+        }
+      ]
+    },
+    "b81": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 8.1",
+          "printed": "57–58",
+          "pdf": "57–58"
+        }
+      ]
+    },
+    "b82": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 8.2",
+          "printed": "58",
+          "pdf": "58"
+        }
+      ]
+    },
+    "b77": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 7.7",
+          "printed": "50–51",
+          "pdf": "50–51"
+        }
+      ]
+    },
+    "b821": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§8.2.1",
+          "printed": "59",
+          "pdf": "59"
+        }
+      ]
+    },
+    "b822": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§8.2.2",
+          "printed": "60",
+          "pdf": "60"
+        }
+      ]
+    },
+    "b75": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Remark 7.5",
+          "printed": "48",
+          "pdf": "48"
+        }
+      ]
+    },
+    "b831": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§8.3.1",
+          "printed": "61",
+          "pdf": "61"
+        }
+      ]
+    },
+    "b832": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§8.3.2",
+          "printed": "61–62",
+          "pdf": "61–62"
+        }
+      ]
+    },
+    "b714": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 7.14",
+          "printed": "56–57",
+          "pdf": "56–57"
+        }
+      ]
+    },
+    "bnext": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§9.1",
+          "printed": "62",
+          "pdf": "62"
+        }
+      ]
+    },
+    "b44": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 4.4",
+          "printed": "31–32",
+          "pdf": "31–32"
+        }
+      ]
+    },
+    "c92": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 9.2",
+          "printed": "63",
+          "pdf": "63"
+        }
+      ]
+    },
+    "cexchange": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§9.2.1",
+          "printed": "64–65",
+          "pdf": "64–65"
+        }
+      ]
+    },
+    "cbose": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 7.8",
+          "printed": "51",
+          "pdf": "51"
+        }
+      ]
+    },
+    "cmask": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 7.12",
+          "printed": "54",
+          "pdf": "54"
+        }
+      ]
+    },
+    "crules": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 9.1, (9.1)",
+          "printed": "62–63",
+          "pdf": "62–63"
+        }
+      ]
+    },
+    "ctest": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§§9.2.2–9.2.3",
+          "printed": "65–66",
+          "pdf": "65–66"
+        }
+      ]
+    },
+    "cfrob": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§9.2.3",
+          "printed": "66",
+          "pdf": "66"
+        }
+      ]
+    },
+    "cpair": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§9.3, Lemma 9.3",
+          "printed": "66–68",
+          "pdf": "66–68"
+        }
+      ]
+    },
+    "cadelic": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 4.2",
+          "printed": "29",
+          "pdf": "29"
+        }
+      ]
+    },
+    "cend": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proof of Theorem 9.2",
+          "printed": "68",
+          "pdf": "68"
+        }
+      ]
+    },
+    "cenvelope": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Corollary 9.4",
+          "printed": "68–69",
+          "pdf": "68–69"
+        }
+      ]
+    },
+    "c101": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 10.1",
+          "printed": "69",
+          "pdf": "69"
+        }
+      ]
+    },
+    "cgap": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§10.2",
+          "printed": "70",
+          "pdf": "70"
+        }
+      ]
+    },
+    "ccut": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 10.2, (10.1)",
+          "printed": "70–71",
+          "pdf": "70–71"
+        }
+      ]
+    },
+    "cradial": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 7.7",
+          "printed": "50–51",
+          "pdf": "50–51"
+        }
+      ]
+    },
+    "climit": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§10.3",
+          "printed": "71–72",
+          "pdf": "71–72"
+        }
+      ]
+    },
+    "cproduct": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§10.4, (10.2)",
+          "printed": "72–73",
+          "pdf": "72–73"
+        }
+      ]
+    },
+    "cspec": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 5.1",
+          "printed": "34–35",
+          "pdf": "34–35"
+        }
+      ]
+    },
+    "c112": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 11.2",
+          "printed": "76",
+          "pdf": "76"
+        }
+      ]
+    },
+    "csensor": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§11.1",
+          "printed": "73–74",
+          "pdf": "73–74"
+        }
+      ]
+    },
+    "csector": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 11.1, (11.2)",
+          "printed": "74–75",
+          "pdf": "74–75"
+        }
+      ]
+    },
+    "cdiff": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§11.2.1, (11.4)",
+          "printed": "75",
+          "pdf": "75"
+        }
+      ]
+    },
+    "clocal": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§11.2.2, (11.6)",
+          "printed": "75–77",
+          "pdf": "75–77"
+        }
+      ]
+    },
+    "ccommon": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proof of Theorem 11.2",
+          "printed": "76–77",
+          "pdf": "76–77"
+        }
+      ]
+    },
+    "c113": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Corollary 11.3, (11.9)",
+          "printed": "77",
+          "pdf": "77"
+        }
+      ]
+    },
+    "c55": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 5.5",
+          "printed": "36",
+          "pdf": "36"
+        }
+      ]
+    },
+    "clow": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§12.1.1",
+          "printed": "78–79",
+          "pdf": "78–79"
+        }
+      ]
+    },
+    "c121": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 12.1, (12.1)",
+          "printed": "79",
+          "pdf": "79"
+        }
+      ]
+    },
+    "cbudget": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§5.2, (5.2)–(5.3)",
+          "printed": "33–34",
+          "pdf": "33–34"
+        }
+      ]
+    },
+    "c122": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 12.2",
+          "printed": "79–80",
+          "pdf": "79–80"
+        }
+      ]
+    },
+    "ctag": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 5.3",
+          "printed": "35–36",
+          "pdf": "35–36"
+        }
+      ]
+    },
+    "chigh": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§§12.2.1–12.2.2",
+          "printed": "80–81",
+          "pdf": "80–81"
+        }
+      ]
+    },
+    "cexcess": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 3.3, (3.4)",
+          "printed": "20",
+          "pdf": "20"
+        }
+      ]
+    },
+    "cprop": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§12.2.3, (12.2)–(12.3)",
+          "printed": "81",
+          "pdf": "81"
+        }
+      ]
+    },
+    "c33": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(3.3)",
+          "printed": "20",
+          "pdf": "20"
+        }
+      ]
+    },
+    "clo": {
+      "source": "LO",
+      "locations": [
+        {
+          "result": "(1.1)",
+          "printed": "2",
+          "pdf": "2"
+        }
+      ]
+    },
+    "ccover": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§12.2.4, (12.4)",
+          "printed": "82",
+          "pdf": "82"
+        }
+      ]
+    },
+    "cbox": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§12.3.1, (12.5)",
+          "printed": "82",
+          "pdf": "82"
+        }
+      ]
+    },
+    "cfread": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 7.14",
+          "printed": "56–57",
+          "pdf": "56–57"
+        }
+      ]
+    },
+    "cinterp": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§12.3.1",
+          "printed": "83",
+          "pdf": "83"
+        }
+      ]
+    },
+    "cfinish": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§12.3.2",
+          "printed": "83",
+          "pdf": "83"
+        }
+      ]
+    },
+    "creduce": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 4.3",
+          "printed": "30–31",
+          "pdf": "30–31"
+        }
+      ]
+    },
+    "c123": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Corollary 12.3",
+          "printed": "84",
+          "pdf": "84"
+        }
+      ]
+    },
+    "cpasses": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§12.4, (12.6)",
+          "printed": "84–85",
+          "pdf": "84–85"
+        }
+      ]
+    },
+    "cheight": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proof of Corollary 12.3",
+          "printed": "85",
+          "pdf": "85"
+        }
+      ]
+    },
+    "crestore": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proof of Corollary 12.3",
+          "printed": "86",
+          "pdf": "86"
+        }
+      ]
+    },
+    "creveal": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 6.1",
+          "printed": "38–39",
+          "pdf": "38–39"
+        }
+      ]
+    },
+    "cmove": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(4.1)",
+          "printed": "28",
+          "pdf": "28"
+        }
+      ]
+    },
+    "dbeta": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(3.10)",
+          "printed": "26",
+          "pdf": "26"
+        }
+      ]
+    },
+    "d56": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 5.6",
+          "printed": "36",
+          "pdf": "36"
+        }
+      ]
+    },
+    "d63": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 6.3",
+          "printed": "40",
+          "pdf": "40"
+        }
+      ]
+    },
+    "d64": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Corollary 6.4",
+          "printed": "41",
+          "pdf": "41"
+        }
+      ]
+    },
+    "d66": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 6.6",
+          "printed": "43",
+          "pdf": "43"
+        }
+      ]
+    },
+    "d82": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 8.2",
+          "printed": "58",
+          "pdf": "58"
+        }
+      ]
+    },
+    "d13a": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§§13.1–13.2",
+          "printed": "86–88",
+          "pdf": "86–88"
+        }
+      ]
+    },
+    "d133": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§13.3",
+          "printed": "88",
+          "pdf": "88"
+        }
+      ]
+    },
+    "d131": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 13.1",
+          "printed": "88–89",
+          "pdf": "88–89"
+        }
+      ]
+    },
+    "d132": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 13.2",
+          "printed": "89",
+          "pdf": "89"
+        }
+      ]
+    },
+    "d141": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§14.1",
+          "printed": "89–90",
+          "pdf": "89–90"
+        }
+      ]
+    },
+    "d141lem": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 14.1",
+          "printed": "90",
+          "pdf": "90"
+        }
+      ]
+    },
+    "d142": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 14.2",
+          "printed": "91",
+          "pdf": "91"
+        }
+      ]
+    },
+    "d143": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proposition 14.3",
+          "printed": "91",
+          "pdf": "91"
+        }
+      ]
+    },
+    "d143upper": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(14.7)",
+          "printed": "91",
+          "pdf": "91"
+        }
+      ]
+    },
+    "d143reads": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§14.3",
+          "printed": "91–93",
+          "pdf": "91–93"
+        }
+      ]
+    },
+    "d143err": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(14.2)–(14.3)",
+          "printed": "90",
+          "pdf": "90"
+        }
+      ]
+    },
+    "d144": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§14.4",
+          "printed": "93–94",
+          "pdf": "93–94"
+        }
+      ]
+    },
+    "d151": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 15.1",
+          "printed": "95",
+          "pdf": "95"
+        }
+      ]
+    },
+    "d152": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Corollary 15.2",
+          "printed": "96–97",
+          "pdf": "96–97"
+        }
+      ]
+    },
+    "d153": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 15.3",
+          "printed": "97–98",
+          "pdf": "97–98"
+        }
+      ]
+    },
+    "d161": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 16.1",
+          "printed": "98",
+          "pdf": "98"
+        }
+      ]
+    },
+    "d162": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 16.2",
+          "printed": "100",
+          "pdf": "100"
+        }
+      ]
+    },
+    "d163": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 16.3",
+          "printed": "101",
+          "pdf": "101"
+        }
+      ]
+    },
+    "d164": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 16.4",
+          "printed": "102–103",
+          "pdf": "102–103"
+        }
+      ]
+    },
+    "d165": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Claim 16.5",
+          "printed": "102",
+          "pdf": "102"
+        }
+      ]
+    },
+    "d166": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 16.6",
+          "printed": "103–104",
+          "pdf": "103–104"
+        }
+      ]
+    },
+    "d167": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 16.7",
+          "printed": "104–105",
+          "pdf": "104–105"
+        }
+      ]
+    },
+    "d168": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 16.8",
+          "printed": "105–106",
+          "pdf": "105–106"
+        }
+      ]
+    },
+    "d16end": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(16.3)",
+          "printed": "107",
+          "pdf": "107"
+        }
+      ]
+    },
+    "dg22": {
+      "source": "OpenAI26i",
+      "locations": [
+        {
+          "result": "Lemma 2.2",
+          "printed": "9",
+          "pdf": "9"
+        }
+      ]
+    },
+    "dg33": {
+      "source": "OpenAI26i",
+      "locations": [
+        {
+          "result": "Proposition 3.3",
+          "printed": "14",
+          "pdf": "14"
+        }
+      ]
+    },
+    "dg34": {
+      "source": "OpenAI26i",
+      "locations": [
+        {
+          "result": "Corollary 3.4",
+          "printed": "15",
+          "pdf": "15"
+        }
+      ]
+    },
+    "dg43": {
+      "source": "OpenAI26i",
+      "locations": [
+        {
+          "result": "Theorem 4.3",
+          "printed": "21",
+          "pdf": "21"
+        }
+      ]
+    },
+    "dg53": {
+      "source": "OpenAI26i",
+      "locations": [
+        {
+          "result": "Theorem 5.3",
+          "printed": "25",
+          "pdf": "25"
+        }
+      ]
+    },
+    "dbhvar": {
+      "source": "BH99",
+      "locations": [
+        {
+          "result": "Corollary II.3.6",
+          "printed": "185",
+          "pdf": "208"
+        }
+      ]
+    },
+    "dbhflat": {
+      "source": "BH99",
+      "locations": [
+        {
+          "result": "Proposition II.2.9",
+          "printed": "180",
+          "pdf": "203"
+        }
+      ]
+    },
+    "dhall": {
+      "source": "Hall35",
+      "locations": [
+        {
+          "result": "Theorem 1",
+          "printed": "27",
+          "pdf": "2"
+        }
+      ]
+    },
+    "d171": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 17.1",
+          "printed": "107",
+          "pdf": "107"
+        }
+      ]
+    },
+    "d171a": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§17.1",
+          "printed": "108–109",
+          "pdf": "108–109"
+        }
+      ]
+    },
+    "d172": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Definition 17.2",
+          "printed": "111",
+          "pdf": "111"
+        }
+      ]
+    },
+    "d173in": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§17.3.1",
+          "printed": "110",
+          "pdf": "110"
+        }
+      ]
+    },
+    "d173": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§17.3.4",
+          "printed": "111",
+          "pdf": "111"
+        }
+      ]
+    },
+    "d174": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§17.4",
+          "printed": "111–113",
+          "pdf": "111–113"
+        }
+      ]
+    },
+    "d181eq": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(18.1)",
+          "printed": "114",
+          "pdf": "114"
+        }
+      ]
+    },
+    "d181": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 18.1",
+          "printed": "115–116",
+          "pdf": "115–116"
+        }
+      ]
+    },
+    "d181low": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§18.1.3",
+          "printed": "116",
+          "pdf": "116"
+        }
+      ]
+    },
+    "d182a": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§18.2.1",
+          "printed": "116–117",
+          "pdf": "116–117"
+        }
+      ]
+    },
+    "d182": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 18.2",
+          "printed": "117",
+          "pdf": "117"
+        }
+      ]
+    },
+    "d182b": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§18.2.2",
+          "printed": "117–118",
+          "pdf": "117–118"
+        }
+      ]
+    },
+    "d182c": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§18.2.3",
+          "printed": "118–119",
+          "pdf": "118–119"
+        }
+      ]
+    },
+    "d183": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proposition 18.3",
+          "printed": "118",
+          "pdf": "118"
+        }
+      ]
+    },
+    "d183proof": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proposition 18.3",
+          "printed": "118–119",
+          "pdf": "118–119"
+        }
+      ]
+    },
+    "d183i": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§18.3.1",
+          "printed": "120",
+          "pdf": "120"
+        }
+      ]
+    },
+    "d183loc": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Claim 18.4",
+          "printed": "121",
+          "pdf": "121"
+        }
+      ]
+    },
+    "d183mult": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(18.14)",
+          "printed": "122–123",
+          "pdf": "122–123"
+        }
+      ]
+    },
+    "d183pow": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§18.3.4",
+          "printed": "123",
+          "pdf": "123"
+        }
+      ]
+    },
+    "d191": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§19.2",
+          "printed": "125–126",
+          "pdf": "125–126"
+        }
+      ]
+    },
+    "d192": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 19.2",
+          "printed": "126–127",
+          "pdf": "126–127"
+        }
+      ]
+    },
+    "d193": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 19.3",
+          "printed": "127–128",
+          "pdf": "127–128"
+        }
+      ]
+    },
+    "d194": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 19.4",
+          "printed": "128–129",
+          "pdf": "128–129"
+        }
+      ]
+    },
+    "d201": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 20.1",
+          "printed": "129",
+          "pdf": "129"
+        }
+      ]
+    },
+    "d201a": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§20.1",
+          "printed": "130–131",
+          "pdf": "130–131"
+        }
+      ]
+    },
+    "d202": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§20.2",
+          "printed": "131–132",
+          "pdf": "131–132"
+        }
+      ]
+    },
+    "d201eq": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "(20.1)",
+          "printed": "131",
+          "pdf": "131"
+        }
+      ]
+    },
+    "d203": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§20.3",
+          "printed": "132–133",
+          "pdf": "132–133"
+        }
+      ]
+    },
+    "d204": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§20.4",
+          "printed": "133–135",
+          "pdf": "133–135"
+        }
+      ]
+    },
+    "d205": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§20.5",
+          "printed": "135–137",
+          "pdf": "135–137"
+        }
+      ]
+    },
+    "d202lem": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 20.2",
+          "printed": "136–137",
+          "pdf": "136–137"
+        }
+      ]
+    },
+    "d206a": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§20.6.1",
+          "printed": "137–138",
+          "pdf": "137–138"
+        }
+      ]
+    },
+    "d203lem": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 20.3",
+          "printed": "138",
+          "pdf": "138"
+        }
+      ]
+    },
+    "d206c": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§20.6.3",
+          "printed": "139",
+          "pdf": "139"
+        }
+      ]
+    },
+    "d207": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§§20.7.1–20.7.2",
+          "printed": "139–141",
+          "pdf": "139–141"
+        }
+      ]
+    },
+    "d204lem": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Lemma 20.4",
+          "printed": "141",
+          "pdf": "141"
+        }
+      ]
+    },
+    "d207end": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§20.7.4",
+          "printed": "141–142",
+          "pdf": "141–142"
+        }
+      ]
+    },
+    "d208": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§20.8",
+          "printed": "142",
+          "pdf": "142"
+        }
+      ]
+    },
+    "eqrh": {
+      "source": "OpenAI26QR78",
+      "locations": [
+        {
+          "result": "Theorem 1.1",
+          "printed": "4",
+          "pdf": "4"
+        }
+      ]
+    },
+    "eprior": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§1.1",
+          "printed": "1",
+          "pdf": "1"
+        }
+      ]
+    },
+    "ecmp": {
+      "source": "OpenAI26b",
+      "locations": [
+        {
+          "result": "Theorem A.1(1)–(3)",
+          "printed": "6",
+          "pdf": "6"
+        }
+      ]
+    },
+    "eadelic": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorem 4.2, (4.3)–(4.4)",
+          "printed": "29–30",
+          "pdf": "29–30"
+        }
+      ]
+    },
+    "ecut": {
+      "source": "OpenAI26a",
+      "locations": [
+        {
+          "result": "Theorem A.1",
+          "printed": "92",
+          "pdf": "92"
+        }
+      ]
+    },
+    "eparity": {
+      "source": "OpenAI26b",
+      "locations": [
+        {
+          "result": "Lemma A.11",
+          "printed": "23–24",
+          "pdf": "23–24"
+        }
+      ]
+    },
+    "ebase": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§6, Theorem 6.3(2), (6.2)",
+          "printed": "37, 40–41",
+          "pdf": "37, 40–41"
+        }
+      ]
+    },
+    "ewedge": {
+      "source": "OpenAI26a",
+      "locations": [
+        {
+          "result": "Theorem B.1",
+          "printed": "97",
+          "pdf": "97"
+        }
+      ]
+    },
+    "ebose": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§7, Theorem 7.8, (7.3)",
+          "printed": "45, 51",
+          "pdf": "45, 51"
+        }
+      ]
+    },
+    "eprime": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Proposition 3.4, (3.5)–(3.7)",
+          "printed": "21–22",
+          "pdf": "21–22"
+        }
+      ]
+    },
+    "esplit": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "§3.6, (3.10)",
+          "printed": "26",
+          "pdf": "26"
+        }
+      ]
+    },
+    "ecomparison": {
+      "source": "P",
+      "locations": [
+        {
+          "result": "Theorems 5.5–5.6",
+          "printed": "36–37",
+          "pdf": "36–37"
+        }
+      ]
+    }
+  },
+  "markdownFiles": [
+    "article.ja.md",
+    "article.en.md"
+  ],
+  "diagramDirectories": [
+    "diagrams"
+  ],
+  "articleGuides": {
+    ".": {
+      "selfSource": "P",
+      "externalSources": [
+        "Bom74",
+        "Neu",
+        "Hoe",
+        "Hes",
+        "Edm",
+        "LO",
+        "BH99",
+        "Hall35",
+        "OpenAI26QR78",
+        "OpenAI26a",
+        "OpenAI26b",
+        "OpenAI26i"
+      ],
+      "mainResults": [
+        "hmain",
+        "hcor"
+      ],
+      "proofTargets": [
+        "hmain",
+        "a33",
+        "b42",
+        "b63",
+        "b78",
+        "b712",
+        "b82",
+        "c92",
+        "c101",
+        "c112",
+        "c55",
+        "c123",
+        "d132",
+        "d161",
+        "d171",
+        "d183",
+        "d201",
+        "d56",
+        "hcor"
+      ],
+      "statements": {
+        "hmain": "theorem-1-1",
+        "a33": "lemma-3-3",
+        "b42": "theorem-4-2",
+        "b63": "theorem-6-3",
+        "b78": "theorem-7-8",
+        "b712": "theorem-7-12",
+        "b82": "theorem-8-2",
+        "c92": "theorem-9-2",
+        "c101": "theorem-10-1",
+        "c112": "theorem-11-2",
+        "c55": "theorem-5-5",
+        "c123": "corollary-12-3",
+        "d132": "theorem-13-2",
+        "d161": "theorem-16-1",
+        "d171": "theorem-17-1",
+        "d183": "proposition-18-3",
+        "d201": "theorem-20-1",
+        "d56": "theorem-5-6",
+        "hcor": "corollary-1-2"
+      },
+      "conclusionCoverage": [
+        {
+          "result": "hmain",
+          "conclusion": "all number fields",
+          "anchor": "proof-overview-step-3"
+        },
+        {
+          "result": "hmain",
+          "conclusion": "classical RH",
+          "anchor": "proof-overview-step-3"
+        },
+        {
+          "result": "hcor",
+          "conclusion": "finite order Hecke and Dirichlet zeros",
+          "anchor": "proof-18-step-1"
+        },
+        {
+          "result": "hcor",
+          "conclusion": "Artin zeros",
+          "anchor": "proof-18-step-2"
+        },
+        {
+          "result": "hcor",
+          "conclusion": "Artin poles in the strip",
+          "anchor": "proof-18-step-2"
+        }
+      ],
+      "readingList": [
+        {
+          "citation": "hmotivation",
+          "purpose": {
+            "ja": "行列式の限界、曲線上の非消滅、独立な一桁と階数の対応を比べる。",
+            "en": "Compare the determinant obstruction, nonvanishing on a curve and the rank gain from one independent digit."
+          }
+        },
+        {
+          "citation": "hguide",
+          "purpose": {
+            "ja": "素数の役割、汎関数、桁の精度と読み取りの記号を引く。",
+            "en": "Look up the roles of the primes and the notation for functionals, digit precision and reads."
+          }
+        },
+        {
+          "citation": "hsmoothing",
+          "purpose": {
+            "ja": "巡回部分群への制限から零点の選択と、伸縮に共通の基本領域へ進む。",
+            "en": "Follow cyclic restriction, selection of a zero and construction of one fundamental domain for the dilations."
+          }
+        },
+        {
+          "citation": "hproof",
+          "purpose": {
+            "ja": "両評価の量化順序と、素数和の過剰が必要になる側を先に確かめる。",
+            "en": "Check the quantifiers and identify which bound needs the prime excess."
+          }
+        },
+        {
+          "citation": "hrules",
+          "purpose": {
+            "ja": "有限値と冪を結ぶ圧力の計算、プローブからコピーを回復する手順を追う。",
+            "en": "Trace the pressure calculation connecting finite values with powers and the recovery of copies from probes."
+          }
+        },
+        {
+          "citation": "hpressure",
+          "purpose": {
+            "ja": "タグごとの局所評価、積公式による冪の抑制、標数ゼロでの補間を追う。",
+            "en": "Follow the local estimate per tag, control of powers by the product formula and interpolation in characteristic zero."
+          }
+        },
+        {
+          "citation": "hassembly",
+          "purpose": {
+            "ja": "一桁が満たす条件と、繰上がりを含む複数の桁の合成を確認する。",
+            "en": "Identify the conditions on one digit and the assembly of many digits with carries."
+          }
+        },
+        {
+          "citation": "hseed",
+          "purpose": {
+            "ja": "方向を制限した積から低位桁と高位桁の出発点を得る。",
+            "en": "See how angular filtering gives low digits and the seeds for high digits."
+          }
+        },
+        {
+          "citation": "hhigh",
+          "purpose": {
+            "ja": "高位桁で多重度を回復し、剰余の読み取りを保つ補正を確認する。",
+            "en": "Check the correction that restores multiplicity for high digits while preserving the residue read."
+          }
+        },
+        {
+          "citation": "hfinish",
+          "purpose": {
+            "ja": "同一族での矛盾に続き、Hecke と Artin の零点・極の議論を読む。",
+            "en": "Read the contradiction on the same family and the ensuing argument for Hecke and Artin zeros and poles."
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{差を共有し、整数の繰上がりを一度コピーする}{Share the difference and copy one integral carry}
+$y=Y_0+\beta_mY_1,\qquad y-\sum_j z_j=\sum_{i=1}^3 U_i+\beta_N C$};
+\node[card,below=1.9cm of n0] (n1) {\heading{2}{最終コピーから追加の独立な桁を得る}{Decode the extra independent digits}
+$J:\quad nA(\log q)\int(vs-h_{K_y})_+\,d\mu\ge nAv\Delta\log q$};
+\node[card,below=1.9cm of n1] (n2) {\heading{3}{共有費用を扇形上で相殺する}{Cancel sharing costs on the aperture}
+$N(I_F-\Delta)\log q=o(1),\qquad \varepsilon_j/\tau_j+\tau_j I_F\log q=O(\tau_j)$};
+\node[result,below=1.9cm of n2] (n3) {\heading{4}{一レーン当たりの超過が発散する}{The excess per lane diverges}
+$\log|\mathcal C|=o(A),\qquad e(T)\ge A\Delta(\log q)/100-o(A)$};
+\flow{n0}{n1}{\Tx{整数の等式でタグを得る。下界では繰上がりのコピーを捨てる。}{Use the integral identity for tags and discard the carry copy for the lower bound.}\\[4pt]\Cite{d141lem}\quad \Cite{d143upper}};
+\flow{n1}{n2}{\Tx{既知の補正を除き、前の桁からの繰上がりを小さい尺度で与える。}{Remove known corrections and supply the previous carry at small scale.}\\[4pt]\Cite{d142}\quad \Cite{d143reads}};
+\flow{n2}{n3}{\Tx{三つの区間で幅と精度を調節し、整数の繰上がりの費用を抑える。}{Tune width and precision in three blocks to bound the cost of the integral carry.}\\[4pt]\Cite{d143}\quad \Cite{d144}};

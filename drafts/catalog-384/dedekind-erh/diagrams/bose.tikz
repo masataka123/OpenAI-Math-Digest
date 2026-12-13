@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{総次数を固定して二点の対角を数える}{Count a wire at fixed total degree}
+$\dim=\binom{N+d-1}{d},\qquad A(P)=x\cdot P-a,\quad a>0$};
+\node[card,below=1.85cm of n0] (n1) {\heading{2}{一行の圧力を積分で表す}{Express one-row pressure as an integral}
+$R(h+A_+)-R(h)=F(A)=\int A_+\,d\nu$};
+\node[card,below=1.85cm of n1] (n2) {\heading{3}{既に張れる閾値と比較する}{Compare with the threshold for the old span}
+$g=\max_{I\ {\rm spans}\ u}\min_{j\in I} C_j,\qquad \Delta R\le\int(A-g)_+\,d\nu$};
+\node[result,below=1.85cm of n2] (n3) {\heading{4}{最大重み基底から行の重みを引く}{Subtract row weights from the maximum basis weight}
+$R=\int\bigl(w-\sum_i B_i\bigr)\,d\nu$};
+\flow{n0}{n1}{\Tx{得点 $-ad$ を加えた最大項から方向別の測度を定める。}{The largest term with score $-ad$ fixes every projection of the measure.}\\[4pt]\Cite{b74}};
+\flow{n1}{n2}{\Tx{全形式に平行移動を施し、最小値の非凸性を解消する。}{Translate all forms to make the required minima convex.}\\[4pt]\Cite{b79}\quad \Cite{b710}};
+\flow{n2}{n3}{\Tx{座標形式を追加して独立な一行系に戻し、等号を得る。}{Insert coordinate forms to reach independent rows and force equality.}\\[4pt]\Cite{b76}\quad \Cite{bins}};

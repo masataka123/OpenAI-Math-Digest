@@ -1,0 +1,8 @@
+\node[card] (n0) {\heading{1}{桁の位置から精度と次数を決める}{Set precision and degree from the digit position}
+$\tau=R^{-1/2},\qquad k=m\ (j<N/2),\quad k=q\ (j\ge N/2)$};
+\node[card,below=1.9cm of n0] (n1) {\heading{2}{低位の回路と高位の種を得る}{Obtain low circuits and high seeds}
+$R_o(\tau F)/n\ge\tau\Delta\log q-O(1/R)$};
+\node[result,below=1.9cm of n1] (n2) {\heading{3}{タグと読み取りの条件を同じ回路で満たす}{Satisfy both tests in one circuit}
+$P\notin\operatorname{spec}_m(h(z))\ (P\in\Omega^+,\,s=1),\qquad z-\beta_j o\bmod\alpha^N\ \Tx{\text{は }F\text{ 上既知}}{\text{known on }F}$};
+\flow{n0}{n1}{\Tx{傾きで積を選別し、剰余の寄与を両範囲で保つ。}{Filter products by slope and preserve the residue increment in both ranges.}\\[4pt]\Cite{d171}\quad \Cite{d183}};
+\flow{n1}{n2}{\Tx{高位の種では整数の補正を引き、低位では下位係数を使う。}{Subtract an integral correction for high seeds. Use lower coefficients for low digits.}\\[4pt]\Cite{d181low}\quad \Cite{d201}};

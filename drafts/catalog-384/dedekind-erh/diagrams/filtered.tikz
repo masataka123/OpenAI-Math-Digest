@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{置換後の信号を上下に分ける}{Split the permuted signal by slope}
+$b=\pi Y=u+a,\qquad v_1=u$};
+\node[card,below=1.9cm of n0] (n1) {\heading{2}{次数比に近い水平成分をもつ出力を残す}{Retain outputs with the prescribed horizontal fractions}
+$\left|s(P_x)/s-1/i\right|\le 3\chi,\qquad i=2,\ldots,k$};
+\node[card,below=1.9cm of n1] (n2) {\heading{3}{低位の出力と高位の種を作る}{Form the low output and the high seed}
+$k=m:\ z=\beta_j\alpha^{-m}\sum_e C_e\alpha^e,\qquad k=q:\ o=v_q$};
+\node[result,below=1.9cm of n2] (n3) {\heading{4}{両範囲で剰余の寄与を保つ}{Preserve the residue contribution in both ranges}
+$R_o(\tau F)/n\ge\tau\Delta\log q-O(1/R)$};
+\flow{n0}{n1}{\Tx{二つの積の差を使い、各積の入力の傾きを分離する。}{Express multiplication as a difference to separate the input slopes.}\\[4pt]\Cite{d171a}\quad \Cite{d172}};
+\flow{n1}{n2}{\Tx{下位係数の既知性を保ち、正の水平成分でタグを加える。}{Propagate knowledge of lower coefficients and add tags at positive momenta.}\\[4pt]\Cite{d181}\quad \Cite{d181low}};
+\flow{n2}{n3}{\Tx{分割後の反射下界を剰余の同時読み取りに移す。}{Transfer the mirror bound after splitting to the joint residue read.}\\[4pt]\Cite{d174}\quad \Cite{d183}};

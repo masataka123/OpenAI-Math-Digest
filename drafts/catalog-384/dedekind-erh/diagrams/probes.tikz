@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{切片を下げてプローブをマスクで近似する}{Approximate probes by masks with lower intercepts}
+$f-\epsilon\le\widetilde f\le f,\quad\widetilde f(0)<0,\quad d\nu_t/d\Lambda\uparrow1$};
+\node[card,below=1.85cm of n0] (n1) {\heading{2}{深さを超える分で増分を抑える}{Bound the increment by the depth deficit}
+$0\le C(\mathcal L,(x,f))-C(\mathcal L)\le\int(f-g)_+\,d\Lambda$};
+\node[card,below=1.85cm of n1] (n2) {\heading{3}{各殻に冪の読み取りを運ぶ}{Propagate power reads to each outer shell}
+$x^{q^j}=x,\qquad q^jg(P/q^j)\ge V\cdot P\quad(P\in q^j\mathcal D)$};
+\node[result,below=1.85cm of n2] (n3) {\heading{4}{コピーの増分を殻上の不足分と比較する}{Compare the copy increment to deficits on the shell}
+$J(T')-J(T)\le C(\mathcal L)+\sum_i\int_{\mathcal D}(V_i\cdot P-g_i)_+\,d\Lambda$};
+\flow{n0}{n1}{\Tx{尺度を固定して近似誤差を消し、次に上極限をとる。}{Remove the error at fixed scale, then take the upper limit.}\\[4pt]\Cite{b77}\quad \Cite{b821}};
+\flow{n1}{n2}{\Tx{殻で不足を補い、真の信号の Frobenius 恒等式を使う。}{Complete the shell and apply Frobenius to genuine signals.}\\[4pt]\Cite{b822}\quad \Cite{b832}};
+\flow{n2}{n3}{\Tx{局所補間で有限値の基底を復元し、得点損失を消す。}{Interpolate locally to recover basis labels and let the score loss vanish.}\\[4pt]\Cite{b714}\quad \Cite{b832}};

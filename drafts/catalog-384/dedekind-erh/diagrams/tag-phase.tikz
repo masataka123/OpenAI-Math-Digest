@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{切片を下げて、信号の冪をマーカーで数える}{Lower the intercepts and count powers with a marker}
+$x\mapsto S^nx,\qquad k=\sum_{\rm masks}n\bigl(d-\sum_i r_i\bigr)$};
+\node[card,below=1.85cm of n0] (n1) {\heading{2}{行とタップを交換し、重みに位相を移す}{Exchange rows and taps to move phases into the weight}
+$e(S^nxU),\qquad e(Z)=\exp(\pi Z),\quad \pi^{p-1}=-p$};
+\node[card,below=1.85cm of n1] (n2) {\heading{3}{積の位相を二因子に分け、Frobenius の差を取り出す}{Separate product phases and isolate the Frobenius difference}
+$e(S^{a+b}xy\eta)\ \leadsto\ e(S^axv)e(S^by\eta u),\qquad e(Z-Z^p)$};
+\node[result,below=1.85cm of n2] (n3) {\heading{4}{次数に比例する付値で追加得点を相殺する}{Cancel the marker score by a valuation linear in the degree}
+$v_p([S^k]W)\ge kd_p,\qquad R_{\mathcal P}(+)\le R_H(-)+O(t^{-1}\log(2+t))$};
+\flow{n0}{n1}{\Tx{対角写像の付値を、交換前の最適値に近い次数で抑える。}{Bound the valuations of diagonal maps near the original optimum.}\\[4pt]\Cite{cexchange}};
+\flow{n1}{n2}{\Tx{一対の行を平行移動し、各因子の証明書を別々にたどる。}{Translate paired rows and follow the two certificates separately.}\\[4pt]\Cite{cpair}\quad\Cite{cfrob}};
+\flow{n2}{n3}{\Tx{整な係数抽出で付値の下界を保ち、局所ノルムを抑える。}{Preserve valuation bounds under extraction and bound the local norm.}\\[4pt]\Cite{ctest}\quad\Cite{cend}};

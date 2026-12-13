@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{二端点を結ぶ道に分割を対応させる}{Encode decompositions by paths with common terminals}
+$z=\sum_j x_{ij},\qquad g\le\max_i\min_j g_{ij}$};
+\node[card,below=1.85cm of n0] (n1) {\heading{2}{新しい道と独立な閉路を比較する}{Compare a new path with an independent cycle}
+$z_0=z-\sum_{j>0}z_j\qquad\text{vs.}\qquad z_0=-\sum_{j>0}z_j$};
+\node[card,below=1.85cm of n1] (n2) {\heading{3}{モデルの階数差を積分する}{Integrate the rank difference in the model}
+$\int_{\mathbb R}\mathbf1_{\{g_*<b\le f\}}\,db=(f-g_*)_+$};
+\node[result,below=1.85cm of n2] (n3) {\heading{4}{既存の読み取りを超えた部分を測る}{Measure the part beyond the existing read}
+$R_0+R_d\le R_1\le R_0+R_d+\int(f-g)_+\,d\nu$};
+\flow{n0}{n1}{\Tx{切片和最大の全域木で厳密な切片条件を満たす。}{A maximum-intercept tree enforces the strict inequalities.}\\[4pt]\Cite{b712proof}};
+\flow{n1}{n2}{\Tx{新しい道だけが両端を結ぶ閾値を数える。}{Count thresholds where only the new path joins the terminals.}\\[4pt]\Cite{b712proof}\quad \Cite{b78}};
+\flow{n2}{n3}{\Tx{実系に増分上界を移し、次数の釣合いから下界を得る。}{Transfer the upper bound and balance degrees for the lower bound.}\\[4pt]\Cite{b76}\quad \Cite{b712proof}};

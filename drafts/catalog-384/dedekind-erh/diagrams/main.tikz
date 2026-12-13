@@ -1,0 +1,21 @@
+\node[card] (zero) {\heading{1}{ある数体 $k$ で反例を仮定する}{Assume a counterexample over a number field $k$}
+$\zeta_k(\rho)=0,\qquad 0<\Re\rho<1,\qquad \Re\rho\ne 1/2$};
+\node[card,below=2.35cm of zero] (data) {\heading{2}{正規閉包 $K$ で一つの共役類の過剰を得る}{Find a prime excess in one class in the normal closure $K$}
+$S_C(X,s;L^\circ)\ge (\log q)/d+m^{-1+\xi}\quad(s\in\mathcal H),\qquad m=q^u\asymp X^{1/2-\delta}$};
+\flow{zero}{data}{\Tx{零点を持ち上げ、十分大きい $q$ を固定し、伸縮に共通の領域を選ぶ。}{Lift the zero, fix a sufficiently large $q$, and choose one domain for all dilations.}\\[3pt]\Cite{hclosure}\quad\Cite{hprime}\\[3pt]\Tx{同じ汎関数 $H,J$ を両側で使う。}{Fix $H,J$ for both bounds.}\quad\Cite{hpair}\quad\Cite{hj}};
+\node[half,anchor=north] (upper) at ($(data.south)+(-3.95,-2.46)$) {\heading{3a}{全許容族への上界}{Every admissible family}
+$e(T)\le o(1)$};
+\node[half,anchor=north] (lower) at ($(data.south)+(3.95,-2.46)$) {\heading{3b}{一つの許容族を構成}{One admissible family}
+$e(T)\ge \dfrac{\Delta\log q}{100} A-o(A)$};
+\coordinate (ua) at ($(data.south)+(-6.95,0)$);
+\coordinate (ub) at ($(data.south)+(.95,0)$);
+\draw[edge] (ua) -- (ua|-upper.north);
+\draw[edge] (ub) -- (ub|-lower.north);
+\node[branchreason,anchor=west] at ($(ua)+(.44,-1.23)$) {\Tx{多重度 $m$ で素数和の過剰を増幅し、積公式で冪の寄与を抑える。}{Amplify the prime excess by $m$ and bound powers by the product formula.}\\[4pt]\Cite{hupper}};
+\node[branchreason,anchor=west] at ($(ub)+(.44,-1.23)$) {\Tx{素数和を使わず、区間の幾何から独立な桁を組み合わせる。}{Use only the band geometry to combine independent digits.}\\[4pt]\Cite{hlower}};
+\node[result,anchor=north] (end) at ($(data.south)+(0,-6.65)$) {\heading{4}{構成した同じ族の上極限と下界が矛盾する}{The two bounds contradict each other on the same family}
+$0<\Delta,\qquad A=\lfloor\sqrt{\log m}\rfloor\longrightarrow\infty,\qquad \dfrac{\Delta\log q}{100}A-o(A)\le o(1)$};
+\draw[edge] (ua|-upper.south) -- (ua|-end.north);
+\draw[edge] (ub|-lower.south) -- (ub|-end.north);
+\node[branchreason,anchor=west] at ($(ua)+(.44,-5.59)$) {\Tx{同じ $T$ の余剰を比較する。}{Compare the excess for that $T$.}\\[4pt]\Cite{hproof}};
+\node[branchreason,anchor=west] at ($(ub)+(.44,-5.59)$) {\Tx{$q$ を固定したまま $X\to\infty$。}{Let $X\to\infty$ with $q$ fixed.}\\[4pt]\Cite{hfinish}};

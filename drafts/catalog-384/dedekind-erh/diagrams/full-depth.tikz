@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{到達すべき深さを段階的に増やす}{Increase the target depth in successive passes}
+$u_*=\tfrac{3}{4}\tau,\qquad \epsilon_j=m^{-2j/J_*},\qquad u_j=u_*-5\epsilon_j\quad(j\ge1)$};
+\node[card,below=1.85cm of n0] (n1) {\heading{2}{以前の出力を使って新しい読出しの費用を抑える}{Use earlier outputs to limit the cost of new reads}
+$P_W\ll\epsilon_{j-1}S,\qquad U\ll nX^{1-\omega/2}/\epsilon_j$};
+\node[card,below=1.85cm of n1] (n2) {\heading{3}{低域の包絡線の差を足し、最終位置の直前まで進む}{Telescope the low envelope bounds and approach the endpoint}
+$\epsilon_{j-1}/\epsilon_j=m^{2/J_*},\qquad u_*-u_{J_*}=5m^{-2}$};
+\node[result,below=1.85cm of n2] (n3) {\heading{4}{低域の複写を元の位置に戻し、出力を端点へ移す}{Restore the low positions and move outputs to the endpoint}
+$\theta_{J_*}V_i\longrightarrow V_i,\qquad u_{J_*}D\longrightarrow u_*D,\qquad e(T)\le o(1)$};
+\flow{n0}{n1}{\Tx{前の深さでの読出しを差し引き、角度の重みで高さを抑える。}{Subtract the previous read and bound heights with the angular weight.}\\[4pt]\Cite{cpasses}\quad\Cite{cheight}};
+\flow{n1}{n2}{\Tx{回数を先に固定し、三段階の増分を各回で $o(n)$ にする。}{Fix the number of passes and keep the three stages within $o(n)$ per pass.}\\[4pt]\Cite{cheight}};
+\flow{n2}{n3}{\Tx{複写の予算差を使い、出力の移動費用は $O(n/m)$ に抑える。}{Use the budget difference for copies and spend $O(n/m)$ on displacement.}\\[4pt]\Cite{crestore}\quad\Cite{creveal}};

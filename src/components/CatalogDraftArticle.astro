@@ -37,4 +37,10 @@ const article=await renderDraft(articles[`../../drafts/catalog-${catalogId}/${pa
    }
   }
  </style>}
+ {paper.id==='dedekind-erh'&&<style is:inline>
+  /* Keep long inline inequalities within their paragraph on narrow screens. */
+  /* The visually hidden MathML copy must not widen the page either. */
+  .draft-body mjx-container:not([display]) > mjx-assistive-mml { max-width: 1px; }
+  .draft-body mjx-container:not([display]) > svg { max-width: 100%; height: auto; }
+ </style>}
 </Layout>

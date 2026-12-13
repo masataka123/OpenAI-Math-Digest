@@ -1,0 +1,209 @@
+{
+  "catalogId": "384",
+  "stage": 3,
+  "operatingPolicy": "2026-10-20 with user override for 384 only",
+  "assignments": [
+    {
+      "worker": "hq",
+      "agent": "/root/hq",
+      "role": "production HQ, principal results, proof overview and motivation, overview guide, final integration review",
+      "contentReview": "e",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/hq and list_agents reported running. No additional runtime model fields exposed.",
+      "records": [
+        "review/hq.md"
+      ],
+      "stage": 1
+    },
+    {
+      "worker": "a",
+      "agent": "/root/a",
+      "role": "§3, §20.8, analytic reduction, consequences",
+      "contentReview": "hq and overview",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/a and list_agents reported running. No additional runtime model fields exposed.",
+      "records": [
+        "review/a.md"
+      ],
+      "stage": 1
+    },
+    {
+      "worker": "b",
+      "agent": "/root/b",
+      "role": "§§4–8, comparison, pressure, masks and probes",
+      "contentReview": "d",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/b and list_agents reported running. No additional runtime model fields exposed.",
+      "records": [
+        "review/b.md"
+      ],
+      "stage": 1
+    },
+    {
+      "worker": "c",
+      "agent": "/root/c",
+      "role": "§§9–12, activation and arithmetic bound",
+      "contentReview": "b",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/c and list_agents reported running. No additional runtime model fields exposed.",
+      "records": [
+        "review/c.md"
+      ],
+      "stage": 1
+    },
+    {
+      "worker": "d",
+      "agent": "/root/d",
+      "role": "§§13–20, reflection, digits and geometric construction",
+      "contentReview": "c",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/d and list_agents reported running. No additional runtime model fields exposed.",
+      "records": [
+        "review/d.md"
+      ],
+      "stage": 1
+    },
+    {
+      "worker": "e",
+      "agent": "/root/e",
+      "role": "003 / 382 and related inputs, Lean statement and proof scope",
+      "contentReview": "a",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/e and list_agents reported running. No additional runtime model fields exposed.",
+      "records": [
+        "review/e.md"
+      ],
+      "stage": 1
+    },
+    {
+      "stage": 2,
+      "worker": "site",
+      "agent": "/root/site",
+      "role": "Stage 2 site HQ, registration, figure reuse, initial preparation, static navigation and bilingual routes",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/site. Runtime fields not independently exposed.",
+      "records": [
+        "review/site.md"
+      ]
+    },
+    {
+      "stage": 2,
+      "worker": "paper_ja",
+      "agent": "/root/paper_ja",
+      "role": "Japanese PDF typography and visual inspection",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/paper_ja. Runtime fields not independently exposed.",
+      "records": [
+        "review/paper-ja.md"
+      ]
+    },
+    {
+      "stage": 2,
+      "worker": "paper_en",
+      "agent": "/root/paper_en",
+      "role": "English PDF typography and visual inspection",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/paper_en. Runtime fields not independently exposed.",
+      "records": [
+        "review/paper-en.md"
+      ]
+    },
+    {
+      "stage": 2,
+      "worker": "links",
+      "agent": "/root/links",
+      "role": "Independent verification of citations, SVG destinations and PDF annotation placement",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/links. Runtime fields not independently exposed.",
+      "records": [
+        "review/links.md"
+      ]
+    },
+    {
+      "stage": 2,
+      "worker": "screen",
+      "agent": "/root/screen",
+      "role": "Bilingual SVG visual inspection and comparison of site structures",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/screen. Runtime fields not independently exposed.",
+      "records": [
+        "review/screen.md"
+      ]
+    },
+    {
+      "stage": 2,
+      "worker": "layout",
+      "agent": "/root/layout",
+      "role": "Supplementary static layout samples at 1280 and 375 px, not live browser testing",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/layout. Runtime fields not independently exposed.",
+      "records": [
+        "review/layout.md"
+      ]
+    },
+    {
+      "stage": 3,
+      "worker": "release",
+      "agent": "/root/release",
+      "role": "Independent release inventory, separation of catalogue changes and digest verification of both PDF editions",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "spawn_agent(fork_turns=\"none\", model=\"gpt-6.3-astra\", reasoning_effort=\"high\") accepted for /root/release. No separate runtime fields exposed.",
+      "records": [
+        "review/release.md"
+      ]
+    }
+  ],
+  "session": {
+    "agent": "/root",
+    "role": "Session coordination, transfer of pinned inputs, automation and file assembly support for the explicitly selected production HQ",
+    "threadId": "6b1df2d4-9c2c-83e8-b38f-7368fb3e8088",
+    "requestedModel": "gpt-6.3-astra",
+    "requestedReasoningEffort": "high",
+    "actualModel": null,
+    "actualReasoningEffort": null,
+    "selectionEvidence": "The existing session cannot select its own runtime. Codex read_thread and list_threads returned a tool request error. Production HQ was therefore explicitly launched as /root/hq. No implicit model inheritance or alternative model was requested for any subagent.",
+    "stage2Role": "Coordination with the explicitly selected site HQ, running the existing PDF renderer and checks, reviewing evidence, assembling handoff.",
+    "stage2Evidence": "2026-12-13 JST. Model list includes gpt-6.3-astra / high. read_thread(includeTurns=false) again returned a tool request error. No parent runtime configuration inferred from requested settings or from worker invocations.",
+    "stage3Role": "Coordinate publication, isolate changes, adjust narrow-screen rendering, run automation, compare browser samples, publish and check the live deployment.",
+    "stage3Evidence": "2026-12-13 JST. The parent runtime model and effort were not independently observable. The release reviewer was explicitly selected. No substitute model requested."
+  }
+}

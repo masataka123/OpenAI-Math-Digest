@@ -1,0 +1,14 @@
+\node[card] (n0) {\heading{1}{低域信号を各帯の近傍で読む}{Read low signals on neighborhoods of their bands}
+$\max_a W_a(s)\ge v_i s,\qquad U\le nm^{2+60\xi}$};
+\node[card,below=1.85cm of n0] (n1) {\heading{2}{素数の過剰をタグの重複度で増幅する}{Amplify the prime excess by the tag multiplicity}
+$w=h(y),\qquad a=1/2,\qquad \gamma_i\ge m(\log q)/d+m^\xi$};
+\node[card,below=1.85cm of n1] (n2) {\heading{3}{小さい尺度で既存の読出しを再利用する}{Reuse existing reads at smaller scales}
+$a=1/5,\ 1/16,\qquad \gamma_i\ge m(\log q)/d-1+\kappa B_0$};
+\node[card,below=1.85cm of n2] (n3) {\heading{4}{独立ラベルの圧力を確保し、補間で出力を複写する}{Bound the independent label pressure and interpolate outputs}
+$m^2\le\log\ell\le 2m^2,\qquad B=m^3,\qquad O(m/B)=O(m^{-2})$};
+\node[result,below=1.85cm of n3] (n4) {\heading{5}{係数を還元して低域の剰余を複写する}{Reduce coefficients and append the low residues}
+$J(T^+)\le H(T)+\mathcal B_{\rm low}+o(n)$};
+\flow{n0}{n1}{\Tx{タグ試験を各片の近傍で使い、全出力で高さを超える。}{Transfer the test near each facet to exceed the height for every output.}\\[4pt]\Cite{c122}\quad\Cite{chigh}};
+\flow{n1}{n2}{\Tx{既に読める区間に完全分解素数を取り、余剰を得る。}{Completely split primes in previously read intervals supply the surplus.}\\[4pt]\Cite{cprop}\quad\Cite{clo}};
+\flow{n2}{n3}{\Tx{$\ell$ の冪を法として被覆し、一つの補間添字を全コピーで共有する。}{Cover scales modulo powers of $\ell$ and share one interpolation index.}\\[4pt]\Cite{cbox}\quad\Cite{cinterp}};
+\flow{n3}{n4}{\Tx{出力の添字を保ち、$\mathbb F_q$ で低域の複写を回復する。}{Preserve output indices and recover the low copies over $\mathbb F_q$.}\\[4pt]\Cite{cfinish}\quad\Cite{cfread}};

@@ -38,6 +38,8 @@ import inventory356 from '../../coordination/catalog-356/inventory.json' with { 
 import inventory357 from '../../coordination/catalog-357/inventory.json' with { type: 'json' };
 import inventory382 from '../../coordination/catalog-382/inventory.json' with { type: 'json' };
 import inventory383 from '../../coordination/catalog-383/inventory.json' with { type: 'json' };
+import inventory384 from '../../coordination/catalog-384/inventory.json' with { type: 'json' };
+import presentation384 from '../../drafts/catalog-384/overview/presentation.json' with { type: 'json' };
 import subjectSource from './catalog-subjects.json' with { type: 'json' };
 export const text = (ja, en) => ({ ja, en });
 export const languages = ['ja', 'en'];
@@ -53,7 +55,7 @@ const fieldTranslations = [
   {
     "id": "number-theory",
     "ja": "数論",
-    "catalogIds": ["003", "004", "382", "383"]
+    "catalogIds": ["003", "004", "382", "383", "384"]
   },
   {
     "id": "algebraic-complex-geometry",
@@ -314,6 +316,10 @@ export const papers = [...inventory003.manuscripts.map(entry => ({
  id: entry.paperId, catalogId: '383', sourceCommit: inventory383.sourceCommit,
  title: entry.title, path: entry.sourceUrl.split('/preprints/')[1], version: entry.version,
  pages: entry.pdfPages, order: entry.order, featured: true,
+})), ...inventory384.manuscripts.map(entry => ({
+ id: entry.paperId, catalogId: '384', sourceCommit: inventory384.sourceCommit,
+ title: entry.title, path: entry.sourceUrl.split('/preprints/')[1], version: entry.version,
+ pages: entry.pdfPages, order: entry.order, featured: true,
 }))];
 export const catalogs = [{
  id: '003', sourceCommit: inventory003.sourceCommit, mode: 'multi',
@@ -568,6 +574,14 @@ export const catalogs = [{
   description: text('abc 予想と Vojta 予想を結ぶ高さの評価をたどる。混合志村多様体では、最適部分多様体の総次数を抑える議論と、個々の部分多様体を列挙する手順を比較する。', 'Trace the height estimates connecting the abc and Vojta conjectures. For mixed Shimura varieties, compare the bound on the total degree of optimal subvarieties with the procedure for listing them.'),
   paperIds: inventory383.manuscripts.map(p => p.paperId),
   overviewSectionIds: ['papers', 'diagram-sources', 'abc', 'connections', 'geometric-open', 'periods', 'lean', 'sources'],
+}, {
+  id: '384', sourceCommit: inventory384.sourceCommit, mode: 'single',
+  title: text(inventory384.titleJa, inventory384.overviewTitle),
+  titlePhrases: {ja: ['デデキントゼータ関数の', '拡張リーマン予想'], en: ['The extended ', 'Riemann hypothesis ', 'for Dedekind zeta functions']},
+  contentsTitle: inventory384.contentsTitle,
+  description: presentation384.rows[0].role,
+  paperIds: inventory384.manuscripts.map(p => p.paperId),
+  overviewSectionIds: ['papers', 'guide', 'sources'],
 }];
 export const paperSource = paper => `https://github.com/openai/math/blob/${paper.sourceCommit ?? sourceCommit}/preprints/${paper.path}`;
 export const catalogsForField = id => fields.find(field => field.id === id).catalogIds.map(id => catalogs.find(catalog => catalog.id === id));

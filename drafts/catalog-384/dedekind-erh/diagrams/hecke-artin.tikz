@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{有限位数の指標をアーベル拡大で実現する}{Realize the finite-order character in an abelian extension}
+$K/k\ \text{\Tx{有限アーベル拡大}{finite abelian}},\qquad G=\operatorname{Gal}(K/k),\qquad \chi\in\widehat G$};
+\node[card,below=1.95cm of n0] (n1) {\heading{2}{零点が積に残ることを確かめる}{Retain each zero in the product}
+$\zeta_K(s)=\prod_{\chi\in\widehat G}L(s,\chi),\qquad 0<\Re s<1$};
+\node[card,below=1.95cm of n1] (n2) {\heading{3}{各中間体上の Hecke 因子に適用する}{Apply the conclusion over each intermediate field}
+$L(\rho,\chi)=0,\qquad 0<\Re\rho<1\quad\Longrightarrow\quad\Re\rho=1/2$};
+\node[result,below=1.95cm of n2] (n3) {\heading{4}{一般の有限 Galois 拡大で Artin 関数の零点と極を追う}{Locate zeros and poles for any finite Galois extension}
+$L(s,\psi,K/k)=\prod_i L(s,\chi_i,K/K^{U_i})^{n_i},\qquad n_i\in\mathbb Z$};
+\flow{n0}{n1}{\Tx{原始 Hecke 因子は開臨界帯で正則なので零点は相殺されない。}{Holomorphy of primitive Hecke factors in the strip prevents cancellation.}\\[4pt]\Cite{acor}\quad\Cite{ahol}};
+\flow{n1}{n2}{\Tx{上の体に主定理を使う。除いた Euler 因子による零点は帯の外にある。}{Use the theorem upstairs. Omitted Euler factors add no zeros in the strip.}\\[4pt]\Cite{hmain}\quad\Cite{acor}};
+\flow{n2}{n3}{\Tx{Brauer 誘導の負の指数から臨界線上に極が残り得る。}{Negative exponents in Brauer induction can leave poles on the line.}\\[4pt]\Cite{acor}\quad\Cite{abr}};

@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{有限個の条件を一つの体に集める}{Gather finitely many constraints in one field}
+$E\supset F,\qquad i=\sqrt{-1}\in E$};
+\node[card,below=1.85cm of n0] (n1) {\heading{2}{同じ $H_E$ で局所的な差を測る}{Measure all local differences against the same $H_E$}
+$\sum_w n_w(\mathbb E\mathcal P_w(T)-H_E(T))\ge0$};
+\node[card,below=1.85cm of n1] (n2) {\heading{3}{有限集合 $S$ で比較を得る}{Obtain the comparison on a finite set $S$}
+$\sum_{v\in S}n_v(H_E(T)-\mathcal P_v(T))\le\lambda\sum_{v\mid\infty}n_v\log F_v(T)$};
+\node[result,below=1.85cm of n2] (n3) {\heading{4}{整テンソルの有限素点での利得を高さで抑える}{Bound finite-place savings for integral tensors by height}
+$0\le\sum_{v\nmid\infty}n_v(H(T)-B_v(T))\le\lambda\sum_{v\mid\infty}n_v\log F_v(T)$};
+\flow{n0}{n1}{\Tx{全虚数体で各素点の期待値を比較する。}{Compare expected values at all places of the totally imaginary field.}\\[4pt]\Cite{bach}};
+\flow{n1}{n2}{\Tx{部分体へ制限し、分母を含む有限集合で平均以上の値を選ぶ。}{Restrict to the subfield and select values at least as large as the averages.}\\[4pt]\Cite{bcompare}};
+\flow{n2}{n3}{\Tx{移動評価とコンパクト性で $H$ を固定し、上限をとる。}{Use movement and compactness to fix $H$, then take suprema.}\\[4pt]\Cite{bmove}\quad \Cite{bcompare}};

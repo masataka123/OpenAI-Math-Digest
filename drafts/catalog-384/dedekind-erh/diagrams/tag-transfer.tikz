@@ -1,0 +1,11 @@
+\node[card] (n0) {\heading{1}{有限な追加では失敗する点が残ると仮定する}{Suppose every finite program within budget leaves a failure}
+$P_\iota\in\Sigma_n(z),\qquad G_\iota=g(P_\iota)$};
+\node[card,below=1.85cm of n0] (n1) {\heading{2}{共通の切断で両因子を分ける}{Split both factors with the same cuts}
+$x=\sum_\sigma x_\sigma,\qquad\Sigma_j(x_\sigma)\subseteq\Sigma_j(x)\cap C_\sigma$};
+\node[card,below=1.85cm of n1] (n2) {\heading{3}{タグと加法関係を同じ極限点対で実現する}{Realize tag bounds and addition at the same limiting pair}
+$P=P_1+P_2,\qquad \tau(x,P_1)\oplus\tau(y,P_2)<r$};
+\node[result,below=1.85cm of n2] (n3) {\heading{4}{極限代数での失敗が仮定に反する}{Failure in the limiting algebra contradicts the hypothesis}
+$P_*\in\operatorname{spec}_n(z),\qquad G_*=g(P_*)$};
+\flow{n0}{n1}{\Tx{原点を避ける細い帯だけに費用を限定し、分割を実現する。}{Realize the split at a cost confined to thin strips away from zero.}\\[4pt]\Cite{ccut}};
+\flow{n1}{n2}{\Tx{非中心セルを先に置くと、積の第三項も閾値を超える。}{Put a noncentral cell first to make the third product term exceed the gap.}\\[4pt]\Cite{crules}\quad\Cite{cproduct}};
+\flow{n2}{n3}{\Tx{原点を通る切断の変位を零にし、初期の狭義不等式を保つ。}{Send cut displacements to zero and preserve the strict initial constraints.}\\[4pt]\Cite{climit}\quad\Cite{c101}};
