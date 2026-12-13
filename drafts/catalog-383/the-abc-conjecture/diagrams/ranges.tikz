@@ -1,0 +1,9 @@
+\node[card] (a) {\heading{1}{高さを離して例外を選ぶ}{Select exceptions at widely separated heights}$H_i=\log c_i,\quad \log R_i\le(1-\eta)H_i,\quad H_{i+1}\ge\Lambda H_i$};
+\node[card,below=1.82cm of a] (b) {\heading{2}{三方向の整行列に余剰重複度を残す}{Retain excess multiplicities in three integral matrices}$T^{-1}\sum_v n_v\min_\ell\log\|S_{i,\ell}\|_v\le -\eta H_i/4$};
+\flow{a}{b}{\Tx{各素数で割り切れる項を選び、無限素点で小さい加数を使う。}{Use the divisible entry at each prime and the smaller summand at infinity.}\\[2pt]\Cite{digits}};
+\node[card,below=1.85cm of b] (c) {\heading{3}{全点で差を消し、指定点で単位行列を取り出す}{Kill all differences and recover the identity at the target}$G(S_{i,1}-S_{i,\ell})\equiv0,\quad GS_{i_*,1}\equiv I\quad(\mathrm{wt}\le\rho T p^{s-1})$};
+\flow{b}{c}{\Tx{三方向の消滅条件を同じ Witt ジェットに課し、係数を対にする。}{Impose vanishing in the three directions on a common Witt jet and pair coefficients.}\\[2pt]\Cite{aux}\qquad\Cite{pair}};
+\node[card,below=1.85cm of c] (d) {\heading{4}{十分長い列を排除する}{Exclude sufficiently long lists}$H_1\ge H_{\min}\quad\Longrightarrow\quad \#\{i\}<M$};
+\flow{c}{d}{\Tx{局所ノルムの減少と同時ジェット条件は両立しない。}{The local saving is incompatible with simultaneous jet identities.}\\[2pt]\Cite{obstruction}\qquad\Cite{separation}};
+\node[result,below=1.85cm of d] (e) {\heading{5}{高さ区間の添字を剰余類に分ける}{Group the interval indices by residue class}$\#\{j:\mathrm{exceptional}\}\le j_0+L(M-1)\le\exp\exp\exp(10^{12}/\eta)$};
+\flow{d}{e}{\Tx{同じ剰余類から選べば高さ比は $2^{L-1}$ を超える。}{In one residue class the height ratio exceeds $2^{L-1}$.}\\[2pt]\Cite{interval}\qquad\Cite{explicit}};

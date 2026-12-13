@@ -1,0 +1,9 @@
+\node[card] (n1) {\heading{1}{全候補に対する一つの反例を仮定する}{Assume one witness against every candidate}$[F:K]\le r,\quad x\notin Z\ (Z\subsetneq X\ \mathrm{std.}),\qquad H>n\ (\forall n\in\mathbb N_{\rm std})$};
+\node[card,below=1.95cm of n1] (n2) {\heading{2}{有理点の評価を余接直線に降ろす}{Pass from rational points to a cotangent line}$-\log\lambda_1(\Lambda^\vee)=h_{M_1}(y,L)-N(y,L)+O(1)\le o(H)$};
+\flow{n1}{n2}{\Tx{標識の一括計数を局所最大へ移し、係数方向も微分する。}{Pass from a joint count to local maxima and differentiate coefficients too.}\\[3pt]\Cite{joint}\quad \Cite{rat}};
+\node[card,below=1.95cm of n2] (n3) {\heading{3}{分母を一方向に限る}{Allow denominators in just one direction}$p v_i\equiv c_{i,p}\theta_w\pmod{pT_w^0},\qquad \|v_i\|_\sigma\le\exp(o(H))$};
+\flow{n2}{n3}{\Tx{留数の和を検査し、格子の移送と共役点の被覆を使う。}{Test combined residues, transfer minima and lift through the label cover.}\\[3pt]\Cite{slope}\quad \Cite{line}};
+\node[card,below=1.95cm of n3] (n4) {\heading{4}{行列式の評価を固有な対に戻す}{Descend the determinant bound to the proper pair}$h_{K_X+D}(x)\le d(F)+N_S^{(1)}(D,x)+o(H)$};
+\flow{n3}{n4}{\Tx{交代性で重複を消し、different と一回の接触で抑える。}{Use alternation, then charge the different and one contact.}\\[3pt]\Cite{det}\quad \Cite{diff}};
+\node[result,below=1.95cm of n4] (n5) {\heading{5}{真閉集合と定数を計算する}{Compute a proper cut and a constant}$D\subseteq Z\subsetneq X,\qquad o(H)<\varepsilon h_A(x)+C$};
+\flow{n4}{n5}{\Tx{巨大性で誤差を吸収し、候補と証明の探索を止める。}{Use bigness to absorb the error and force the proof search to terminate.}\\[3pt]\Cite{search}\quad \Cite{proper}};

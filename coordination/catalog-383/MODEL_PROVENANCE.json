@@ -1,0 +1,279 @@
+{
+  "catalogId": "383",
+  "operatingPolicy": "2026-10-20 + catalog 383 user override for model and reasoning effort",
+  "stage": 3,
+  "date": "2026-12-13",
+  "assignments": [
+    {
+      "worker": "hq",
+      "agent": "/root/hq",
+      "role": "Production HQ, bilingual overview and connections, editorial decisions and acceptance",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+      "authored": [
+        "overview"
+      ],
+      "contentReviews": [],
+      "records": [
+        "../../drafts/catalog-383/overview/status.md"
+      ]
+    },
+    {
+      "worker": "a",
+      "agent": "/root/a",
+      "role": "Author and diagrams 01, independent content review 02",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+      "authored": [
+        "the-abc-conjecture"
+      ],
+      "contentReviews": [
+        "vojta-strong-bombieri-lang"
+      ],
+      "records": [
+        "review/02.md"
+      ]
+    },
+    {
+      "worker": "b",
+      "agent": "/root/b",
+      "role": "Author and diagrams 02, independent content review 01",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+      "authored": [
+        "vojta-strong-bombieri-lang"
+      ],
+      "contentReviews": [
+        "the-abc-conjecture"
+      ],
+      "records": [
+        "review/01.md"
+      ]
+    },
+    {
+      "worker": "c",
+      "agent": "/root/c",
+      "role": "Author and diagrams 03, independent content review of overview and connections",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+      "authored": [
+        "effective-zilber-pink"
+      ],
+      "contentReviews": [
+        "overview"
+      ],
+      "records": [
+        "review/overview.md"
+      ]
+    },
+    {
+      "worker": "lean",
+      "agent": "/root/lean",
+      "role": "Lean scope and Comparator declarations, independent content review 03",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+      "authored": [],
+      "contentReviews": [
+        "effective-zilber-pink"
+      ],
+      "records": [
+        "LEAN_SCOPE.json",
+        "review/03.md"
+      ]
+    },
+    {
+      "worker": "records",
+      "agent": "/root/records",
+      "role": "Source ledger, production records, mechanical receipt checks and handoff",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoningEffort": "high",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+      "authored": [],
+      "contentReviews": [],
+      "records": [
+        "inventory.json",
+        "WORKERS.md",
+        "README.md",
+        "RELEASE_CHECKLIST.md",
+        "review/receipt.json",
+        "SITE_HQ_HANDOFF.md"
+      ]
+    }
+  ],
+  "coordination": {
+    "agent": "/root",
+    "role": "Launch and relay, transfer of shared source files and mechanical commands only. No editorial assignment.",
+    "actualModel": null,
+    "actualReasoningEffort": null,
+    "selectionEvidence": "read_thread failed. The host thread settings were not independently confirmed. The production HQ was launched separately as /root/hq."
+  },
+  "stage2": {
+    "date": "2026-12-13",
+    "assignments": [
+      {
+        "worker": "site383",
+        "agent": "/root/site383",
+        "role": "Site HQ, site registration and diagram placement, bilingual booklet production, shared preparation runs and final readiness decision",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": null,
+        "actualReasoningEffort": null,
+        "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+        "records": [
+          "review/pdf-geometry/README.md",
+          "PREPARATION_REVIEW.md"
+        ]
+      },
+      {
+        "worker": "review383",
+        "agent": "/root/review383",
+        "role": "Browser review assignment for both languages on desktop and mobile, including reference pages. Browser launch and preview attempts did not establish the required visual and interaction checks.",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": null,
+        "actualReasoningEffort": null,
+        "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+        "records": [
+          "PREPARATION_REVIEW.md"
+        ]
+      },
+      {
+        "worker": "pdf383",
+        "agent": "/root/pdf383",
+        "role": "Booklet review of layout and links in both language editions, supplementary static previews with WeasyPrint using screen media",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": null,
+        "actualReasoningEffort": null,
+        "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+        "records": [
+          "review/pdf-stage2.md",
+          "review/screen-supplement.md"
+        ]
+      },
+      {
+        "worker": "stage2records",
+        "agent": "/root/stage2records",
+        "role": "Verification against the stage 1 receipt, preparation record review and handoff",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": null,
+        "actualReasoningEffort": null,
+        "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+        "records": [
+          "PREPARATION_REVIEW.md",
+          "HANDOFF.md",
+          "RELEASE_CHECKLIST.md",
+          "README.md",
+          "review/pdf-geometry/README.md"
+        ]
+      }
+    ],
+    "coordination": {
+      "agent": "/root",
+      "role": "Launch, relay and mechanical operations only. Site HQ is /root/site383.",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "No independent host settings were supplied. The explicit launch arguments refer to the four stage 2 workers."
+    }
+  },
+  "stage3": {
+    "date": "2026-12-13",
+    "assignments": [
+      {
+        "worker": "release383",
+        "agent": "/root/release383",
+        "role": "Stage 3 HQ, isolated release build, outstanding readiness decision, publication and GitHub Actions verification",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": null,
+        "actualReasoningEffort": null,
+        "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+        "records": [
+          "PREPARATION_REVIEW.md",
+          "RELEASE_CHECKLIST.md"
+        ]
+      },
+      {
+        "worker": "visual383",
+        "agent": "/root/visual383",
+        "role": "Desktop and mobile browser checks of the bilingual guide, three articles, reference pages and interactions",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": null,
+        "actualReasoningEffort": null,
+        "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+        "records": [
+          "review/browser-stage3.md",
+          "PREPARATION_REVIEW.md"
+        ]
+      },
+      {
+        "worker": "live383",
+        "agent": "/root/live383",
+        "role": "Post-deployment verification of public pages, figures, TeX and booklets",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": null,
+        "actualReasoningEffort": null,
+        "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+        "records": [
+          "RELEASE_CHECKLIST.md"
+        ]
+      },
+      {
+        "worker": "docs383",
+        "agent": "/root/docs383",
+        "role": "Receipt and build identity, preparation review, handoff and publication records",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": null,
+        "actualReasoningEffort": null,
+        "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+        "records": [
+          "PREPARATION_REVIEW.md",
+          "HANDOFF.md",
+          "RELEASE_CHECKLIST.md",
+          "README.md"
+        ]
+      },
+      {
+        "worker": "book383",
+        "agent": "/root/book383",
+        "role": "Verify the final bilingual booklets and edition metadata against the reviewed stage 2 hashes",
+        "requestedModel": "gpt-6.3-astra",
+        "requestedReasoningEffort": "high",
+        "actualModel": null,
+        "actualReasoningEffort": null,
+        "selectionEvidence": "The coordinator reported that spawn_agent(fork_turns=none, model=gpt-6.3-astra, reasoning_effort=high) was accepted. No independent model or reasoning-effort telemetry was returned.",
+        "records": [
+          "review/pdf-stage3.md"
+        ]
+      }
+    ],
+    "coordination": {
+      "agent": "/root",
+      "role": "Launch, relay and mechanical operations only. Stage 3 HQ is /root/release383.",
+      "actualModel": null,
+      "actualReasoningEffort": null,
+      "selectionEvidence": "No independent host settings were supplied. The explicit launch arguments refer to the five stage 3 workers."
+    }
+  }
+}

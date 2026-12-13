@@ -1,0 +1,7 @@
+\node[card] (n1) {\heading{1}{開集合に交わる全ての像に共通の傾きを選ぶ}{Choose a common slope for all images meeting the open}$0<c<a<\tau,\qquad a\in\mathbb Q$};
+\node[card,below=1.95cm of n1] (n2) {\heading{2}{解消上で高さの下界を得る}{Lower-bound the height on a resolution}$h_{K_V+\Delta}(y)\ge a h_H(x)-O(1)$};
+\flow{n1}{n2}{\Tx{閾値での擬有効類に巨大な引戻しの正の倍数を加える。}{Add a positive multiple of a big pullback to the class at the threshold.}\\[3pt]\Cite{geo}\quad \Cite{tree}};
+\node[card,below=1.95cm of n2] (n3) {\heading{3}{稠密開集合上で誤差を吸収する}{Absorb the error on a dense open}$a h_H(x)\le d(F)+N_S^{(1)}+(a-c)h_H(x)+O_{r,c}(1)$};
+\flow{n2}{n3}{\Tx{点体と境界の台を保ち、許容誤差を傾きの差にとる。}{Keep the point field and contact support and spend the slope difference.}\\[3pt]\Cite{a}\quad \Cite{descent}};
+\node[result,below=1.95cm of n3] (n4) {\heading{4}{幾何学的開集合全体を覆う}{Cover the entire geometric open}$c h_H(x)\le d(F)+N_S^{(1)}(D,x)+O_{r,c}(1),\quad x\in U$};
+\flow{n3}{n4}{\Tx{残りの各成分に同じ係数を使い、点で停止する。}{Repeat at the same slope on each remaining component, stopping at points.}\\[3pt]\Cite{descent}};

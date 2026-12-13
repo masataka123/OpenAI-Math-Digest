@@ -1,0 +1,32 @@
+--- build-catalog-pdf.mjs
++++ render.mjs
+@@ -13,4 +13,4 @@
+-import {catalogs, papers} from '../src/data/site.mjs';
+-import config from '../astro.config.mjs';
+-import {first,prepare,rewrite} from './pdf/prepare.mjs';
+-import {identifySVGs,collectFigureLinks} from './pdf/collect-links.mjs';
++import {catalogs, papers} from '../../../../../src/data/site.mjs';
++import config from '../../../../../astro.config.mjs';
++import {first,prepare,rewrite} from '../../../../../scripts/pdf/prepare.mjs';
++import {identifySVGs} from '../../../../../scripts/pdf/collect-links.mjs';
+@@ -38 +38 @@
+-const generator=await sources([import.meta.filename,...commonSources,'scripts/pdf/collect-links.mjs','scripts/pdf/render-linked.py','node_modules/playwright-core/package.json']);
++const generator=await sources(['scripts/build-catalog-pdf.mjs',...commonSources,'scripts/pdf/collect-links.mjs','scripts/pdf/render-linked.py','node_modules/playwright-core/package.json']);
+@@ -94 +94,8 @@
+- await collectFigureLinks(htmlPath,geometryPath);
++
++ const measuringScript=path.join(import.meta.dirname,'measure.py');
++ const measured=spawnSync(process.env.PDF_PYTHON,[measuringScript,htmlPath,geometryPath],{encoding:'utf8'});
++ if(measured.status!==0)throw Error(measured.stderr||measured.stdout||'Measurement failed');
++ console.log('Alternative SVG link measurement (Chrome unavailable): '+measured.stdout.trim());
++ const svgMeasurement={method:'dvisvgm-anchor-rect-v1',sourceSha256:hash(await readFile(measuringScript)),
++    driverSha256:hash(await readFile(import.meta.filename)),geometrySha256:hash(await readFile(geometryPath))};
++
+@@ -100 +107 @@
+- manifest[c.id][lang]={pipeline,svgLinks:info.svgLinks,file:filename,date,pages:info.pages,bytes:pdf.length,sha256:hash(pdf),contentHash:digest,chapters:items.length,mathExpressions:(rendered.match(/<mjx-container/g)||[]).length,figures:(rendered.match(/class="proof-figure"/g)||[]).length};
++ manifest[c.id][lang]={pipeline,svgMeasurement,svgLinks:info.svgLinks,file:filename,date,pages:info.pages,bytes:pdf.length,sha256:hash(pdf),contentHash:digest,chapters:items.length,mathExpressions:(rendered.match(/<mjx-container/g)||[]).length,figures:(rendered.match(/class="proof-figure"/g)||[]).length};
+@@ -107,2 +114,2 @@
+- for(const {output,filename} of completed)await copyFile(output,path.join(root,'public/pdf',filename));
+- await writeFile('src/data/pdf-editions.json',JSON.stringify(manifest,null,2)+'\n');
++
++ await writeFile(path.join(import.meta.dirname,'edition.json'),JSON.stringify(manifest[selectedCatalog],null,2)+'\n');

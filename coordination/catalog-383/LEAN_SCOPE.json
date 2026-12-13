@@ -1,0 +1,242 @@
+{
+  "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md",
+  "checkedOn": "2026-12-13",
+  "reviewer": "lean",
+  "model": "gpt-6.3-astra",
+  "reasoningEffort": "high",
+  "check": "公式説明とリンク先の命題・関連定義を固定版の原稿と照合。ComparatorChallenges は比較用の命題で、証明位置には sorry がある。公式の形式化範囲の報告と、編集側の確認範囲を分ける。Lean のビルド・再実行、Comparator の実行、解答コードや依存定理の証明監査は行っていない。",
+  "manuscriptKey": "inventory.json の公式順 01–03、2026-12-11 版。記載した頁は誌面と PDF 通し頁が一致。追加結果には関連箇所のみを示し、直接対応する番号を割り当てない。",
+  "ranges": [
+    {
+      "file": "ClassicalABC.lean",
+      "from": 46,
+      "to": 66,
+      "blob": "d8cb73a220546e9d30838755995eaf64360bcd83",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ClassicalABC.lean#L46-L66",
+      "declarations": [
+        "abc",
+        "abc.variants.lt_constant_mul",
+        "abc.variants.quality"
+      ],
+      "officialResult": "Integer $abc$: finiteness of exceptions, the uniform inequality, and finiteness above quality $1+\\varepsilon$",
+      "manuscript": "01 Proposition 4.1 直後 p. 18、Theorem A p. 1、Theorem D pp. 3, 58",
+      "relation": "古典形とその同値な言い換え",
+      "statement": "任意の実数 ε>0 と互いに素な正整数 a+b=c について、c>rad(abc)^(1+ε) の三つ組は有限、ある K で常に c<K rad(abc)^(1+ε)、quality=log c/log rad(abc)>1+ε の三つ組も有限。各々が独立の宣言。",
+      "limits": "Theorem D が等号も含めて数える log₂ c の二進区間の個数評価はこの有限性に含まれない。K の最適性や明示式もこの範囲外。"
+    },
+    {
+      "file": "EffectiveABC.lean",
+      "from": 59,
+      "to": 69,
+      "blob": "3a39f34c0f489055102d042c2eee8f15058fdc89",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/EffectiveABC.lean#L59-L69",
+      "declarations": [
+        "log_radical_bound",
+        "explicit_abc_bound"
+      ],
+      "officialResult": "Explicit threshold for the logarithmic radical and explicit $abc$ inequality",
+      "manuscript": "01 Theorem A (1.1) p. 1、§13.2 p. 59、02 Theorem A.1 p. 96",
+      "relation": "明示式が異なる",
+      "statement": "0<η<1/2 に対して w=2^⌈64000/η⌉、m=2^(w^50)、H(η)=2^(m^3)。log c≥H(η) なら log rad(abc)>(1−η)log c。実数 δ>0 に対して η=δ/(1+2δ)、L(δ)=3^H(η) と置き、c≤L(δ) rad(abc)^(1+δ)。",
+      "limits": "01 と 02 の max{tow₆(10^15(1+⌈1/δ⌉)), rad(abc)^(1+δ)} による上界を同じ式で宣言したものではない。"
+    },
+    {
+      "file": "EffectiveABC.lean",
+      "from": 73,
+      "to": 81,
+      "blob": "3a39f34c0f489055102d042c2eee8f15058fdc89",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/EffectiveABC.lean#L73-L81",
+      "declarations": [
+        "strict_cutoff",
+        "optimal_multiplier"
+      ],
+      "officialResult": "Strict cutoff and attainment of the least multiplier",
+      "manuscript": "01 Theorem A p. 1、§13.2 p. 60",
+      "relation": "最小乗数の達成、探索上限が異なる",
+      "statement": "実数 δ>0。順序付き原始正整数和で c≥L(δ) なら比 c/rad(abc)^(1+δ) は (1,1,2) の比より真に小さい。c<L(δ) の有限集合で最大値を取り、これは正で、全三つ組に有効な乗数の最小値。",
+      "limits": "原稿 p. 60 は増分 δ/2 の不等式から c≤Bδ を探索する。Bδ と上の L(δ) を同一視しない。"
+    },
+    {
+      "file": "EffectiveABC.lean",
+      "from": 86,
+      "to": 103,
+      "blob": "3a39f34c0f489055102d042c2eee8f15058fdc89",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/EffectiveABC.lean#L86-L103",
+      "declarations": [
+        "primrec_maximizers",
+        "primrec_optimum"
+      ],
+      "officialResult": "Primitive recursive computation of all maximizing triples and of the optimum",
+      "manuscript": "01 Theorem A p. 1、§13.2 p. 60",
+      "relation": "原稿の計算可能性を具体化",
+      "statement": "正整数 p,q による δ=p/q に対し、L(δ)、最大化する全順序付き三つ組の非空リスト、最小乗数 Kδ の q 乗の分子と正の分母、任意の n に対する ⌊2^n Kδ⌋ を原始再帰的に計算できる。",
+      "limits": "原稿は有理数の比較と正の q 乗根による有限探索。宣言は最大化リストの重複排除・実用的な実行時間を保証しない。"
+    },
+    {
+      "file": "SharpHigherABC.lean",
+      "from": 50,
+      "to": 63,
+      "blob": "30ae2d11a287218a68ddd9b30ee4c38d381bc4be",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/SharpHigherABC.lean#L50-L63",
+      "declarations": [
+        "sharp_higher_abc"
+      ],
+      "officialResult": "Higher $abc$ for zero-sum tuples of bounded relative coordinate-ratio degree; no exceptional hypersurface for triples",
+      "manuscript": "01 Theorem B 直後 p. 2（固定数体での三項の帰結）",
+      "relation": "三項の特殊化が対応、高次は追加結果",
+      "statement": "n≥2、ε>0、次数上限 b≥1 を固定。最初の n 座標の非零斉次有理多項式 P を選び、各 u>0 に対し C が存在。数体 F⊆E、非零の n+1 項で和が 0、P≠0、座標比の生成する F 上の拡大次数が b 以下なら h≤(1+ε)(rad+T(E/F))+C Bᵤ(F)。T は Σ(e−1)log Nw/[E:ℚ]、Bᵤ(F)=[F:ℚ]^u(1+d(F))、d は対数根判別式。n=2 では P=1。",
+      "limits": "n=2、E=F を固定すると数体 abc。ファイルの注にある Theorem B は 01 の可動二元形式の Theorem B と異なる。高次版に対応する番号は収録原稿に確認できない。"
+    },
+    {
+      "file": "MinimalFourTermException.lean",
+      "from": 378,
+      "to": 379,
+      "blob": "b1118cfe383910015e46da2f7e1e62d44b1e80dc",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/MinimalFourTermException.lean#L378-L379",
+      "declarations": [
+        "minimal_four_term_exception"
+      ],
+      "officialResult": "Smallest closed exception for four terms and computation of its curve equations",
+      "manuscript": "01 Theorem B p. 2 の三項の帰結に関連。四項の同一主張は未確認",
+      "relation": "追加結果",
+      "statement": "全座標が非零の (1,x,y,−1−x−y) の開集合で、実数 c>1 に対する 各 u>0 に対し h≤c rad+C Bᵤ(E) が成り立つための最小閉例外集合を記述する。平面次数 m、正規化の種数 g、境界上の異なる点数 r に対して g=0 かつ m≥c(r−2)、または g=1 かつ m≥cr の曲線の有限和。真閉で孤立点を持たず、有理係数の積方程式を持つ。該当曲線ではある固定数体上のどの非空基本開でも超過が非有界、他の曲線では評価が成り立つ。有理 c>1 に対し各曲線の代数係数の方程式を重複なく列挙し、その有理係数の積を計算する。",
+      "limits": "計算対象は有理係数 c>1 における例外曲線とその和の方程式。任意の実数入力の計算や一般の Vojta 例外集合の最小化には及ばない。"
+    },
+    {
+      "file": "TruncatedVojta.lean",
+      "from": 281,
+      "to": 291,
+      "blob": "ae32e63f4e91973ec48e40a5f0855014d5905711",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/TruncatedVojta.lean#L281-L291",
+      "declarations": [
+        "truncated_height_inequality"
+      ],
+      "officialResult": "Truncated Vojta inequality in bounded degree",
+      "manuscript": "02 Theorem A とその直後 pp. 2–3",
+      "relation": "実許容誤差での存在形",
+      "statement": "数体 K 上の滑らかな固有整スキーム、正規交叉境界 D、big な直線束 A、計数模型、次数上限 r≥1、実数 ε>0 に対し D を含む真閉集合 Z が存在。任意の該当 Weil 高さに対し定数 C を選び、Z 外の [F:K]≤r、F=K(x) の点で h_{K_X+D}≤d(F)+N⁽¹⁾+εh_A+C。除外集合の外で境界に接触する各素点を一度だけ数える。",
+      "limits": "計算手続は別の EffectiveVojta。ここでは Z を先に選び、高さの選択後に実定数を取る。"
+    },
+    {
+      "file": "EffectiveVojta.lean",
+      "from": 1035,
+      "to": 1045,
+      "blob": "0ee1e4ffb93d9f3d0e1bdc55fd4011194590927d",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/EffectiveVojta.lean#L1035-L1045",
+      "declarations": [
+        "coverage",
+        "solve_correct"
+      ],
+      "officialResult": "Finite encodings and computation of the exceptional set and additive constant",
+      "manuscript": "02 Theorem A p. 2、§11 pp. 74–76",
+      "relation": "有限符号と正の整数定数の計算",
+      "statement": "射影的修正、同型域のアフィン開集合、高さの表示、接触判定、次数上限、有理 ε>0 を備えた Problem に有限符号が存在。部分再帰関数は妥当な符号上で停止し、チャート番号と多項式による真閉集合 Z および正整数 C を返す。Problem.Correct は Z と D の外で持ち上げの一意性と不等式を課す。",
+      "limits": "Problem.Solved 自体に D⊆Z の条件はない。原稿 p. 76 は最後に D を例外集合に加える。入力の妥当性判定、無効な符号での停止、実行時間、幾何学的例外集合 E(X,D) の計算を保証しない。"
+    },
+    {
+      "file": "EffectiveVojta.lean",
+      "from": 1049,
+      "to": 1053,
+      "blob": "0ee1e4ffb93d9f3d0e1bdc55fd4011194590927d",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/EffectiveVojta.lean#L1049-L1053",
+      "declarations": [
+        "prescribed_correct"
+      ],
+      "officialResult": "Computation of an exceptional set for any prescribed integer constant in positive dimension",
+      "manuscript": "02 Theorem A p. 2、§11 pp. 74–76",
+      "relation": "定数指定版",
+      "statement": "正次元かつ妥当な符号で、任意に指定した整数 C に対して部分再帰関数が停止し、Problem.Solved を満たす真閉集合を計算する。D の扱いは solve_correct と同じ。",
+      "limits": "例外集合は C に依存できる。次元 0 での任意指定、すべての C に共通の例外集合は主張しない。"
+    },
+    {
+      "file": "UnboundedVojta.lean",
+      "from": 284,
+      "to": 298,
+      "blob": "42ca660d5aba3af8cfa5055dcfe4ac1f980567ff",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/UnboundedVojta.lean#L284-L298",
+      "declarations": [
+        "relative_truncated_height_inequality"
+      ],
+      "officialResult": "Relative truncated Vojta inequality with a varying base field and relative ramification term",
+      "manuscript": "02 Theorem A p. 2、Corollary 1.1 p. 3（拡大時の接触の損失との関連）",
+      "relation": "可変基礎体の追加結果",
+      "statement": "02 の滑らかな固有整スキーム等のデータと b≥1、実数 η>0 に対し D を含む真閉集合 Z を選ぶ。高さと u>0 の選択後、K と F を含む数体 E および E 値点 P で [FK(P):F]≤b、Z 外なら h_{K_X+D}≤N⁽¹⁾_E+T(E/F)+ηh_L+C Bᵤ(F)。T と Bᵤ は sharp_higher_abc と同じ。",
+      "limits": "数体 K を固定しつつ F を動かす。この相対版全体に対応する原稿の番号は未確認。02 の固定基礎体版や有効な計算手続とは区別する。"
+    },
+    {
+      "file": "TruncatedVojta.lean",
+      "from": 381,
+      "to": 392,
+      "blob": "ae32e63f4e91973ec48e40a5f0855014d5905711",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/TruncatedVojta.lean#L381-L392",
+      "declarations": [
+        "height_bound_on_open"
+      ],
+      "officialResult": "Ample height bound for positive slopes below the threshold outside the geometric exceptional locus",
+      "manuscript": "02 Theorem B (1.2)–(1.3) p. 4、§15 p. 92",
+      "relation": "幾何学的開集合上の評価",
+      "statement": "数体上の正次元の幾何学的整射影多様体と真閉集合 D の対が対数的一般型で H が豊富なとき、0<c<τ を仮定し E(X,D) 外で c h_H≤d(F)+N⁽¹⁾+C。F=K(x) の相対次数は所定の r 以下。τ は例外集合外に出る正次元部分多様体の解消で測った擬有効閾値の下限。",
+      "limits": "τ>0、E の真閉性、体拡大との両立はこの宣言自体の結論にない。E の計算や c=τ での評価も含まない。"
+    },
+    {
+      "file": "TruncatedVojta.lean",
+      "from": 405,
+      "to": 422,
+      "blob": "ae32e63f4e91973ec48e40a5f0855014d5905711",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/TruncatedVojta.lean#L405-L422",
+      "declarations": [
+        "strong_bombieri_lang"
+      ],
+      "officialResult": "Strong Bombieri–Lang over finitely generated fields of characteristic zero and finiteness of integral sections",
+      "manuscript": "02 Theorem C (i)–(ii) p. 4、§16 p. 94",
+      "relation": "各拡大での有限性",
+      "statement": "標数 0 の有限生成体 K 上の幾何学的整射影多様体と真閉集合 D の対が対数的一般型のとき、各有限生成拡大 K′/K について、D が空なら E 外の K′ 有理点は有限。分数体が K′ の有限生成 ℤ 代数 A と X∖D の指定した分離有限型 A 模型について、一般点が E 外にある Spec A 全体上の切断は有限。",
+      "limits": "有限性は各拡大・各対象についての主張。曲線の有理点数について種数と数体のみに依存する一様上界は与えない。点や切断の有効列挙も結論にない。"
+    },
+    {
+      "file": "EffectiveZilberPink.lean",
+      "from": 996,
+      "to": 1004,
+      "blob": "52725e8a9ed9eaa3c210b5b32db829eb68ea0650",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/EffectiveZilberPink.lean#L996-L1004",
+      "declarations": [
+        "computable_degree_bound"
+      ],
+      "officialResult": "Computable bound for the total degree of all optimal subvarieties",
+      "manuscript": "03 Theorem 1.1 p. 1、証明 p. 38",
+      "relation": "総次数の計算可能な上界",
+      "statement": "複素混合志村多様体と射影空間への局所閉埋込み j を固定後、計算可能な F が存在。次数 d 以下の既約局所閉複素部分多様体 Y のすべての最適部分多様体をなす有限集合が存在し、j による射影閉包の次数の総和は F(d) 以下。SpecialSpec は特殊部分多様体の閉性・既約性および既約集合を含む最小の特殊部分多様体の存在を含む。",
+      "limits": "任意の複素係数の Y についてこの宣言が計算するのは上界。最適部分多様体の列挙や入力方程式からの志村構造の認識を含まない。"
+    },
+    {
+      "file": "EffectiveZilberPink.lean",
+      "from": 1008,
+      "to": 1019,
+      "blob": "52725e8a9ed9eaa3c210b5b32db829eb68ea0650",
+      "link": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/EffectiveZilberPink.lean#L1008-L1019",
+      "declarations": [
+        "computable_optimal_listing"
+      ],
+      "officialResult": "Computable listing of optima, defects, and special closures without repetition",
+      "manuscript": "03 Theorem 1.2 p. 2、Proposition 6.8 p. 21、§17 pp. 151–154",
+      "relation": "重複のない列挙",
+      "statement": "連結な標準模型と有理数体の代数閉包 ℚ̄ 上の射影空間への局所閉埋込みを固定。SpecialSpec とともに、代数係数の方程式のブール式を復号した逆像 X が局所閉なら、各複素最適部分多様体の像・欠損・特殊閉包の像を過不足なく返す計算可能関数の存在を主張。X は可約でもよく、復号後のリストに重複はない。",
+      "limits": "任意の複素係数での列挙、方程式からの志村構造の認識、出力を特定形式の Chow 方程式に限定することは宣言にない。"
+    }
+  ],
+  "scopeWithoutSeparateDeclaration": [
+    {
+      "manuscript": "02 Theorem 14.1 p. 82、§1.3 pp. 3–4",
+      "officialScope": "標数 0 の代数閉体上の一般型射影多様体で、一般型でない正次元部分多様体の和が真閉となる Lang の幾何予想。",
+      "limits": "公式 Scope に明記された D=∅ の場合。リンク先の TruncatedVojta.lean L296–373 は例外集合・閾値の定義。14 範囲からはこの主張単独の宣言も、一般の対への拡張、代数閉体の拡大との両立、(14.1)–(14.2) 全体の宣言も確認できない。"
+    },
+    {
+      "manuscript": "01 Theorems B, C p. 2、D p. 3",
+      "limits": "可動二元形式、標点付き曲線の高さの一様評価、例外区間数の三重指数上界の一般形を直接述べる宣言は指定 14 範囲にない。"
+    },
+    {
+      "manuscript": "02 Corollary 1.1 p. 3",
+      "limits": "三標点直線の任意の拡大 E での計算可能な定数を伴う形は指定範囲に単独宣言がない。整数 abc の帰結および相対版の宣言とは区別する。"
+    }
+  ]
+}

@@ -1,0 +1,908 @@
+{
+  "catalogId": "383",
+  "productionVersion": "1.4",
+  "checkingScope": "The named statement–use pairs in the pinned manuscripts. Theorem D is a comparison. Only Theorem C.1 in the auxiliary transfer argument takes Theorem 2.1 itself as an input among the uses listed here. For 03 and 01/02 no direct use was found in either direction in the checked proof passages and bibliographies. All unexamined connections remain open.",
+  "omittedSections": "One diagram distinguishes branches that count or locate exceptions. Conditions and applications are in the table. The shared external inputs do not justify an arrow between 03 and the other manuscripts. No separate classification or selection UI.",
+  "connections": [
+    {
+      "id": "polarization",
+      "from": {
+        "paperId": "the-abc-conjecture",
+        "result": "Lemmas 5.1–5.2",
+        "pages": "23–24",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "polar"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "§4.2",
+        "pages": "20",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "channel"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "各チャネルの次数を抑えてジェットの一致を保つ。",
+        "en": "Preserve jet agreement while bounding each channel degree."
+      },
+      "hypotheses": {
+        "ja": "$Q$ は $2$ の冪で $Q\\ge f$, $Q^2\\mid n$。符号行列の二次・四次モーメントと $C_* T\\le 10^{-4}nq$ を使う。",
+        "en": "The power $Q$ of $2$ satisfies $Q\\ge f$, $Q^2\\mid n$. Use the sign matrix moment bounds and $C_* T\\le 10^{-4}nq$."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../the-abc-conjecture/article.ja.md#proof-3-step-1",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-2"
+        },
+        "en": {
+          "from": "../the-abc-conjecture/article.en.md#proof-3-step-1",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-2"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "normal-forms",
+      "from": {
+        "paperId": "the-abc-conjecture",
+        "result": "Lemmas 6.1–6.2",
+        "pages": "29–30",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "normal"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "§4.2",
+        "pages": "20",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "channel"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "標準形の座標で共通射影を可逆にする。",
+        "en": "Make the common projection invertible in normal form coordinates."
+      },
+      "hypotheses": {
+        "ja": "中央成分には全桁を残し、第1超対角方向では $t\\bmod p$ だけを使う。",
+        "en": "Retain every central slot and use only $t\\bmod p$ in the first superdiagonal directions."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../the-abc-conjecture/article.ja.md#proof-3-step-1",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-2"
+        },
+        "en": {
+          "from": "../the-abc-conjecture/article.en.md#proof-3-step-1",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-2"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "choice",
+      "from": {
+        "paperId": "the-abc-conjecture",
+        "result": "Proposition 9.3",
+        "pages": "44",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "choice"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "Lemma 5.2",
+        "pages": "30–31",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "insert"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "挿入位置を加えたテンソルの値を上から抑える。",
+        "en": "Bound the tensor value after inserting a position."
+      },
+      "hypotheses": {
+        "ja": "各素点で小さい方の行列を全位置に使い、(3.1) の節約と正の対数和の上界を満たす。",
+        "en": "Use the smaller of the two matrices at every position for each place. Equation (3.1) gives the saving and the positive log sums are bounded."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../the-abc-conjecture/article.ja.md#proof-3-step-2",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-2-step-3"
+        },
+        "en": {
+          "from": "../the-abc-conjecture/article.en.md#proof-3-step-2",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-2-step-3"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "residue",
+      "from": {
+        "paperId": "the-abc-conjecture",
+        "result": "Proposition 9.4",
+        "pages": "44–45",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "residue"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "§5.4",
+        "pages": "31",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "test"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "固定リストの汎関数を剰余体へ移す。",
+        "en": "Transfer the functional on a fixed list to the residue field."
+      },
+      "hypotheses": {
+        "ja": "$K=\\mathbb Q(i)$ で $p\\equiv1\\pmod4$。べきと幅は先に固定し、成分数は $p$ の多項式で抑える。",
+        "en": "Use $K=\\mathbb Q(i)$ and $p\\equiv1\\pmod4$. Fix powers and widths first, with polynomially many entries in $p$."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../the-abc-conjecture/article.ja.md#proof-3-step-3",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-2-step-3"
+        },
+        "en": {
+          "from": "../the-abc-conjecture/article.en.md#proof-3-step-3",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-2-step-3"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "rectangle",
+      "from": {
+        "paperId": "the-abc-conjecture",
+        "result": "Corollary 10.3",
+        "pages": "49",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "cuts"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "§5.4",
+        "pages": "31",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "test"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "同じ誤差に対して二方向の行列階数を使う。",
+        "en": "Use the two matrix ranks of one error tensor."
+      },
+      "hypotheses": {
+        "ja": "長方形の頂点に添字を置き、固定回数の演算で幅と成分数を近似の範囲に保つ。",
+        "en": "Place the indices at the corners of a rectangle, keeping the widths and formats within bounds for a fixed number of operations."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../the-abc-conjecture/article.ja.md#proof-3-step-3",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-2-step-3"
+        },
+        "en": {
+          "from": "../the-abc-conjecture/article.en.md#proof-3-step-3",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-2-step-3"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "projection",
+      "from": {
+        "paperId": "the-abc-conjecture",
+        "result": "Lemma 3.4",
+        "pages": "15",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "proj"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "Lemma 12.3",
+        "pages": "79",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "geom-in"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "高指数点の底を有界次数の超曲面に収める。",
+        "en": "Contain the bases of high-index jets in a hypersurface of bounded degree."
+      },
+      "hypotheses": {
+        "ja": "長さと変数の個数を固定し、重み付き次数は $AP$ 以下、指数は $cP$ 以上とする。Lemma 14.4 は有限射影のノルムに適用する。",
+        "en": "Fix the length and number of variables, with weighted degree at most $AP$ and index at least $cP$. Lemma 14.4 applies this to the norm under a finite projection."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../the-abc-conjecture/article.ja.md#proof-2-step-1",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-4-step-1"
+        },
+        "en": {
+          "from": "../the-abc-conjecture/article.en.md#proof-2-step-1",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-4-step-1"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "three-directions",
+      "from": {
+        "paperId": "the-abc-conjecture",
+        "result": "Lemma 3.2",
+        "pages": "13–14",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "witt"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "Appendix A",
+        "pages": "97",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "b-count"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "三方向に同時に消滅条件を課す。",
+        "en": "Impose vanishing in three directions simultaneously."
+      },
+      "hypotheses": {
+        "ja": "(A.1) の長さと $T_0=2A\\ge s^6$ で、一座標系の条件数は次元の $1/100$ 未満。",
+        "en": "With the length in (A.1) and $T_0=2A\\ge s^6$, each system costs less than $1/100$ of the dimension."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../the-abc-conjecture/article.ja.md#proof-2-step-1",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-7-step-1"
+        },
+        "en": {
+          "from": "../the-abc-conjecture/article.en.md#proof-2-step-1",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-7-step-1"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "rational-obstruction",
+      "from": {
+        "paperId": "the-abc-conjecture",
+        "result": "Theorem 2.1",
+        "pages": "9–10",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "list"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "Theorem C.1",
+        "pages": "105–106",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "b-alt"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "有理数上の有限障害から Witt 切断の移送を経て Proposition 13.1 を得る。",
+        "en": "The rational obstruction enters the transfer of Witt sections and then Proposition 13.1."
+      },
+      "hypotheses": {
+        "ja": "有理行列を $\\mathbb Q(i)$ 上で見て局所次数を足し、分解素数を使う。空境界の有理多様体に対する別証明で、有効定数は与えない。",
+        "en": "View rational matrices over $\\mathbb Q(i)$, sum local degrees and use split primes. This alternative proof for rational varieties with empty boundary gives no effective constant."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../the-abc-conjecture/article.ja.md#proof-3",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#dependencies"
+        },
+        "en": {
+          "from": "../the-abc-conjecture/article.en.md#proof-3",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#dependencies"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "base-change",
+      "from": {
+        "paperId": "the-abc-conjecture",
+        "result": "Lemma 14.1",
+        "pages": "60",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "loss"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "Corollary 1.1",
+        "pages": "3",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "b-abc"
+      },
+      "kind": "consequence",
+      "role": {
+        "ja": "三標点での評価を点の定義体から有限拡大へ移す。",
+        "en": "Pass the three-point estimate from the field of the point to a finite extension."
+      },
+      "hypotheses": {
+        "ja": "接触が拡大後も残り、切断計数の損失は相対不同の寄与以下。",
+        "en": "Contact persists and the relative different pays for the loss in the truncated count."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../the-abc-conjecture/article.ja.md#proof-4-step-1",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-3-step-2"
+        },
+        "en": {
+          "from": "../the-abc-conjecture/article.en.md#proof-4-step-1",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-3-step-2"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "compute",
+      "from": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "Theorem A",
+        "pages": "2",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "b-thm"
+      },
+      "to": {
+        "paperId": "the-abc-conjecture",
+        "result": "§13.2",
+        "pages": "59",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "apply"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "計算可能な乗数を得る。",
+        "en": "Obtain a computable multiplier."
+      },
+      "hypotheses": {
+        "ja": "次数1、許容誤差 $\\varepsilon/(1+\\varepsilon)$。例外点の分母は非斉次化して分母を払った方程式の最高次係数を割る。",
+        "en": "Degree one and tolerance $\\varepsilon/(1+\\varepsilon)$. Exceptional denominators divide the leading coefficient after dehomogenizing and clearing denominators."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../vojta-strong-bombieri-lang/article.ja.md#proof-1",
+          "to": "../the-abc-conjecture/article.ja.md#proof-1-step-1"
+        },
+        "en": {
+          "from": "../vojta-strong-bombieri-lang/article.en.md#proof-1",
+          "to": "../the-abc-conjecture/article.en.md#proof-1-step-1"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "threshold",
+      "from": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "Theorem A.1",
+        "pages": "96",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "b-num"
+      },
+      "to": {
+        "paperId": "the-abc-conjecture",
+        "result": "§13.2",
+        "pages": "59",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "apply"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "明示的な閾値を得て最良乗数の探索を有限化する。",
+        "en": "Use the explicit threshold to make the search for the optimum finite."
+      },
+      "hypotheses": {
+        "ja": "原始正整数解に適用する。増分を $\\varepsilon/2$ に下げると、十分先で比は $(1,1,2)$ の値を下回る。",
+        "en": "Apply to primitive positive sums. At increment $\\varepsilon/2$ the resulting tail estimate beats the ratio at $(1,1,2)$."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../vojta-strong-bombieri-lang/article.ja.md#proof-7-step-2",
+          "to": "../the-abc-conjecture/article.ja.md#proof-1-step-2"
+        },
+        "en": {
+          "from": "../vojta-strong-bombieri-lang/article.en.md#proof-7-step-2",
+          "to": "../the-abc-conjecture/article.en.md#proof-1-step-2"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "ranges",
+      "from": {
+        "paperId": "the-abc-conjecture",
+        "result": "Theorem D",
+        "pages": "3",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "range"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "§1.2",
+        "pages": "3",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "b-compare"
+      },
+      "kind": "alternative",
+      "role": {
+        "ja": "独立な区間数評価と一つの例外の大きさを比較する。",
+        "en": "Contrast the independent count of ranges with the size of a single exception."
+      },
+      "hypotheses": {
+        "ja": "増分 $\\eta>0$ に対し区間の水準は $\\eta/(1+\\eta)$。等号も含む。",
+        "en": "For increment $\\eta>0$ take level $\\eta/(1+\\eta)$, including equality."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../the-abc-conjecture/article.ja.md#proof-2",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-7"
+        },
+        "en": {
+          "from": "../the-abc-conjecture/article.en.md#proof-2",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-7"
+        }
+      },
+      "unresolved": [],
+      "internal": true
+    },
+    {
+      "id": "adelic-a",
+      "from": {
+        "paperId": "adelic-comparison",
+        "result": "Theorem A.1",
+        "pages": "6",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "adelic"
+      },
+      "to": {
+        "paperId": "the-abc-conjecture",
+        "result": "§9.1 and Theorem 9.1",
+        "pages": "41–42",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "aprime"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "局所上界と積不等式を取り出す。",
+        "en": "Extract the local and product bounds."
+      },
+      "hypotheses": {
+        "ja": "行列の共通係数体は総虚数体。",
+        "en": "The common coefficient field is totally imaginary."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../adelic-comparison/article.ja.md#theorem-a-1",
+          "to": "../the-abc-conjecture/article.ja.md#proof-3-step-2"
+        },
+        "en": {
+          "from": "../adelic-comparison/article.en.md#theorem-a-1",
+          "to": "../the-abc-conjecture/article.en.md#proof-3-step-2"
+        }
+      },
+      "unresolved": [],
+      "internal": false
+    },
+    {
+      "id": "adelic-b",
+      "from": {
+        "paperId": "adelic-comparison",
+        "result": "Theorem A.1",
+        "pages": "6",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "adelic"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "§5.1, (5.2)",
+        "pages": "27",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "eq-adelic"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "局所的な合同近似から大域的な増分を抑える。",
+        "en": "Bound the global increment from local congruences."
+      },
+      "hypotheses": {
+        "ja": "係数体を $\\mathbb Q(i)$ に固定する。",
+        "en": "Use $\\mathbb Q(i)$ throughout."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../adelic-comparison/article.ja.md#theorem-a-1",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-2"
+        },
+        "en": {
+          "from": "../adelic-comparison/article.en.md#theorem-a-1",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-2"
+        }
+      },
+      "unresolved": [],
+      "internal": false
+    },
+    {
+      "id": "adelic-c",
+      "from": {
+        "paperId": "adelic-comparison",
+        "result": "Theorem A.1",
+        "pages": "6",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "adelic"
+      },
+      "to": {
+        "paperId": "effective-zilber-pink",
+        "result": "§13.1 and (13.16)",
+        "pages": "103, 124",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+        "citation": "zp-adelic"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "係数テンソルを Frobenius ノルムで抑える。",
+        "en": "Bound coefficient tensors using the Frobenius norm."
+      },
+      "hypotheses": {
+        "ja": "係数体は $i$ を含み、無限素点はすべて複素。",
+        "en": "The field contains $i$ and has only complex infinite places."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../adelic-comparison/article.ja.md#theorem-a-1",
+          "to": "../effective-zilber-pink/article.ja.md#proof-4-step-1"
+        },
+        "en": {
+          "from": "../adelic-comparison/article.en.md#theorem-a-1",
+          "to": "../effective-zilber-pink/article.en.md#proof-4-step-1"
+        }
+      },
+      "unresolved": [],
+      "internal": false
+    },
+    {
+      "id": "bridge",
+      "from": {
+        "paperId": "adelic-comparison",
+        "result": "Proposition A.12",
+        "pages": "26",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "citation": "bridge"
+      },
+      "to": {
+        "paperId": "effective-zilber-pink",
+        "result": "§13.5, (13.17)",
+        "pages": "124–125",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+        "citation": "zp-bridge"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "平均で次元項を回復する。",
+        "en": "Recover the dimension term in the mean."
+      },
+      "hypotheses": {
+        "ja": "左右の次元を $d_0^p$ に揃え、距離 $g$ だけ動かす。2進素点の項は局所上界で吸収する。",
+        "en": "Both groups have dimension $d_0^p$ and move by $g$. The local upper bound handles the dyadic terms."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "../adelic-comparison/article.ja.md#proof-2",
+          "to": "../effective-zilber-pink/article.ja.md#proof-4-step-1"
+        },
+        "en": {
+          "from": "../adelic-comparison/article.en.md#proof-2",
+          "to": "../effective-zilber-pink/article.en.md#proof-4-step-1"
+        }
+      },
+      "unresolved": [],
+      "internal": false
+    },
+    {
+      "id": "intersection",
+      "from": {
+        "paperId": "monodromy-periods",
+        "result": "Lemma 2.5",
+        "pages": "11",
+        "version": "2026-12-09",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+        "citation": "mono"
+      },
+      "to": {
+        "paperId": "effective-zilber-pink",
+        "result": "§14, Lemma 14.1",
+        "pages": "128–131",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+        "citation": "zp-mono"
+      },
+      "kind": "direct",
+      "role": {
+        "ja": "有限個の正規化交点数を一閉点の高さで同時近似する。382の概説でこの補題を単独には説明していないため原典を参照する。",
+        "en": "Approximate finitely many normalized intersections by heights at one closed point. Refer directly to Lemma 2.5, which has no separate exposition in the 382 article."
+      },
+      "hypotheses": {
+        "ja": "滑らかな一般ファイバー、算術的豊富束または支配的で一般ファイバーが有限な射によるその引戻し。",
+        "en": "Use a smooth generic fiber and an arithmetically ample bundle or its pullback under a dominant generically finite map."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+          "to": "../effective-zilber-pink/article.ja.md#proof-4-step-2"
+        },
+        "en": {
+          "from": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+          "to": "../effective-zilber-pink/article.en.md#proof-4-step-2"
+        }
+      },
+      "unresolved": [],
+      "internal": false
+    },
+    {
+      "id": "uniformity",
+      "from": {
+        "paperId": "chm97",
+        "result": "Conjecture A and Theorem 1.1",
+        "pages": "2–3",
+        "version": "J. Amer. Math. Soc. 10 (1997), 1–35",
+        "sourceUrl": "https://doi.org/10.1090/S0894-0347-97-00195-1",
+        "citation": "chm"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "§1.4",
+        "pages": "5",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "chm-use"
+      },
+      "kind": "consequence",
+      "role": {
+        "ja": "種数と数体で曲線の有理点数を一様に抑える。",
+        "en": "Bound rational point counts uniformly in the genus and number field."
+      },
+      "hypotheses": {
+        "ja": "Theorem C(i) と例外集合の真閉性から弱い Lang を得る。数体と種数 $g\\ge2$ を固定する。",
+        "en": "Theorem C(i) and properness of the closed exceptional locus give weak Lang. Fix the number field and genus $g\\ge2$."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "https://doi.org/10.1090/S0894-0347-97-00195-1",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-6-step-4"
+        },
+        "en": {
+          "from": "https://doi.org/10.1090/S0894-0347-97-00195-1",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-6-step-4"
+        }
+      },
+      "unresolved": [],
+      "internal": false
+    },
+    {
+      "id": "width-a",
+      "from": {
+        "paperId": "euclidean-tensor-geometry",
+        "result": "Theorem 5.3 and planar formula",
+        "pages": "25, 27",
+        "version": "2026-11-24",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+        "citation": "mean"
+      },
+      "to": {
+        "paperId": "the-abc-conjecture",
+        "result": "§9.1 and Theorem 9.1",
+        "pages": "41–42",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "citation": "aprime"
+      },
+      "kind": "background",
+      "role": {
+        "ja": "平面での幅の規格化を説明する。",
+        "en": "Identify the planar width convention."
+      },
+      "hypotheses": {
+        "ja": "凸包の周長の半分。自然対数へ換算する。",
+        "en": "Half the perimeter of the convex hull, converting to natural logarithms."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+          "to": "../the-abc-conjecture/article.ja.md#proof-3-step-2"
+        },
+        "en": {
+          "from": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+          "to": "../the-abc-conjecture/article.en.md#proof-3-step-2"
+        }
+      },
+      "unresolved": [],
+      "internal": false
+    },
+    {
+      "id": "width-b",
+      "from": {
+        "paperId": "euclidean-tensor-geometry",
+        "result": "Theorem 5.3 and planar formula",
+        "pages": "25, 27",
+        "version": "2026-11-24",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+        "citation": "mean"
+      },
+      "to": {
+        "paperId": "vojta-strong-bombieri-lang",
+        "result": "§5.1, (5.2)",
+        "pages": "27",
+        "version": "2026-12-11",
+        "sourceUrl": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "citation": "eq-adelic"
+      },
+      "kind": "background",
+      "role": {
+        "ja": "平面での幅の規格化を説明する。",
+        "en": "Identify the planar width convention."
+      },
+      "hypotheses": {
+        "ja": "凸包の周長の半分。自然対数へ換算する。",
+        "en": "Half the perimeter of the convex hull, converting to natural logarithms."
+      },
+      "checking": {
+        "by": "hq",
+        "date": "2026-12-13",
+        "scope": "Selected statement and use, see sources.json. Full proof audit excluded."
+      },
+      "articleLinks": {
+        "ja": {
+          "from": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+          "to": "../vojta-strong-bombieri-lang/article.ja.md#proof-2"
+        },
+        "en": {
+          "from": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+          "to": "../vojta-strong-bombieri-lang/article.en.md#proof-2"
+        }
+      },
+      "unresolved": [],
+      "internal": false
+    }
+  ]
+}

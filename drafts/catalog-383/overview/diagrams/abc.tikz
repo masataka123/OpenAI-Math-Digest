@@ -1,0 +1,49 @@
+\tikzset{
+ wide/.style={card,text width=16.4cm,minimum height=1.85cm},
+ panel/.style={card,text width=7.3cm,minimum height=1.9cm},
+ output/.style={panel,draw=green,fill=tint,line width=.9pt},
+ memo/.style={reason,text width=7.4cm,anchor=west}}
+\node[wide] (tools) at (0,0) {
+ \heading{01}{独立に示す算術的補題}{Arithmetic lemmas proved independently of $abc$}
+ \Tx{Witt 多項式の消滅条件とテンソルの局所評価}{Witt polynomials and local tensor bounds}
+ \quad $P=p^{s-1},\quad P_v(T)\le H(T)+\theta\log F_v(T)$};
+\node[output] (many) at (-4.5,-4.55) {
+ \heading{01}{例外を含む区間を数える}{Count exceptional intervals}
+ $\log_2 c\in[2^j,2^{j+1}),\quad R\le(1-\eta)\log c$\\[2pt]
+ \Tx{該当する $j$ の個数に上界}{A bound on the number of such $j$}};
+\node[panel] (single) at (4.5,-4.55) {
+ \heading{02}{一つの反例を指定する}{Fix one violation}
+ $D_\ell\equiv S_1-S_2\pmod{\ell^b}$\\[2pt]
+ \Tx{補助行列で差を局所的に再現}{Simulate the difference by auxiliary matrices}};
+\node[panel] (gen) at (-4.5,-9.4) {
+ \heading{02}{切断型の高さ不等式}{Truncated height inequality}
+ $h_{K_X+D}\le d(F)+N_S^{(1)}+\delta h_A+C$\\[2pt]
+ \Tx{例外集合 $Z$ と定数 $C$ を計算}{Compute the exceptional set $Z$ and $C$}};
+\node[panel] (num) at (4.5,-9.4) {
+ \heading{02}{整数解の明示的な閾値}{Explicit threshold for triples}
+ $c\le\max\{T_\varepsilon,\exp((1+\varepsilon)R)\}$\\[2pt]
+ $T_\varepsilon=\operatorname{tow}_6(10^{15}(1+\lceil1/\varepsilon\rceil))$};
+\node[output] (mult) at (-4.5,-13.9) {
+ \heading{01}{乗数を一つ計算する}{Compute a valid multiplier}
+ $c\le K_\varepsilon\exp((1+\varepsilon)R)$};
+\node[output] (opt) at (4.5,-13.9) {
+ \heading{01}{最良の乗数を計算する}{Compute the least multiplier}
+ $\max_{c\le B_\varepsilon} c\exp(-(1+\varepsilon)R)$};
+\def\straight#1#2#3#4#5#6#7{%
+ \coordinate (x) at (#1.south -| #3,0);
+ \coordinate (y) at (#2.north -| #3,0);
+ \draw[edge] (x)--(y);
+ \node[memo] at ($(x)!.5!(y)+(.32,0)$) {\Tx{#4}{#5}\\[3pt]#6\\[3pt]$\to$ #7};}
+\straight{tools}{many}{-8.3}{離れた高さの長い列を排除する。}{Exclude long lists at separated heights.}{\Cite{list}}{\Cite{list-end}}
+\straight{tools}{single}{.7}{挿入の費用を素点ごとの選択で抑える。}{Control insertion by a choice at each place.}{\Cite{choice}}{\Cite{insert}}
+\draw[wire] (single.south) -- ++(0,-.42) coordinate (split);
+\def\splitlink#1#2#3#4#5#6{%
+ \coordinate (x) at (split -| #2,0);
+ \coordinate (y) at (#1.north -| #2,0);
+ \draw[edge] (split)--(x)--(y);
+ \node[memo] at ($(x)!.5!(y)+(.32,0)$) {\Tx{#3}{#4}\\[3pt]#5\\[3pt]$\to$ #6};}
+\splitlink{gen}{-8.3}{接ベクトルを抑え、行列式を取る。}{Bound tangent vectors and take determinants.}{\Cite{one}}{\Cite{b-main}}
+\splitlink{num}{.7}{三方向の次元評価を加え、数値化する。}{Use the dimension count in three directions.}{\Cite{witt}}{\Cite{b-count}}
+\straight{gen}{mult}{-8.3}{$x=[a:c]$ で例外の分母も抑える。}{Bound exceptional denominators at $x=[a:c]$.}{\Cite{b-thm}}{\Cite{apply}}
+\straight{num}{opt}{.7}{増分を半分にして遠方の解を除く。}{Halve the increment to bound the tail.}{\Cite{b-num}}{\Cite{least}}
+

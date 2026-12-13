@@ -1,0 +1,14 @@
+\node[card] (a) {\heading{1}{Chow 点と検出テンソルに共通の尺度を取る}{Use one scale for Chow points and detecting tensors}
+$Z\in\mathcal O(X),\qquad s=\dim Z,\qquad u=\max(B,H)$\quad \Tx{を無限大と仮定}{assumed infinite}};
+\node[card,below=1.65cm of a] (b) {\heading{2}{グラフの点から底の拡大とフレームの軌跡を得る}{Extract a base enlargement and a frame locus at a graph point}
+$p=(x,c(x)),\quad T=\operatorname{Loc}_{\rm res}(p),\qquad Z\subseteq Y\subseteq X$};
+\flow{a}{b}{\Tx{底での非消滅と、微小な値をとる式の微分を制御する。}{Control nonvanishing on the base and derivatives of near-zero tests.}\\[2pt]\Cite{sample}\qquad \Cite{gap}};
+\node[card,below=1.65cm of b] (c) {\heading{3}{旗の軌道と水平な接方向から次元を挟む}{Use flag orbits and horizontal tangents to bound dimension}
+$d_Y+s\le\operatorname{rank}(d\pi|_{T_qT})\le\dim \pi(T)\le\dim Y+d_Z$};
+\flow{b}{c}{\Tx{グラフ上で $s$ 方向を補正し、旗の速度差の階数を求める。}{Correct $s$ directions on the graph and compute the rank of the velocity difference.}\\[2pt]\Cite{comparison}\qquad \Cite{detector}\qquad \Cite{dimension}};
+\node[card,below=1.65cm of c] (d) {\heading{4}{最適性で拡大を除き、元の標識へ戻る}{Apply optimality and return to the original marking}
+$\delta(Y)\le\delta(Z)\ \Longrightarrow\ Y=Z,\qquad B,H\le u^{o(1)}$};
+\flow{c}{d}{\Tx{低複雑度の式と短い Hodge 基底で両方の量を抑える。}{Low equations and short Hodge bases control both quantities.}\\[2pt]\Cite{comparison}\qquad \Cite{dimension}};
+\node[result,below=1.65cm of d] (e) {\heading{5}{無限大の反例を排除して証明を探索する}{Exclude infinite witnesses and search for a proof}
+$\exists n\in\mathbb N\quad\forall Z\quad B(Z)\le n$};
+\flow{d}{e}{\Tx{停止しなければ、同じ反例が全標準整数を超える。}{Failure to terminate gives one witness exceeding all standard integers.}\\[2pt]\Cite{search}\qquad \Cite{individual}};

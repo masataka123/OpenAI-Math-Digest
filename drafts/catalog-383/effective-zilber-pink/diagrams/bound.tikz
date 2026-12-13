@@ -1,0 +1,14 @@
+\node[card] (a) {\heading{1}{次数を固定し、複素係数を動かす}{Fix the degree and vary the complex coefficients}
+$Y\subset S_{\mathbb C},\quad\deg_\iota Y\le d,\qquad Y\subset X_b,\quad b\in B(\mathbb C)$};
+\node[card,below=1.65cm of a] (b) {\heading{2}{一つの閉集合を滑らかなレベルへ持ち上げる}{Lift a single closed set to a smooth level}
+$X_d\subset S^r,\quad \widetilde X_d=(p^r)^{-1}X_d,\qquad \sigma(Y)\le \sigma(X_d)\le\sigma(\widetilde X_d)$};
+\flow{a}{b}{\Tx{全候補に共通の切断を使い、下の座標も記録する。}{Use one section for all optima and retain the coordinates downstairs.}\\[2pt]\Cite{family}\qquad \Cite{level}\qquad \Cite{transfer}};
+\node[card,below=1.65cm of b] (c) {\heading{3}{最適解ごとに三つの量を抑える}{Bound three quantities for each optimum}
+$Z\in\mathcal O(\widetilde X_d),\quad \deg Z\le M,\quad [\mathbb Q(\mathrm{Chow}(Z)):\mathbb Q]\le Q,\quad h(\mathrm{Chow}(Z))\le H$};
+\flow{b}{c}{\Tx{直積の周期系で、低い欠損をもつ真の拡大を排除する。}{Use periods on the product to exclude enlargements of no greater defect.}\\[2pt]\Cite{exist}\qquad \Cite{comparison}\qquad \Cite{individual}};
+\node[card,below=1.65cm of c] (d) {\heading{4}{正規化した係数配列を数える}{Count normalized coefficient arrays}
+$\sigma(\widetilde X_d)\le (N+1)M^2(1+J)^L=:F_\iota(d)$};
+\flow{c}{d}{\Tx{各座標の最小多項式と係数位置の数を抑える。}{Bound the minimal polynomials and the number of coefficient slots.}\\[2pt]\Cite{count}\qquad \Cite{transfer}};
+\node[result,below=1.65cm of d] (e) {\heading{5}{埋込みを戻し、成分ごとの最大を取る}{Change embeddings and maximize over components}
+$F_{\iota'}(d)=cF_\iota(c'd),\qquad \sigma(Y)\le F_S(d)$};
+\flow{d}{e}{\Tx{グラフの次数で入力と出力の次数を両方向に比較する。}{Use the graph degree to compare input and output degrees in both directions.}\\[2pt]\Cite{changes}\qquad \Cite{assembly}};

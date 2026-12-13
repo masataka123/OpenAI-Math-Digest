@@ -1,0 +1,21 @@
+\node[half] (a) {\heading{A}{全場所で損失を測る}{Average the local losses}
+$P_v\le H+\lambda\log F_v$};
+\node[half,right=.64cm of a] (b) {\heading{B}{各枝に共役を置く}{Find conjugates on each sheet}
+$h(A)+u^\epsilon\le e k^{1-\epsilon}\delta_{\mathcal S}$};
+\node[card,below=2.38cm of $(a.south)!.5!(b.south)$] (c) {\heading{1}{指定した埋込みの集合ごとに同じ測定値を実現する}{Match prescribed measurements across packets of embeddings}
+$\sum\text{\Tx{費用}{costs}}\le\delta k^\alpha,\qquad 0<\alpha<1$};
+\foreach \x in {a,b}{
+  \coordinate (\x-start) at ($(\x.south)+(-3.27,0)$);
+  \draw[edge] (\x-start)--(\x-start|-c.north);
+}
+\node[branchreason,anchor=west] at ($(a-start)+(.36,-1.19)$) {\Tx{次元項を平均で回収する。}{Recover the dimension term in mean.}\\[2pt]\Cite{adelic}\\[2pt]\Cite{bridge}\\[2pt]\Cite{volume}};
+\node[branchreason,anchor=west] at ($(b-start)+(.36,-1.19)$) {\Tx{一つの点で高さと質量を近似する。}{Approximate heights and masses together.}\\[2pt]\Cite{ikoma}\\[2pt]\Cite{height}\\[2pt]\Cite{packets}};
+\node[card,below=2.02cm of c] (d) {\heading{2}{短い Hodge 基底と比較切断を作る}{Obtain short Hodge bases and comparison sections}
+$M_X=\operatorname{Stab}((v_i)_i),\qquad cM_X=\{\sigma:\rho_i(\sigma)v_i=c(v_i)\ \forall i\}$};
+\flow{c}{d}{\Tx{数論軌道を制御し、二つの枝 $+z,-z$ での測定値を比べる。}{Control arithmetic orbits and compare tests on the sheets near $+z$ and $-z$.}\\[2pt]\Cite{available}\qquad \Cite{short}\qquad \Cite{sheets}};
+\node[card,below=2.02cm of d] (e) {\heading{3}{階数不足と平均消滅次数の上界を衝突させる}{Contradict the mean-order bound if rank drops}
+$\displaystyle n-\binom{n+h-1}{h}\Big/\binom{d_0+h}{h}\le\mu\le 4Cd_0/\lambda,\qquad n=Ad_0,\quad A>4C/\lambda$};
+\flow{d}{e}{\Tx{群上の多項式のジェットと単位元評価の移動を比べる。}{Compare jets of polynomials on the group with translates of identity evaluation.}\\[2pt]\Cite{section}\qquad \Cite{jet}\qquad \Cite{mean}};
+\node[result,below=1.65cm of e] (f) {\heading{4}{全階数からグラフ上の代表を得る}{Use full rank to recover a representative on the graph}
+$\Omega_q(T_qY)=\operatorname{Lie}(M_X)_{\mathbb C},\qquad \Phi(q')=1$};
+\flow{e}{f}{\Tx{局所的な沈め込みにより剰余を保ち、軌跡上で点を補正する。}{Correct the point on the locus by local submersion, preserving its residue.}\\[2pt]\Cite{lift}\qquad \Cite{comparison}};

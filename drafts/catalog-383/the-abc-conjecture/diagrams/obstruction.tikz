@@ -1,0 +1,9 @@
+\node[card] (a) {\heading{1}{ジェットを分極し、復号できる写像を作る}{Polarize the jets and construct decoding maps}$G(S_{i,1}-S_{i,\ell})\equiv0,\quad GS_{i_*,1}\equiv I$};
+\node[card,below=1.8cm of a] (b) {\heading{2}{有理行列でジェットを移し、誤差を分ける}{Transport jets by rational matrices and split the error}$\Delta_{ij}=E_{ij}+E'_{ij},\qquad h_1/(1+\log(rD))\longrightarrow\infty$};
+\flow{a}{b}{\Tx{少数の成分の変更に耐える復号と、二段階の補間を合わせる。}{Combine decoding tolerant of altered factors with two stages of interpolation.}\\[2pt]\Cite{decoder}\quad\Cite{transport}\quad\Cite{assembly}};
+\node[card,below=1.8cm of b] (c) {\heading{3}{差を一つずつ加え、増分の小さい位置を選ぶ}{Adjoin differences and choose a small increment}$m_*(\mathcal H(U')-\mathcal H(U))\le 1$};
+\flow{b}{c}{\Tx{差を集めたテンソルの値を、ラベル数によらず上下から抑える。}{Bound the value of a stack independently of its number of labels.}\\[2pt]\Cite{single}};
+\node[card,below=1.9cm of c] (d) {\heading{4}{各場所の最小項に分解して上から抑える}{Split off a minimizing term at each place}$\mathcal H(X_m)\le m\mathcal H(U)+L_c\qquad(1\le m\le m_*)$};
+\flow{c}{d}{\Tx{局所ノルムの減少をテンソルの比較に移す。}{Pass the local norm saving to the comparison of tensors.}\\[2pt]\Cite{global}\qquad\Cite{choice}};
+\node[result,below=1.9cm of d] (e) {\heading{5}{剰余体で位置を検出し、上界と矛盾させる}{Detect the position over the residue field and contradict the bound}$m=m_*,\qquad e\log m\ge 100enB,\quad e=w-s_A>0$};
+\flow{d}{e}{\Tx{復号により直和を得る。誤差を階数で抑えても増分が残る。}{Decoding gives a direct sum whose gain survives the rank estimates for errors.}\\[2pt]\Cite{residue}\quad\Cite{error}\quad\Cite{test}};

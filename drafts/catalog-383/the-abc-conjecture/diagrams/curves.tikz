@@ -1,0 +1,7 @@
+\node[card] (a) {\heading{1}{分岐値と標点の像を直線上で標識する}{Mark the branch values and the images of the marks}$\pi:C\to\mathbb P^1,\quad \deg\pi=N,\quad B=\mathrm{Br}(\pi)\cup\pi(D),\quad r=\#B$};
+\node[card,below=1.85cm of a] (b) {\heading{2}{余分な点の個数を求める}{Count the extra points}$U=(\pi^{-1}B)_{\mathrm{red}}\setminus D,\qquad r-2-\#U/N=(2g-2+\#D)/N$};
+\flow{a}{b}{\Tx{Riemann--Hurwitz で分岐による重複を除く。}{Remove ramification multiplicities by Riemann--Hurwitz.}\\[2pt]\Cite{projection}};
+\node[card,below=1.85cm of b] (c) {\heading{3}{直線の評価に含まれる余分な接触を抑える}{Bound the unwanted contacts in the estimate on the line}$N^{(1)}_{U,M}(P)\le(\#U/N+(N+1)/b)h(P)+O_b(H)$};
+\flow{b}{c}{\Tx{各点に $b$ 次で消える次数 $\lceil b\#U/N\rceil+N$ の形式を取る。}{Choose a form of degree $\lceil b\#U/N\rceil+N$ vanishing to order $b$ at each point.}\\[2pt]\Cite{extra}};
+\node[result,below=1.85cm of c] (d) {\heading{4}{二つの損失をそれぞれ $\eta/2$ 以下にする}{Keep each of the two losses at most $\eta/2$}$\big((2g-2+\#D)/N-\eta\big)h(P)\le N^{(1)}_{D,K}(P)+O(H+\delta_K)$};
+\flow{c}{d}{\Tx{射影の高さを比較し、直線の不等式から余分な計数を引く。}{Compare heights under projection and subtract the extra count from the line bound.}\\[2pt]\Cite{moving}\qquad\Cite{heights}\qquad\Cite{subtract}};

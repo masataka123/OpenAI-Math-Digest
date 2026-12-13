@@ -1,0 +1,7 @@
+\node[card] (n1) {\heading{1}{三つの標識をとる}{Mark three points}$D_3=[0]+[1]+[\infty],\qquad K_{\mathbb P^1}+D_3\sim\mathcal O(1)$};
+\node[card,below=1.95cm of n1] (n2) {\heading{2}{点体で全点を扱う}{Cover all points over their point fields}$F=\mathbb Q(x),\quad h(x)\le(1+\eta)(N_F^{(1)}+d(F))+C(b,\eta)$};
+\flow{n1}{n2}{\Tx{例外点の高さを多項式で抑え、誤差を移項する。}{Bound exceptional heights by a polynomial and move the error to the left.}\\[3pt]\Cite{a}\quad \Cite{marks}};
+\node[card,below=1.95cm of n2] (n3) {\heading{3}{任意の拡大に移す}{Pass to any number field extension}$N_F^{(1)}-N_E^{(1)}\le d(E)-d(F)$};
+\flow{n2}{n3}{\Tx{相対 different で拡大時の計数の損失を補う。}{Use the relative different to cover the loss of weight under extension.}\\[3pt]\Cite{abc-loss}};
+\node[result,below=1.95cm of n3] (n4) {\heading{4}{整数の根基で評価する}{Bound the integer triple by its radical}$x=a_0/c_0,\qquad c_0\le C'(\eta)\operatorname{rad}(a_0b_0c_0)^{1+\eta}$};
+\flow{n3}{n4}{\Tx{有理点で三つの還元を読み、指数化する。}{Read the three reductions at a rational point and exponentiate.}\\[3pt]\Cite{marks}};

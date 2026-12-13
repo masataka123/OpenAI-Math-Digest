@@ -1,0 +1,9 @@
+\node[card] (a) {\heading{1}{一様評価に反する列を分解体に移す}{Pass a sequence violating uniformity to splitting fields}$H=h(P)\to\infty,\quad h(F)+\delta_K=o(H),\quad N_K^{(1)}\le(r-2-\eta)H$};
+\node[card,below=1.85cm of a] (b) {\heading{2}{各線形因子の値と交わりを評価する}{Control the values of the factors and their overlaps}$A_j=A_1+u_jA_2\ (j\ge3),\qquad \nu((A_i,A_j))=o(H)\ (i\ne j)$};
+\flow{a}{b}{\Tx{拡大で切断計数は増えず、二つの方向の行列式は小さい。}{The count cannot increase on extension and each pair has small determinant.}\\[2pt]\Cite{change}\qquad\Cite{values}};
+\node[card,below=1.85cm of b] (c) {\heading{3}{代数的な方向を固定方程式の単根で表す}{Express the moving directions by simple roots of fixed equations}$f_a(z,y_a)=0,\qquad B(z)\ne0,\quad z\in\mathbb Z^{a_0}$};
+\flow{b}{c}{\Tx{独立なパラメータを選び、方向ごとに同じジェットを表す。}{Choose independent parameters and represent one jet in each direction.}\\[2pt]\Cite{branch}\qquad\Cite{eliminate}};
+\node[card,below=1.85cm of c] (d) {\heading{4}{無限素点ごとに最小の方向を選ぶ}{Choose a minimizing direction at each infinite place}$T^{-1}\sum_v n_v\min_j\log\|S_j\|_v\le-\eta H/4$};
+\flow{c}{d}{\Tx{反復因子の実際の大きさを保ち、有限素点の評価と合わせる。}{Keep the local sizes of repeated factors and combine with the finite-place estimate.}\\[2pt]\Cite{matrices}\qquad\Cite{balance}};
+\node[result,below=1.85cm of d] (e) {\heading{5}{有限障害で反例列を排除する}{Exclude the sequence by the finite obstruction}$(r-2-\eta)h(P)\le N_K^{(1)}(F,P)+O_{d,r,\eta}(1+h(F)+\delta_K)$};
+\flow{d}{e}{\Tx{有限個の体の合成体に $\sqrt{-1}$ を加え、共通の素点を使う。}{Adjoin $\sqrt{-1}$ to the finite compositum and work at common places.}\\[2pt]\Cite{labels}\qquad\Cite{obstruction}};

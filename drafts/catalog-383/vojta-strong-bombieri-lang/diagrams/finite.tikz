@@ -1,0 +1,9 @@
+\node[card] (n1) {\heading{1}{数体で高さを抑え、以後は超越次数で帰納する}{Start over number fields and induct on transcendence degree}$N_S^{(1)}=0,\quad [K:\mathbb Q]<\infty\qquad\Longrightarrow\qquad \#(\Sigma\cap U(K))<\infty$};
+\node[card,below=1.95cm of n1] (n2) {\heading{2}{全空間の例外集合を逃れる切断に限る}{Consider sections escaping the total space exception}$K=k(C),\quad E_*=E(Z,B),\qquad s(C^0)\cap B=\varnothing$};
+\flow{n1}{n2}{\Tx{正の超越次数では曲線上の全空間に有限個のファイバーを加える。}{In positive transcendence degree mark finitely many fibres over a curve.}\\[3pt]\Cite{base}\quad \Cite{total}};
+\node[card,below=1.95cm of n2] (n3) {\heading{3}{一つの閉点で単射を得る}{Evaluate injectively at one closed point}$[\kappa(t):k]>\max(aM,2M),\quad E(Z_t,B_t)\subseteq E_*\cap Z_t$};
+\flow{n2}{n3}{\Tx{曲線の次数評価と対角線の小行列式で一致点を抑える。}{Bound coincidences by the curve estimate and the diagonal minors.}\\[3pt]\Cite{geo}\quad \Cite{eval}};
+\node[card,below=1.95cm of n3] (n4) {\heading{4}{生成ファイバーで非稠密性を得る}{Obtain nondensity on the generic fibre}$\#(\Sigma\setminus(E_*\vert_X)(K))<\infty,\qquad \overline\Sigma\subsetneq X$};
+\flow{n3}{n4}{\Tx{特殊ファイバーで帰納法を使い、整切断は共通の環に移す。}{Induct on the special fibre, using one common ring for integral sections.}\\[3pt]\Cite{special}};
+\node[result,below=1.95cm of n4] (n5) {\heading{5}{各拡大で有理点と整切断の有限性を得る}{Conclude finiteness for each extension}$\#(\Sigma\cap U(K))<\infty$};
+\flow{n4}{n5}{\Tx{元の開集合に交わる正次元の閉包成分にも非稠密性を使う。}{Apply nondensity again on each positive-dimensional component meeting the open.}\\[3pt]\Cite{base}\quad \Cite{c}};

@@ -1,0 +1,14 @@
+\node[card] (a) {\heading{1}{係数の各座標を曲線で表す}{Represent each coefficient by a curve}
+$f:C\twoheadrightarrow\mathbb A^1,\quad B=C^t,\quad m=t+1,\qquad R_i=X^{\times_B i}$};
+\node[card,below=1.65cm of a] (b) {\heading{2}{共通切断がなければ、見落とす成分を順に加える}{If no section works, append a missed optimum at each step}
+$P=\{b\}\times Z_1\times\cdots\times Z_m\subseteq T\in\mathcal O(R_m),\quad \delta(T)\le\delta(P)$};
+\flow{a}{b}{\Tx{有限リストから選び、最後に欠損を増やさず積を拡大する。}{Choose from a finite sublist, then enlarge the product without raising defect.}\\[2pt]\Cite{universal}\qquad \Cite{slice}};
+\node[card,below=1.65cm of b] (c) {\heading{3}{各切断の真の拡大で欠損を一つ以上増やす}{Gain at least one unit of defect in each slice}
+$Z_i\subsetneq W_i\subseteq T_i(b_{i-1}),\qquad a(W_i)-a(Z_i)\ge 1+\dim W_i-\dim Z_i$};
+\flow{b}{c}{\Tx{どの切断の成分でもなかった $Z_i$ の最適性を使う。}{Use optimality of the $Z_i$ missed as a component by every section at step $i$.}\\[2pt]\Cite{increment}};
+\node[card,below=1.65cm of c] (d) {\heading{4}{増加を足して初期の損失を超える}{Sum the gains to exceed the initial loss}
+$\delta(T)-\delta(P)\ge m-\dim T_0\ge 1$};
+\flow{c}{d}{\Tx{特殊次元の差の単調性を二つの射影に適用する。}{Apply monotonicity of the drop in special dimension to two projections.}\\[2pt]\Cite{projection}\qquad \Cite{slice}};
+\node[result,below=1.65cm of d] (e) {\heading{5}{矛盾から共通切断を得て次数を足す}{The contradiction forces one section for the whole sum}
+$\sigma(Y)\le\sigma(X_b)\le\sigma(R_m)\le\sigma(X_d),\qquad X_d=\overline{R_m}^{\,S^{t+m}}$};
+\flow{d}{e}{\Tx{一つの線形切断への各 $T$ の寄与を $\deg T$ で抑える。}{Bound the contribution of each $T$ to the one linear section by $\deg T$.}\\[2pt]\Cite{open}\qquad \Cite{universal}};

@@ -1,0 +1,9 @@
+\node[card] (n1) {\heading{1}{対数ジェットに負の捻りをもつ切断を作る}{Construct a negatively twisted log jet section}$0\ne\sigma\in H^0(X_p,J_t^{\log}\otimes\mathcal O(-\lambda H)),\qquad t=M\lambda$};
+\node[card,below=1.95cm of n1] (n2) {\heading{2}{記号を固定した数値類に移す}{Convert the symbol to a fixed numerical class}$q\xi_p-\lambda'\pi_p^*L_p\in\mathrm{Eff},\quad 0<q\le t,\quad \lambda'\ge\beta t$};
+\flow{n1}{n2}{\Tx{ノルムに高指数点の射影評価を適用し、低い重みで微分する。}{Project high-index points of the norm and differentiate at low weight.}\\[3pt]\Cite{abc-proj}\quad \Cite{symbol}};
+\node[card,below=1.95cm of n2] (n3) {\heading{3}{可動類で対数標準類を下から抑える}{Bound the log canonical class on movable curves}$\beta L\cdot\gamma\le\mu_{\max,\gamma}(\Omega^1_V(\log S_V))\le(K_V+S_V)\cdot\gamma$};
+\flow{n2}{n3}{\Tx{交点数を一つずつ還元し、余接束の商の非負性を使う。}{Reduce each intersection test and use positivity for cotangent quotients.}\\[3pt]\Cite{dual}\quad \Cite{quot}};
+\node[card,below=1.95cm of n3] (n4) {\heading{4}{開集合の補集合で次元を降ろす}{Descend on the complement of each open}$b=\min_Y b_Y>0,\qquad K_V+S_V-bf^*H_L\in\overline{\mathrm{Eff}}(V)$};
+\flow{n3}{n4}{\Tx{次数有界の超曲面を動かし、反例を含む族の相対次元を下げる。}{Vary bounded-degree hypersurfaces to reduce the relative dimension.}\\[3pt]\Cite{family}};
+\node[result,below=1.95cm of n4] (n5) {\heading{5}{全拡大に共通の例外集合と曲線評価を得る}{Obtain one locus and a curve bound across extensions}$E(X_L,D_L)=E(X,D)_L,\quad b\deg f^*H_L\le 2g-2+\# f^{-1}D_L$};
+\flow{n4}{n5}{\Tx{像自身を解消して例外集合を同定し、曲線では次数をとる。}{Resolve the image to identify the exceptional set and take degrees on curves.}\\[3pt]\Cite{tree}\quad \Cite{geo}};

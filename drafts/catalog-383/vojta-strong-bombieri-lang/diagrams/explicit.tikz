@@ -1,0 +1,7 @@
+\node[card] (n1) {\heading{1}{二つの上界をともに超えると仮定する}{Suppose both bounds fail}$H=\log c_0>\log\operatorname{tow}_6(10^{15}N),\quad R<(1-1/N)H$};
+\node[card,below=1.95cm of n1] (n2) {\heading{2}{三つの標識形式を同時に扱う}{Treat the three forms simultaneously}$X_1,\quad X_2,\quad X_1+X_2$};
+\flow{n1}{n2}{\Tx{三つの座標系で消滅条件を数え、次数の余裕を確保する。}{Count vanishing conditions in three coordinate systems to retain a degree margin.}\\[3pt]\Cite{abc-count}\quad \Cite{budget}};
+\node[card,below=1.95cm of n2] (n3) {\heading{3}{一つの倍率で有界な関係式を避ける}{Avoid bounded relations by one common scaling}$x=\mu(a_0,b_0),\qquad 1\le\mu\le e^{H/(1000N)}$};
+\flow{n2}{n3}{\Tx{有理根定理で各関係式が排除する倍率の個数を抑える。}{Use the rational root test to bound the number of forbidden scales.}\\[3pt]\Cite{scale}};
+\node[result,below=1.95cm of n3] (n4) {\heading{4}{違反する三つ組の高さを明示的に抑える}{Bound the height of an exceptional triple explicitly}$c_0\le\max\{\operatorname{tow}_6(10^{15}N),\operatorname{rad}(a_0b_0c_0)^{1+\eta}\}$};
+\flow{n3}{n4}{\Tx{整数の補助点とジェットの条件を同時に満たして矛盾を得る。}{The integer helpers and jet certificates together violate the obstruction.}\\[3pt]\Cite{test}\quad \Cite{forbid}};

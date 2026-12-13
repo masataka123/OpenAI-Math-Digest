@@ -1,0 +1,15 @@
+\node[card] (a) {\heading{1}{三つの標点への接触を数える}{Count contacts with the three marks}$x=[a:c],\quad D=[0]+[1]+[\infty],\quad h(x)=\log c,\quad N^{(1)}=\log R$};
+\node[half,below=2.05cm of a.south west,anchor=north west] (b) {\heading{2a}{有理数の許容誤差を指定する}{Choose a rational tolerance}$\eta=\varepsilon/(1+\varepsilon),\quad \varepsilon\in\mathbb Q_{>0}$\\$\log c\le\log R+\eta\log c+C\quad(x\notin Z)$};
+\node[half,below=2.05cm of a.south east,anchor=north east] (c) {\heading{2b}{一つの和の差行列を近似する}{Approximate the difference}$D_\ell\equiv S_1-S_2\bmod\ell^b$\\$m_*(\mathcal H(U')-\mathcal H(U))<1$};
+\draw[edge] ([xshift=5mm]b.north west |- a.south) -- ([xshift=5mm]b.north west);
+\draw[edge] ([xshift=5mm]c.north west |- a.south) -- ([xshift=5mm]c.north west);
+\node[branchreason,anchor=west] at ([xshift=9mm,yshift=1.02cm]b.north west) {\Tx{例外集合と定数を計算する。}{Compute $Z$ and $C$.}\\[2pt]\Cite{vojta}};
+\node[branchreason,anchor=west] at ([xshift=9mm,yshift=1.02cm]c.north west) {\Tx{多数の素数で合同を課す。}{Use congruences at many primes.}\\[2pt]\Cite{simulation}};
+\node[half,below=1.95cm of b] (d) {\heading{3a}{例外の分母を抑える}{Bound the denominators}$K=\max\{L,3^{\lceil(1+\varepsilon)C\rceil}\}$};
+\node[half,below=1.95cm of c] (e) {\heading{3b}{実数の増分に閾値を与える}{Use a real increment}$c\le\max\{T_\varepsilon,R^{1+\varepsilon}\}$};
+\foreach \x/\y in {b/d,c/e}{\draw[edge] ([xshift=5mm]\x.south west)--([xshift=5mm]\y.north west);}
+\node[branchreason,anchor=west] at ([xshift=9mm,yshift=.975cm]d.north west) {\Tx{有理根定理で $c\mid L$。}{The rational root test gives $c\mid L$.}\\[2pt]\Cite{line}};
+\node[branchreason,anchor=west] at ([xshift=9mm,yshift=.975cm]e.north west) {\Tx{三方向の消滅次数を使う。}{Use vanishing in three directions.}\\[2pt]\Cite{numerical}};
+\node[result,below=2.2cm,anchor=north] (f) at (a.center |- e.south) {\heading{4}{明示式を半分の増分で使い、有理数なら冪を比較する}{Halve the increment, then compare powers for rational increments}$c>B_\varepsilon\Rightarrow c/R^{1+\varepsilon}<2^{-\varepsilon},\qquad (K^{\min}_{u/v})^v=\max_{c\le B_{u/v}} c^v/R^{u+v}$};
+\draw[edge] ([xshift=5mm]e.south west)--([xshift=5mm]e.south west |- f.north);
+\node[branchreason,anchor=west] at ([xshift=9mm,yshift=-1.1cm]e.south west) {\Tx{$(1,1,2)$ と比較する。}{Compare with $(1,1,2)$.}\\[2pt]\Cite{optimal}};

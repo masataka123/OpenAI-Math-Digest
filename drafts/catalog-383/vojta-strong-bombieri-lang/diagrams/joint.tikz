@@ -1,0 +1,9 @@
+\node[card] (n1) {\heading{1}{重複度と一括計数の差をとる}{Subtract the joint count from the multiplicities}$\sum_i v_i(q)-1\qquad(q\in\{q:\exists i,\; y_i\bmod q\in M_i\bmod q\})$};
+\node[card,below=1.95cm of n1] (n2) {\heading{2}{低次数と高い整除性を両立する二代表を作る}{Match a low-degree representative to a divisible one}$F_a\equiv F_b,\qquad F_a(z_*)\ne0,\qquad m_0(U)\mid F_b$};
+\flow{n1}{n2}{\Tx{共通の Witt 変数を使い、微分と短い行で非零性を保つ。}{Use a shared Witt variable, derivatives and short rows for nonvanishing.}\\[3pt]\Cite{witt}\quad \Cite{reps}};
+\node[card,below=1.95cm of n2] (n3) {\heading{3}{整数データを固定してから素数を変える}{Fix the integer data before varying the test prime}$D_\ell\equiv S_1-S_2\pmod{\ell^{b_{\rm sim}}},\qquad p\equiv1\pmod4$};
+\flow{n2}{n3}{\Tx{余分な Taylor 係数で合同の精度を上げる。}{Use extra Taylor coefficients to increase the precision of the congruence.}\\[3pt]\Cite{sim}\quad \Cite{taylor}};
+\node[card,below=1.95cm of n3] (n4) {\heading{4}{剰余体のジェットで挿入位置を検出する}{Detect the inserted position by residue-field jets}$G S_1\equiv I\ (z_*),\qquad G D_\ell\equiv0\ (z_\ell)$};
+\flow{n3}{n4}{\Tx{局所近似をアデール比較でまとめ、挿入の費用を抑える。}{Combine local approximations by adelic comparison to bound insertion cost.}\\[3pt]\Cite{ach}\quad \Cite{local}};
+\node[result,below=1.95cm of n4] (n5) {\heading{5}{高さの超過を排除する}{Rule out a positive excess on the height scale}$\sum_i(d_i-2)h(y_i)\le R+o(H)$};
+\flow{n4}{n5}{\Tx{二つの切断階数で誤差を抑えると、直和の下界と矛盾する。}{Two cut ranks bound the error, contradicting the direct sum lower bound.}\\[3pt]\Cite{insert}\quad \Cite{forbid}};

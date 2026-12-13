@@ -1,0 +1,228 @@
+{
+  "checkedAt": "2026-12-13T01:43:18.524Z",
+  "stage": 1,
+  "sharedChecks": {
+    "citations": {
+      "catalogues": 4,
+      "files": 16
+    },
+    "existingSiteTests": {
+      "command": "npm test",
+      "log": "tmp/383-tests.log",
+      "selectedTests": [
+        "ℹ tests 84",
+        "ℹ pass 84",
+        "ℹ fail 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 3394.216958"
+      ]
+    }
+  },
+  "mode": "review-digest-check",
+  "checks": [
+    "The reviewed SHA-256 concatenates byte contents in sorted path order for article.*.md, all top-level *.json, diagrams/*.tikz and diagrams/citation-build.json in each draft directory. Match means that the digest occurs in the designated review file.",
+    "Shared author-key registers checked with syncCitations({check:true,textOnly:true}) once per article or overview. Same external key mapped to the same URL across registries.",
+    "All internal direct and consequence table rows compared to connections.json in both languages (role, conditions, article links and citation IDs). Other relations are not table rows.",
+    "Comparison of formula tokens ignores whitespace and records order separately from multiplicity. Language-sensitive changes require editorial review.",
+    "Local pinned manuscript hashes and source inventory, Lean Comparator links and Git blobs.",
+    "Shared inventory renderer and citation validation. Draft rendering and MathJax; proof statement and conclusion targets in both languages.",
+    "TeX/SVG manifest file sets and hashes, XML glyph references, exact multiset of source links per figure and language.",
+    "Draft and connection links checked against local renders; cross-catalog routes checked separately against site registration and the existing local build.",
+    "HTTPS address syntax only. No network availability, site integration, public copies, screen layout, booklet or mathematical proof certification."
+  ],
+  "totals": {
+    "figures": 36,
+    "svgLinks": 280,
+    "formula": 1984,
+    "refs": 688,
+    "mainResults": 12,
+    "proofTargets": 17,
+    "statements": 17,
+    "conclusionCoverage": 26
+  },
+  "stats": [
+    {
+      "paperId": "the-abc-conjecture",
+      "lang": "ja",
+      "figures": 5,
+      "svgLinks": 34,
+      "formula": 329,
+      "refs": 77,
+      "tables": 1,
+      "articleSha256": "fe26210f4efdabe4e26308dc1fad09c631398681495eff353c09def69f45ed55",
+      "registrySha256": "8d626d7442940dfa2d771f694696c77d68324c1cfb73ec76e8da664bb3d196ab",
+      "manifestSha256": "b9b2860e601f8f4ccdfbf51d58980174ad7a066202bc14e08de451dce86b5b1f"
+    },
+    {
+      "paperId": "the-abc-conjecture",
+      "lang": "en",
+      "figures": 5,
+      "svgLinks": 34,
+      "formula": 329,
+      "refs": 77,
+      "tables": 1,
+      "articleSha256": "91ab60d02cc78637f4dda2bc993db87bf8ca93beda9e82f5c4ba0ecfe8c406f5",
+      "registrySha256": "8d626d7442940dfa2d771f694696c77d68324c1cfb73ec76e8da664bb3d196ab",
+      "manifestSha256": "b9b2860e601f8f4ccdfbf51d58980174ad7a066202bc14e08de451dce86b5b1f"
+    },
+    {
+      "paperId": "vojta-strong-bombieri-lang",
+      "lang": "ja",
+      "figures": 7,
+      "svgLinks": 44,
+      "formula": 305,
+      "refs": 103,
+      "tables": 1,
+      "articleSha256": "4dc483adb4e18dc0b0af1ced89cd485a67d420661d74499d2a34b56264006b77",
+      "registrySha256": "670915c14a9f86110d7680f1f348fb2bd0d7bd0d0f759d2e0e670a8bfd1b24b6",
+      "manifestSha256": "0a3bf2e0f715aa4ee02348c637813b57677bd4da10bdbb67d6021d030ebe809a"
+    },
+    {
+      "paperId": "vojta-strong-bombieri-lang",
+      "lang": "en",
+      "figures": 7,
+      "svgLinks": 44,
+      "formula": 305,
+      "refs": 103,
+      "tables": 1,
+      "articleSha256": "9525fd104d91d4591ed772360ace92468c5f244eb067e48e39a82fc843bb0e05",
+      "registrySha256": "670915c14a9f86110d7680f1f348fb2bd0d7bd0d0f759d2e0e670a8bfd1b24b6",
+      "manifestSha256": "0a3bf2e0f715aa4ee02348c637813b57677bd4da10bdbb67d6021d030ebe809a"
+    },
+    {
+      "paperId": "effective-zilber-pink",
+      "lang": "ja",
+      "figures": 5,
+      "svgLinks": 50,
+      "formula": 252,
+      "refs": 87,
+      "tables": 1,
+      "articleSha256": "bf5f0d36cfe11f3c5ec6d2d42af18cd6db3cb82be6964c35f03496b1b68e1c81",
+      "registrySha256": "6f8cbc2dd0e5d05577533f8038e23713486f856103b859e5ca06c3f93d59ec57",
+      "manifestSha256": "01883c28f58d6fcebc94621757607d8ec4079eb868c18ce0119813e39666c500"
+    },
+    {
+      "paperId": "effective-zilber-pink",
+      "lang": "en",
+      "figures": 5,
+      "svgLinks": 50,
+      "formula": 252,
+      "refs": 87,
+      "tables": 1,
+      "articleSha256": "132f3be40ea08d991f3cd785f785eab3929251d3dc96f711fa0aa3a1954748bc",
+      "registrySha256": "6f8cbc2dd0e5d05577533f8038e23713486f856103b859e5ca06c3f93d59ec57",
+      "manifestSha256": "01883c28f58d6fcebc94621757607d8ec4079eb868c18ce0119813e39666c500"
+    },
+    {
+      "paperId": "overview",
+      "lang": "ja",
+      "figures": 1,
+      "svgLinks": 12,
+      "formula": 106,
+      "refs": 77,
+      "tables": 3,
+      "articleSha256": "ba1437e1a8684d7c8bd0d3fecfe6c6ac396361a065b955434351e69526e0ff60",
+      "registrySha256": "d66b87836de6dbbd1b370e49dec8a9612bd4415b5905d0555bcc6204920111d3",
+      "manifestSha256": "f588ab9a0ba5d64002fb8829e5e72fd416bd01e06c12485a4cb8ed586c8e5749"
+    },
+    {
+      "paperId": "overview",
+      "lang": "en",
+      "figures": 1,
+      "svgLinks": 12,
+      "formula": 106,
+      "refs": 77,
+      "tables": 3,
+      "articleSha256": "0ac9a8b5ad0016a3b7e19d61eb429d866bd0df646d0ec3cad7e216ee13a43b1d",
+      "registrySha256": "d66b87836de6dbbd1b370e49dec8a9612bd4415b5905d0555bcc6204920111d3",
+      "manifestSha256": "f588ab9a0ba5d64002fb8829e5e72fd416bd01e06c12485a4cb8ed586c8e5749"
+    }
+  ],
+  "overviewSections": [
+    "papers",
+    "diagram-sources",
+    "abc",
+    "connections",
+    "geometric-open",
+    "periods",
+    "lean",
+    "sources"
+  ],
+  "connectionKinds": {
+    "internal direct": 10,
+    "internal consequence": 1,
+    "internal alternative": 1,
+    "external direct": 5,
+    "external consequence": 1,
+    "external background": 2
+  },
+  "localLinks": 222,
+  "crossCatalogLinks": 12,
+  "crossCatalogTargets": [
+    {
+      "path": "dist/ja/papers/adelic-comparison/index.html",
+      "sha256": "0fc10553df041dcf97c1587867f81b4d6c1760a5f0d46eb60e218420756ce698"
+    },
+    {
+      "path": "dist/en/papers/adelic-comparison/index.html",
+      "sha256": "5c2982e0be2ad230c8034468a5592f9957fa68e0efb797651af29ff08bc8317b"
+    }
+  ],
+  "uniqueHttpsUrls": 48,
+  "lean": {
+    "files": 8,
+    "ranges": 14,
+    "uniqueComparatorLinks": 17
+  },
+  "reviews": {
+    "the-abc-conjecture": {
+      "reviewer": "b",
+      "review": "review/01.md",
+      "digest": "e5a1f0440abb1e16acc31317bc7b48141316cb2e669db53e9f86760e7558f276",
+      "matches": true
+    },
+    "vojta-strong-bombieri-lang": {
+      "reviewer": "a",
+      "review": "review/02.md",
+      "digest": "b42f7184de409fd77aea1756a51aa23ba058a52ee48e1292e56b1a0617135977",
+      "matches": true
+    },
+    "effective-zilber-pink": {
+      "reviewer": "lean",
+      "review": "review/03.md",
+      "digest": "78123d34d75c7d8f2bafdb22beb5aea38c81e34700ca3e88324fee9c2d58c821",
+      "matches": true
+    },
+    "overview": {
+      "reviewer": "c",
+      "review": "review/overview.md",
+      "digest": "14c254a17170d915b4d8d6a7ce299fdf2a9624dc7d623990ffbd113373a6a66a",
+      "matches": true
+    }
+  },
+  "differences": [
+    {
+      "paperId": "the-abc-conjecture",
+      "key": "formula",
+      "jaOnly": [],
+      "enOnly": [],
+      "orderDiffers": true
+    },
+    {
+      "paperId": "vojta-strong-bombieri-lang",
+      "key": "formula",
+      "jaOnly": [],
+      "enOnly": [],
+      "orderDiffers": true
+    },
+    {
+      "paperId": "effective-zilber-pink",
+      "key": "formula",
+      "jaOnly": [],
+      "enOnly": [],
+      "orderDiffers": true
+    }
+  ],
+  "tableCoverage": [],
+  "problems": []
+}

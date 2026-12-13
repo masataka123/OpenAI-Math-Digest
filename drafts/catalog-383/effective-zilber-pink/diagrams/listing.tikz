@@ -1,0 +1,14 @@
+\node[card] (a) {\heading{1}{被覆上で Chow 形式の候補を作る}{Generate candidate Chow forms upstairs}
+$A\subseteq p^{-1}X,\quad x\in A_{\rm sm}(\overline{\mathbb Q}),\qquad P(c(x))=0\ \text{\Tx{または}{or}}\ |P(c(x))|\ge 2^{-n}$};
+\node[card,below=1.65cm of a] (b) {\heading{2}{水平微分で芽の検査を停止させる}{Terminate the germ test using horizontal derivatives}
+$I_{j+1}=I_j+\sum_i(D_i f:f\in I_j),\qquad I_{j+1}=I_j\ \text{\Tx{で停止}{at termination}}$};
+\flow{a}{b}{\Tx{誤差を分離幅より小さくして安定したイデアルを検査する。}{Approximate below the separation threshold to test the stabilized ideal.}\\[2pt]\Cite{count}\qquad \Cite{separate}\qquad \Cite{numeric}};
+\node[card,below=1.65cm of b] (c) {\heading{3}{一般群の旗軌道で欠損を測る}{Measure defect by the generic group orbit}
+$a(A)=\dim M_{A,\mathbb C}\cdot F(x),\qquad\delta(A)=a(A)-\dim A$};
+\flow{b}{c}{\Tx{水平な芽で Hodge のままのベクトルを固定する群を計算する。}{Compute the stabilizer of the vectors remaining Hodge on the horizontal germ.}\\[2pt]\Cite{germ}\qquad \Cite{detector}\qquad \Cite{flag}};
+\node[card,below=1.65cm of c] (d) {\heading{4}{欠損を増やさずに拡大できる候補を除く}{Discard candidates admitting an enlargement of no greater defect}
+$A\subsetneq B,\quad \delta(B)\le\delta(A)\quad\Longrightarrow\quad A\notin\mathcal O(p^{-1}X)$};
+\flow{c}{d}{\Tx{最大次元の反例はそれ自身が最適であり、リストにある。}{A witness of largest dimension is itself optimal and occurs on the list.}\\[2pt]\Cite{list}\qquad \Cite{hp}};
+\node[result,below=1.65cm of d] (e) {\heading{5}{特殊閉包を求め、像の重複を除く}{Find special closures and remove duplicate images}
+$A\subseteq Y,\quad\dim Y=a(Y)=a(A)\quad\Longrightarrow\quad Y=S_A,\quad p(Y)=S_{p(A)}$};
+\flow{d}{e}{\Tx{生き残った $A$ を含む閉既約集合を探索し、レベルを降ろす。}{Enumerate closed irreducible supersets of a survivor $A$, then descend.}\\[2pt]\Cite{list}\qquad \Cite{level}};

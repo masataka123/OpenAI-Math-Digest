@@ -29,4 +29,12 @@ const article=await renderDraft(articles[`../../drafts/catalog-${catalogId}/${pa
   <div class="draft-body"><Fragment set:html={article.html}/></div>
   <p class="source-note"><a href={base+lang+'/catalog/'+catalogId+'/#paper-'+paper.id}>{en?`Back to catalogue ${catalogId}`:`カタログ${catalogId}の一覧へ戻る`} →</a></p>
  </article>
+ {paper.id==='the-abc-conjecture'&&<style is:inline>
+  /* Let long inline inequalities scroll without scaling their symbols. */
+  @media(max-width:480px){
+   .draft-body :is(li,p) > mjx-container:not([display]){
+    display:inline-block;max-width:calc(100% - 1.2em);overflow-x:auto;overflow-y:hidden;vertical-align:middle
+   }
+  }
+ </style>}
 </Layout>
