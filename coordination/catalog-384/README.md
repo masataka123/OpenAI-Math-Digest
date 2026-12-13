@@ -10,7 +10,7 @@
 | 算術的上界 | [日](../../drafts/catalog-384/dedekind-erh/diagrams/exact-copies.ja.svg) | [EN](../../drafts/catalog-384/dedekind-erh/diagrams/exact-copies.en.svg) |
 | 幾何学的下界 | [日](../../drafts/catalog-384/dedekind-erh/diagrams/assembly.ja.svg) | [EN](../../drafts/catalog-384/dedekind-erh/diagrams/assembly.en.svg) |
 
-[公式順表](../../drafts/catalog-384/overview/presentation.json) と記事を組込み済み。[日本語冊子](../../public/pdf/catalog-384-ja.pdf)・[英語冊子](../../public/pdf/catalog-384-en.pdf) を作成した。実ブラウザの検査を完了。[公開対象の独立点検](review/release.md)を参照。
+[公式順表](../../drafts/catalog-384/overview/presentation.json) と記事を組込み済み。[日本語冊子](../../public/pdf/catalog-384-ja.pdf)・[英語冊子](../../public/pdf/catalog-384-en.pdf) を作成した。[公開と反映確認](STAGE3_COMPLETION.json)を完了。[公開対象の独立点検](review/release.md)を参照。
 
 - [第2段階の引継ぎ](HANDOFF.md)・[公開準備の判定](PREPARATION_REVIEW.md)
 

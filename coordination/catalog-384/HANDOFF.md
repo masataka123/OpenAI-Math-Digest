@@ -2,6 +2,15 @@
 
 2026年12月13日 JST。第3段階の再開指示を受領し、[公開対象の照合](review/release.md)と[実画面の再検査](PREPARATION_REVIEW.md)を完了。並行中の383を作業先に残し、384の登録だけを分離した。記事の狭幅時の数式表示を修正。日英の原稿・図・冊子は第2段階と同一。LeanとComparatorは再実行していない。
 
+## 公開完了
+
+先に公開された383を保持し、[384の公開コミット](https://github.com/masataka123/OpenAI-Math-Digest/commit/946c6ec159a096ae0b733db50b9d95e539bb06f4)を main に反映。[GitHub Actions](https://github.com/masataka123/OpenAI-Math-Digest/actions/runs/49072317830) の build と deploy はともに成功した。[公開検査の記録](STAGE3_COMPLETION.json)を参照。
+
+- [日本語案内](https://masataka123.github.io/OpenAI-Math-Digest/ja/catalog/384/)・[日本語記事](https://masataka123.github.io/OpenAI-Math-Digest/ja/papers/dedekind-erh/)・[日本語PDF](https://masataka123.github.io/OpenAI-Math-Digest/pdf/catalog-384-ja.pdf)
+- [English guide](https://masataka123.github.io/OpenAI-Math-Digest/en/catalog/384/)・[English article](https://masataka123.github.io/OpenAI-Math-Digest/en/papers/dedekind-erh/)・[English PDF](https://masataka123.github.io/OpenAI-Math-Digest/pdf/catalog-384-en.pdf)
+
+日英トップ、数論、案内、記事の8ページは公開前のHTMLにバイト単位で一致。日英PDF、SVG 38点、TeX 38点の計78ファイルはSHA-256が一致した。PCと375px幅で案内から記事への遷移、日英切替、図の拡大・全体表示・引用先の維持も確認した。外部サイトの全リンク先の可用性や原稿全行の独立検証は対象外。
+
 ## 第2段階終了時の記録（以下は再開前）
 
 2026年12月13日 JST。**日英サイトと冊子は組込み済み。実ブラウザ検査を残し、公開判定を保留。** 公開指示はまだない。commit・push・Actions・公開サイト確認は実施していない。
