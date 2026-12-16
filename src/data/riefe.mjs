@@ -1,3 +1,5 @@
+export const lineStickerUrl = lang => `https://store.line.me/stickershop/product/37323156/${lang}`;
+
 export const riefe = {
  ja: {
   name: 'リーフェ・エルム・ヴェルディエ',

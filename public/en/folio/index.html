@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Visit Folio, the City of Books. Meet Riefe and eight friends, discover how they know each other and follow an illustrated map through the city’s six districts.">
+<title>Folio, the City of Books | World Guide</title>
+<link rel="icon" href="../../folio/images/char04-mini.webp" type="image/webp">
+<link rel="stylesheet" href="../../folio/reader.css">
+</head>
+<body id="top">
+<svg aria-hidden="true" width="0" height="0">
+<defs>
+<symbol id="book" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M24 40Q17 32 5 33V14Q16 14 24 23Q31 14 43 14V33Q31 32 24 40ZM24 23V40M1 19V37Q13 36 21 42H27Q34 36 47 37V19M10 20Q16 21 20 25M38 20Q32 21 28 25M10 26Q16 27 20 31M38 26Q32 27 28 31"/><path fill="currentColor" stroke="none" d="M24 18Q16 11 24 1Q32 11 24 18M20 17Q12 16 11 7Q20 8 20 17M28 17Q36 16 37 7Q28 8 28 17"/></g></symbol>
+<symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M3 10V3H10M21 10V3H14M3 14V21H10M21 14V21H14"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a href="#top" class="brand"><svg><use href="#book"/></svg>Folio<span>World Guide</span></a>
+<nav aria-label="Contents"><a href="#people">People</a><a href="#city">Districts</a><a href="#ties">Friends</a><a href="#past">History</a><a href="#gallery">Gallery</a></nav>
+<div class="tools"><button class="search" id="find" aria-label="Search"><svg><use href="#search-icon"/></svg>Search</button><a class="language" href="../../ja/folio/" lang="ja" hreflang="ja">日本語</a></div>
+</div></header>
+<main>
+<div class="hero">
+<img id="cover" src="../../folio/images/life0.webp" fetchpriority="high" alt="">
+<div class="wrap front">
+<div class="intro">
+<div class="kicker">FOLIO <i>✦</i> WORLD GUIDE</div>
+<h1>Folio, the City of Books</h1>
+<p>Follow the cobbled path beside the canal, with the university clock tower as your guide. <br>Welcome to a small city where magic and learning are part of everyday life.</p>
+<a href="#city" class="action">Explore the city <svg><use href="#arr"/></svg></a>
+</div>
+<div class="slides"><button id="prev" aria-label="Previous view"><svg class="back"><use href="#arr"/></svg></button><button id="scene" aria-live="polite"></button><button id="next" aria-label="Next view"><svg><use href="#arr"/></svg></button></div>
+</div>
+</div>
+<noscript>Please enable JavaScript in your browser to explore this guide.</noscript>
+<section id="people" class="wrap">
+<div class="heading"><span>01</span><h2>The People of Folio</h2><small>CHARACTERS</small></div>
+<div id="faces" aria-label="Choose a character"></div><article id="profile"></article>
+</section>
+<div class="tint">
+<section id="city" class="wrap">
+<div class="heading"><span>02</span><h2>A Walk Through Six Districts</h2><small>DISTRICTS</small></div>
+<div class="maprow"><div><h3>Where five roads meet</h3>
+<p>Folio is home to tens of thousands of people. Scholars, students, merchants, craftspeople and travelers cross paths at the fountain in Central Market Square. Whether you’re heading north to the university on the hill or west to the Demon King’s former lands, start here.</p>
+<p>The magic and alchemy studied at the university are as much a part of daily life as the gears that turn in the workshops. Some spells pass from one generation to the next at home.</p>
+<p>Water from the northern forest flows past the university and divides near the market. One branch drifts past the café in the southwest. The other turns the waterwheels of the workshops in the southeast. The two meet again south of town and flow on into the farmland beyond.</p>
+<button class="action" data-photo="map">Enlarge the map <svg><use href="#zoom"/></svg></button></div><div id="mapframe"></div></div>
+<details id="map-key">
+<summary>English key to the Japanese map</summary>
+<p><strong>Map of Folio</strong> · A city of learning and everyday life where five roads meet. North is at the top. Start at the fountain and follow the roads out of the square.</p>
+<p><strong>Center · Central District</strong> — Central Market Square surrounds the fountain. The envelope marks the post office just to the east.</p>
+<p><strong>North · University District</strong> — Folio University’s clock tower rises on the hill above the library, research offices and lecture halls.</p>
+<p><strong>West · Valmont District</strong> — The old domain of the Demon King still bears the marks of its history and grandeur. Here you’ll find Seraphina’s residence (marked “Sera” on the map) and the district council.</p>
+<p><strong>Southwest · Rivulet District</strong> — A leafy residential neighborhood along the canal. Look for the café, Riefe’s home in the Great Tree and the West Road leading out of town.</p>
+<p><strong>East · Aurora District</strong> — The East Road is the main way into Folio. A path leads north into the woods to the shrine, an ancient place of worship that Sanae tends alone.</p>
+<p><strong>Southeast · Forge District</strong> — Workshops and waterwheels cluster here in the artisans’ district. Rei’s studio sits in a quiet corner.</p>
+</details>
+<div id="streets"></div>
+</section></div>
+<section id="ties" class="wrap">
+<div class="heading"><span>03</span><h2>Friends and Rivals</h2><small>CONNECTIONS</small></div>
+<label>Filter by character  <select id="filter"><option value="">Everyone</option></select></label>
+<div id="pairs"></div><details id="nick"><summary>What do they call each other?</summary><div id="calls"></div></details>
+</section>
+<div class="tint"><section id="past" class="wrap">
+<div class="heading"><span>04</span><h2>A History of Folio</h2><small>CHRONICLE</small></div>
+<div class="hist"><div id="historical"></div><ol id="ages"></ol></div>
+</section></div>
+<section id="gallery" class="wrap">
+<div class="heading"><span>05</span><h2>Scenes and Portraits</h2><small>GALLERY</small></div>
+<div class="switch" id="categories"></div><div id="prints"></div>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><svg><use href="#book"/></svg>Folio, the City of Books</a><div class="digest"><a href="../../en/">Math Digest</a><a href="../../comics/en/">Comics</a></div><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="district" aria-labelledby="district-title"><button class="x" aria-label="Close" data-close><svg><use href="#cross"/></svg></button><div id="visit"></div></dialog>
+<dialog id="finder" aria-label="Search the guide"><div class="query"><svg><use href="#search-icon"/></svg><input type="search" placeholder="Search names, nicknames, places and events" aria-label="Search the guide" id="q"><button aria-label="Close" data-close><svg><use href="#cross"/></svg></button></div><div id="results" aria-live="polite"></div></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div class="vbar"><span id="caption"></span><button id="magnify">Zoom in</button><button aria-label="Close" data-close><svg><use href="#cross"/></svg></button></div><div id="canvas"><img id="full" alt=""></div>
+<div class="controls"><button id="left" aria-label="Previous image"><svg class="back"><use href="#arr"/></svg></button><span id="counter"></span><button id="right" aria-label="Next image"><svg><use href="#arr"/></svg></button></div></dialog>
+<script src="data.js"></script>
+<script src="../../folio/reader.js"></script>
+</body></html>
