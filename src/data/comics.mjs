@@ -73,10 +73,19 @@ export const englishComicsForBuild = visibleComics(englishComics,process.env.COM
 // visible comics come only from this edition's registry and preview state.
 function ranges(ids){const groups=[];for(const id of ids){const last=groups.at(-1);if(last&&Number(id)===Number(last.at(-1))+1)last.push(id);else groups.push([id]);}return groups.map(g=>g.length===1?g[0]:`${g[0]}–${g.at(-1)}`).join(' / ');}
 const visibleComicIds = new Set([...comicsForBuild,...englishComicsForBuild].map(comic=>comic.catalogId));
-function fieldsForComics(visible) {
+// Use the editions referenced by this language or by the shared subject list.
+function sourcesForComics(visible) {
+ const ids=new Set(visible.map(c=>c.catalogId));
+ const editions=new Set(fields.map(field=>field.officialOverview).filter(Boolean));
+ for(const c of official.catalogs) if(ids.has(c.id)&&c.sourceCommit) editions.add(officialOverviewFor(c.sourceCommit));
+ return official.catalogs.filter(c=>c.sourceCommit&&editions.has(officialOverviewFor(c.sourceCommit)));
+}
+const japaneseSources=sourcesForComics(comicsForBuild);
+const englishSources=sourcesForComics(englishComicsForBuild);
+function fieldsForComics(visible,sources) {
  const comicsById=new Map(visible.map(comic=>[comic.catalogId,comic]));
  return fields.map(field=>{
-  const subject=official.catalogs.map(c=>c.subject).filter(s=>s?.name===field.title.en)
+  const subject=sources.map(c=>c.subject).filter(s=>s?.name===field.title.en)
    .sort((a,b)=>a.sourceDate.localeCompare(b.sourceDate)).at(-1);
   const ids=subject
    ? [...subject.ids,...field.officialIds.filter(id=>!subject.ids.includes(id)&&visibleComicIds.has(id))]
@@ -88,8 +97,10 @@ function fieldsForComics(visible) {
   }:{}),comics};
  });
 }
-export const comicFields = fieldsForComics(comicsForBuild);
+export const comicFields = fieldsForComics(comicsForBuild,japaneseSources);
 export const activeComicFields = comicFields.filter(field => field.comics.length > 0);
-export const englishComicFields = fieldsForComics(englishComicsForBuild);
+export const englishComicFields = fieldsForComics(englishComicsForBuild,englishSources);
 export const activeEnglishComicFields = englishComicFields.filter(field=>field.comics.length>0);
-export const additionalComicSources=[...new Map(official.catalogs.filter(c=>c.sourceCommit&&c.sourceCommit!==official.sourceCommit).map(c=>[c.sourceCommit,{date:c.sourceDate,overview:officialOverviewFor(c.sourceCommit)}])).values()];
+const sourceLinks=sources=>[...new Map(sources.filter(c=>c.sourceCommit&&c.sourceCommit!==official.sourceCommit).map(c=>[c.sourceCommit,{date:c.sourceDate,overview:officialOverviewFor(c.sourceCommit)}])).values()];
+export const additionalComicSources=sourceLinks(japaneseSources);
+export const englishComicSources=sourceLinks(englishSources);

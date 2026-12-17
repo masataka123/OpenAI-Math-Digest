@@ -2,7 +2,7 @@
 import ComicsLayout from '../layouts/ComicsLayout.astro';
 import CharacterIntro from './CharacterIntro.astro';
 import GuidePortrait from './GuidePortrait.astro';
-import {comicFields, comicsForBuild, englishComicFields, englishComicsForBuild, additionalComicSources} from '../data/comics.mjs';
+import {comicFields, comicsForBuild, englishComicFields, englishComicsForBuild, additionalComicSources, englishComicSources} from '../data/comics.mjs';
 import {officialOverview, overviewTitle} from '../data/site.mjs';
 
 const {lang='ja'}=Astro.props;
@@ -40,7 +40,7 @@ const description=english
   </div>
   <p class="section-intro">{english?'Field names, order, and catalog numbers follow the official OpenAI Research Catalog. Choose a field with English comics to browse its catalog list.':'公式 OpenAI Research Catalog の分野名・順序・カタログ番号に沿って案内します。漫画を掲載している分野から、カタログ一覧へ進めます。'}</p>
   <p class="catalog-source"><a href={officialOverview} target="_blank" rel="noopener noreferrer">{overviewTitle} ↗</a><span class="small muted">{english?'October 6, 2026 edition · Opens in a new tab':'2026年10月6日版・別タブで開きます'}</span></p>
-  {additionalComicSources.map(source=><p class="catalog-source"><a href={source.overview} target="_blank" rel="noopener noreferrer">{english?'Additional official catalog edition':'追加分の公式カタログ'} ↗</a><span class="small muted">{english?`${source.date} edition · Paper links are pinned to the referenced version`:`${source.date}版・各漫画の原典リンクは参照版を固定しています`}</span></p>)}
+  {(english?englishComicSources:additionalComicSources).map(source=><p class="catalog-source"><a href={source.overview} target="_blank" rel="noopener noreferrer">{english?'Additional official catalog edition':'追加分の公式カタログ'} ↗</a><span class="small muted">{english?`${source.date} edition · Paper links are pinned to the referenced version`:`${source.date}版・各漫画の原典リンクは参照版を固定しています`}</span></p>)}
   <div class="field-grid">
    {fields.map(field=>{
     const count=field.comics.length;
