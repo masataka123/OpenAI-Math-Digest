@@ -1,6 +1,6 @@
-// Both editions load the same reader and a single set of 60 illustrations.
+// Both editions load the same reader and a single set of 71 illustrations.
 function start(){
-const media=Object.fromEntries(Object.keys(D.labels).map(key=>[key,'../../folio/images/'+key+'.webp']))
+const media=Object.fromEntries(Object.keys(D.labels).map(key=>[key,'../../folio/images/'+key+'.webp?v=1.1']))
 const en=document.documentElement.lang==='en'
 const t=(ja,english)=>en?english:ja
 const quote=value=>en?'“'+value+'”':'「'+value+'」'
@@ -12,10 +12,10 @@ const img=(k,lazy=true)=>'<img '+(lazy?'loading="lazy" ':'')+'decoding="async" s
 const photo=(k,set='all',caption=false)=>'<button class="picture" data-photo="'+k+'" data-set="'+set+'">'+img(k,true)+'<b>'+icon('zoom')+'</b>'+(caption?'<span>'+D.labels[k]+'</span>':'')+'</button>'
 const jump=(p,face=false)=>'<button class="link" data-person="'+p+'">'+(face?img(p+'-mini'):'')+one(p).name+'</button>'
 const street=id=>'<button class="link" data-district="'+id+'">'+district(id).name+icon('arr')+'</button>'
-const groups={[t('街の風景','Cityscapes')]:D.districts.flatMap(d=>d.art),[t('暮らし','Daily life')]:Array.from({length:5},(_,i)=>'life'+i)}
+const groups={[t('街の風景','Cityscapes')]:D.districts.flatMap(d=>d.art).filter(k=>!D.life.includes(k)),[t('暮らし','Daily life')]:D.life}
 Object.values(D.styles).forEach((s,i)=>groups[s]=D.people.map(p=>p.art[i]))
-const covers=['life0','central0','university1','rivulet2','aurora1','forge0']
-const galleries={all:['map',...Object.values(groups).flat()],covers,map:['map'],...Object.fromEntries([...D.people,...D.districts].map(d=>[d.id,d.art]))}
+const covers=D.covers
+const galleries={all:['map',...Object.values(groups).flat()],covers,life:D.life,map:['map'],...Object.fromEntries([...D.people,...D.districts].map(d=>[d.id,d.art]))}
 const sw=(options,current,attr)=>options.map((label,i)=>'<button data-'+attr+'="'+i+'" aria-pressed="'+(current===i)+'">'+label+'</button>').join('')
 let slide=0,person=D.people[0],style=0,group=0,images=[],idx=0
 function hero(i){
@@ -45,11 +45,27 @@ function profile(id){
  portrait()
 }
 profile(one(params.get('person'))?.id??person.id)
-html('mapframe',photo('map','map'))
+html('mapframe','<div class="atlas">'+photo('map','map')+'</div>')
+const atlas=$('mapframe').querySelector('.atlas')
+for(const d of D.districts){
+ const pin=document.createElement('button')
+ pin.className='pin'
+ pin.dataset.district=d.id
+ pin.setAttribute('aria-label',d.name)
+ pin.textContent=en?d.name.replace(/ District$/,''):d.name
+ pin.style.left=d.pin[0]+'%'
+ pin.style.top=d.pin[1]+'%'
+ atlas.append(pin)
+}
+function sceneCard(k){
+ const {note,area,cast}=D.scenes[k]
+ const title=cast.reduce((text,name)=>text.replace(name,'<span>'+name+'</span>'),D.labels[k])
+ return '<figure class="moment">'+photo(k,'life')+'<figcaption><small>'+district(area).name+'</small><h4>'+title+'</h4><p>'+note+'</p></figcaption></figure>'
+}
 html('streets',D.districts.map(d=>'<button data-district="'+d.id+'" class="street">'+img(d.art[0],true)+'<div><small>'+d.direction+'</small><h3>'+d.name+'</h3>'+icon('arr')+'</div><span>'+walks[d.id][0]+'</span></button>').join(''))
 function visit(id){
  const d=district(id),w=walks[id]
- html('visit',photo(d.art[0],id)+'<div class="reading"><div class="job">'+d.direction+t('　／　',' / ')+w[0]+'</div><h2 id="district-title">'+d.name+'</h2><p>'+w[1]+'</p><h3>'+w[2]+'</h3><p>'+w[3]+'</p><p class="route">'+w[4]+'</p><div class="scenes">'+d.art.slice(1).map(k=>photo(k,id,true)).join('')+'</div><div class="links">'+d.people.map(p=>jump(p,true)).join('')+'</div></div>')
+ html('visit',photo(d.art[0],id)+'<div class="reading"><div class="job">'+d.direction+t('　／　',' / ')+w[0]+'</div><h2 id="district-title">'+d.name+'</h2><p>'+w[1]+'</p><h3>'+w[2]+'</h3><p>'+w[3]+'</p><p class="route">'+w[4]+'</p><div class="scenes">'+d.art.slice(1).map(k=>photo(k,id,true)).join('')+'</div><div class="links">'+d.people.map(p=>jump(p,true)).join('')+'</div>'+sceneCard(d.scene)+'</div>')
  for(const pic of $('visit').querySelectorAll('img'))pic.loading='eager'
  $('district').showModal();$('district').scrollTop=0
 }
@@ -60,13 +76,20 @@ function friends(){
  html('calls',D.calls.filter(([a,b])=>!id||[a,b].includes(one(id).name)).map(([a,b,c])=>'<div>'+a+' → '+b+' <strong>'+quote(c)+'</strong></div>').join(''))
 }
 friends();$('filter').onchange=friends
-html('historical',photo('university0','university')+'<h3>'+t('大書庫から、学問の街へ','From the Great Library to a city of learning')+'</h3><p>'+t('今では街のあちこちから見える時計塔。そのふもとにある大学の始まりは、戦争のさなかに集まった知識を後の世に残すための、大きな書庫だった。','Today you can see the clock tower from all over Folio. The university at its foot began as a great library, built to preserve the knowledge gathered during the war for generations to come.')+'</p>')
+html('historical',photo(D.history,'university')+'<h3>'+t('大書庫から、学問の街へ','From the Great Library to a city of learning')+'</h3><p>'+t('今では街のあちこちから見える時計塔。そのふもとにある大学の始まりは、戦争のさなかに集まった知識を後の世に残すための、大きな書庫だった。','Today you can see the clock tower from all over Folio. The university at its foot began as a great library, built to preserve the knowledge gathered during the war for generations to come.')+'</p>')
 html('ages',D.timeline.map(([title,line],i)=>'<li><small>0'+(i+1)+'</small><div><h3>'+title+'</h3><p>'+line+t('。','')+'</p></div></li>').join(''))
 function gallery(active){
  group=active
  const keys=Object.keys(groups);galleries.gallery=groups[keys[group]]
  html('categories',sw(keys,group,'group'))
- html('prints',galleries.gallery.map(k=>photo(k,'gallery',true)).join(''))
+ let previous
+ html('prints',galleries.gallery.map(k=>{
+  const scene=D.scenes[k]
+  if(!scene)return photo(k,'gallery',true)
+  const heading=previous===scene.series?'':'<h3 class="series">'+scene.series+'</h3>'
+  previous=scene.series
+  return heading+sceneCard(k)
+ }).join(''))
  $('prints').className=group>=2?'art':''
 }
 gallery(0)
@@ -96,6 +119,10 @@ for(const p of D.people){
 for(const d of D.districts)entries.push([t('街歩き','Districts'),d.name,walks[d.id][0],'district',d.id,[...walks[d.id],d.places,d.direction,...d.art.map(k=>D.labels[k]),...d.people.map(p=>one(p).name)]])
 for(const [ids,title,body] of ties)entries.push([t('交友録','Friends'),title,body,'ties',ids[0],ids.map(id=>one(id).name)])
 for(const [i,[title,line]] of D.timeline.entries())entries.push([t('歴史','History'),title,line,'age',i,[]])
+for(const k of D.life){
+ const {series,note,area,cast}=D.scenes[k]
+ entries.push([t('暮らし','Daily life'),D.labels[k],[district(area).name,...cast].join(t('　',' · ')),'photo',k,[series,note]])
+}
 entries.push([t('街歩き','Districts'),t('フォリオの絵地図','Illustrated map of Folio'),t('六つの地区と水路','Six districts and their waterways'),'photo','map',[$('city').querySelector('.maprow').innerText]])
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,t=>String.fromCharCode(t.charCodeAt(0)+96))
 function search(){
@@ -114,7 +141,7 @@ document.addEventListener('click',e=>{
  const a=b.dataset
  if('close'in a){b.closest('dialog').close();return}
  if(b.closest('#results'))$('finder').close()
- if(a.photo){images=galleries[a.set||(a.photo==='map'?'map':'all')];show(images.indexOf(a.photo))}
+ if(a.photo){images=galleries[a.set||(a.photo==='map'?'map':D.scenes[a.photo]?'life':'all')];show(images.indexOf(a.photo))}
  if(a.district)visit(a.district)
  if(a.face){profile(a.face);if(window.innerWidth<=760)go($('profile'))}
  if(a.person){$('district').close();profile(a.person);go($(window.innerWidth<=760?'profile':'people'))}

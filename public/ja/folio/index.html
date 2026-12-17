@@ -8,7 +8,7 @@
 <meta name="description" content="リーフェの暮らす図書都市フォリオ。9人の住人の姿と交友関係をたどり、絵地図とともに6つの地区を巡る設定資料集です。">
 <title>図書都市フォリオ ｜ 設定資料集</title>
 <link rel="icon" href="../../folio/images/char04-mini.webp" type="image/webp">
-<link rel="stylesheet" href="../../folio/reader.css">
+<link rel="stylesheet" href="../../folio/reader.css?v=1.1">
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0">
@@ -26,7 +26,7 @@
 </div></header>
 <main>
 <div class="hero">
-<img id="cover" src="../../folio/images/life0.webp" fetchpriority="high" alt="">
+<img id="cover" src="../../folio/images/life6.webp?v=1.1" fetchpriority="high" alt="">
 <div class="wrap front">
 <div class="intro">
 <div class="kicker">FOLIO <i>✦</i> WORLD GUIDE</div>
@@ -48,7 +48,8 @@
 <div class="maprow"><div><h3>五つの道が出会う街</h3>
 <p>人口は数万人。学者や学生、商人、職人、旅人が行き交う街の真ん中に、噴水のある市場広場がある。大学のある北の高台へも、西の旧魔王領へも、ここが出発点だ。</p>
 <p>大学で研究される魔法や錬金術は、工房で職人が使う歯車と同じように、暮らしの中に息づいている。家族から代々教わる魔法もある。</p>
-<p>北の森から来た水は、大学の脇を流れ、市場の近くで二手に分かれる。一方は南西のカフェの前をゆったり流れ、もう一方は南東の工房で水車を回す。二つの流れは街の南で再び出会い、郊外の農地へと続く。</p>
+<p>北の森から来た水は、大学の東を流れ、大学坂の橋のすぐ東で二手に分かれる。一方は南西のカフェの前をゆったり流れ、もう一方は南東の工房で水車を回す。二つの流れは街の南で再び出会い、郊外の農地へと続く。</p>
+<p class="hint">絵地図は上が北です。地名を選ぶと、その地区の街並みや暮らしを見られます。</p>
 <button class="action" data-photo="map">絵地図を拡大 <svg><use href="#zoom"/></svg></button></div><div id="mapframe"></div></div>
 <div id="streets"></div>
 </section></div>
@@ -71,6 +72,6 @@
 <dialog id="finder" aria-label="資料集を検索"><div class="query"><svg><use href="#search-icon"/></svg><input type="search" placeholder="人物、呼び名、場所、出来事を検索" aria-label="資料集を検索" id="q"><button aria-label="閉じる" data-close><svg><use href="#cross"/></svg></button></div><div id="results" aria-live="polite"></div></dialog>
 <dialog id="viewer" aria-label="画像を拡大"><div class="vbar"><span id="caption"></span><button id="magnify">拡大</button><button aria-label="閉じる" data-close><svg><use href="#cross"/></svg></button></div><div id="canvas"><img id="full" alt=""></div>
 <div class="controls"><button id="left" aria-label="前の絵"><svg class="back"><use href="#arr"/></svg></button><span id="counter"></span><button id="right" aria-label="次の絵"><svg><use href="#arr"/></svg></button></div></dialog>
-<script src="data.js"></script>
-<script src="../../folio/reader.js"></script>
+<script src="data.js?v=1.1"></script>
+<script src="../../folio/reader.js?v=1.1"></script>
 </body></html>

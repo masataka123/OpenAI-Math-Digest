@@ -8,7 +8,7 @@
 <meta name="description" content="Visit Folio, the City of Books. Meet Riefe and eight friends, discover how they know each other and follow an illustrated map through the city’s six districts.">
 <title>Folio, the City of Books | World Guide</title>
 <link rel="icon" href="../../folio/images/char04-mini.webp" type="image/webp">
-<link rel="stylesheet" href="../../folio/reader.css">
+<link rel="stylesheet" href="../../folio/reader.css?v=1.1">
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0">
@@ -26,7 +26,7 @@
 </div></header>
 <main>
 <div class="hero">
-<img id="cover" src="../../folio/images/life0.webp" fetchpriority="high" alt="">
+<img id="cover" src="../../folio/images/life6.webp?v=1.1" fetchpriority="high" alt="">
 <div class="wrap front">
 <div class="intro">
 <div class="kicker">FOLIO <i>✦</i> WORLD GUIDE</div>
@@ -48,17 +48,18 @@
 <div class="maprow"><div><h3>Where five roads meet</h3>
 <p>Folio is home to tens of thousands of people. Scholars, students, merchants, craftspeople and travelers cross paths at the fountain in Central Market Square. Whether you’re heading north to the university on the hill or west to the Demon King’s former lands, start here.</p>
 <p>The magic and alchemy studied at the university are as much a part of daily life as the gears that turn in the workshops. Some spells pass from one generation to the next at home.</p>
-<p>Water from the northern forest flows past the university and divides near the market. One branch drifts past the café in the southwest. The other turns the waterwheels of the workshops in the southeast. The two meet again south of town and flow on into the farmland beyond.</p>
+<p>Water from the northern forest flows along the east side of the university and splits just east of the bridge on University Hill. One branch drifts past the café in the southwest. The other turns the waterwheels of the workshops in the southeast. The two meet again south of town and flow on into the farmland beyond.</p>
+<p class="hint">North is at the top. Select a district name on the map to explore its streets and meet the people who live there.</p>
 <button class="action" data-photo="map">Enlarge the map <svg><use href="#zoom"/></svg></button></div><div id="mapframe"></div></div>
 <details id="map-key">
-<summary>English key to the Japanese map</summary>
-<p><strong>Map of Folio</strong> · A city of learning and everyday life where five roads meet. North is at the top. Start at the fountain and follow the roads out of the square.</p>
-<p><strong>Center · Central District</strong> — Central Market Square surrounds the fountain. The envelope marks the post office just to the east.</p>
-<p><strong>North · University District</strong> — Folio University’s clock tower rises on the hill above the library, research offices and lecture halls.</p>
-<p><strong>West · Valmont District</strong> — The old domain of the Demon King still bears the marks of its history and grandeur. Here you’ll find Seraphina’s residence (marked “Sera” on the map) and the district council.</p>
-<p><strong>Southwest · Rivulet District</strong> — A leafy residential neighborhood along the canal. Look for the café, Riefe’s home in the Great Tree and the West Road leading out of town.</p>
-<p><strong>East · Aurora District</strong> — The East Road is the main way into Folio. A path leads north into the woods to the shrine, an ancient place of worship that Sanae tends alone.</p>
-<p><strong>Southeast · Forge District</strong> — Workshops and waterwheels cluster here in the artisans’ district. Rei’s studio sits in a quiet corner.</p>
+<summary>Landmarks on the map</summary>
+<p><strong>Map of Folio</strong> · Five roads meet at the fountain in Central Market Square.</p>
+<p><strong>Center · Central District</strong> — Look for the blue awning of the post office at the southeast corner of the square.</p>
+<p><strong>North · University District</strong> — Facing the clock tower from the south gate, you’ll see the library on the left and the research offices and lecture halls on the right.</p>
+<p><strong>West · Valmont District</strong> — Cross the stone bridge to the old gate. Seraphina lives in the blue-roofed part of the old castle.</p>
+<p><strong>Southwest · Rivulet District</strong> — The café and Riefe’s home sit by different trees. Cross the stone bridge beyond the café to reach the Great Tree House.</p>
+<p><strong>East · Aurora District</strong> — The East Road leads into town. A path branches north to the forest shrine that Sanae tends.</p>
+<p><strong>Southeast · Forge District</strong> — Look for the big waterwheels beside the workshops. Rei’s studio is just off the road on the way there.</p>
 </details>
 <div id="streets"></div>
 </section></div>
@@ -81,6 +82,6 @@
 <dialog id="finder" aria-label="Search the guide"><div class="query"><svg><use href="#search-icon"/></svg><input type="search" placeholder="Search names, nicknames, places and events" aria-label="Search the guide" id="q"><button aria-label="Close" data-close><svg><use href="#cross"/></svg></button></div><div id="results" aria-live="polite"></div></dialog>
 <dialog id="viewer" aria-label="Image viewer"><div class="vbar"><span id="caption"></span><button id="magnify">Zoom in</button><button aria-label="Close" data-close><svg><use href="#cross"/></svg></button></div><div id="canvas"><img id="full" alt=""></div>
 <div class="controls"><button id="left" aria-label="Previous image"><svg class="back"><use href="#arr"/></svg></button><span id="counter"></span><button id="right" aria-label="Next image"><svg><use href="#arr"/></svg></button></div></dialog>
-<script src="data.js"></script>
-<script src="../../folio/reader.js"></script>
+<script src="data.js?v=1.1"></script>
+<script src="../../folio/reader.js?v=1.1"></script>
 </body></html>

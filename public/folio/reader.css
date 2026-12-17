@@ -218,3 +218,41 @@ html[lang=en] #results button{grid-template-columns:74px minmax(0,1fr)}
  footer .brand{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){#faces button:hover img{transform:none}}
+
+/* 絵地図と暮らし */
+.maprow .hint{font-size:13px;color:#765425}
+.atlas{position:relative}
+.atlas .pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;padding:3px clamp(4px,.7vw,10px);font:600 clamp(10px,1.1vw,15px)/1.5 var(--serif);color:#fff9e7;background:#123b32f2;border:1px solid #f7e7b9;box-shadow:0 1px 4px #162b2299}
+.pin:hover,.pin:focus-visible{color:var(--deep);background:#fffae9}
+#mapframe .picture b{display:none}
+.series{grid-column:1/-1;display:flex;align-items:center;gap:18px;margin:12px 0 -6px}
+.series:after{content:"";height:1px;background:var(--line);flex:1}
+.moment figcaption{padding:10px 0 0}
+.moment small{color:var(--gold);font-size:12px}
+.moment h4 span{white-space:nowrap}
+.moment h4{text-wrap:balance;font:600 18px/1.55 var(--serif);color:var(--ink);margin:2px 0 6px}
+.moment p{font:14px/1.8 var(--sans);margin:0}
+.reading .moment{border-top:1px solid var(--line);margin-top:20px;padding-top:20px;display:grid;grid-template-columns:42% 1fr;align-items:center;gap:18px}
+.reading .moment figcaption{padding:0}
+#caption{line-height:1.45}
+@media(max-width:760px){
+ .maprow>div:first-child{display:flex;flex-direction:column}
+ .maprow .hint{order:-1;margin:0 0 18px}
+ .maprow .action{align-self:flex-start}
+ .reading .moment{grid-template-columns:1fr;gap:10px}
+ .moment h4{font-size:16px}
+ .moment p{font-size:13px}
+ .moment small{font-size:11px}
+ .atlas .pin{font-size:clamp(10px,2.8vw,14px);min-height:24px}
+}
+
+.atlas .pin{min-height:26px;min-width:44px;line-height:1.25;border-radius:3px}
+.atlas .pin:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.moment{align-self:start;min-width:0}
+#prints:has(.moment){align-items:start}
+@media(max-width:540px){
+ #prints:has(.moment){grid-template-columns:1fr;gap:26px}
+ #prints .moment h4{font-size:18px}
+ #prints .moment p{font-size:15px}
+ #prints .moment small{font-size:12px}
+}
