@@ -46,10 +46,14 @@ export const languages = ['ja', 'en'];
 export const sourceCommit = 'adc7f1241b42e322a6451854ab7e4b4c146bf78a';
 export const sourceRoot = `https://github.com/openai/math/blob/${sourceCommit}`;
 export const officialCatalog = `${sourceRoot}/CONTENTS.md`;
-// Subject names and order follow overview.tex / overview.pdf at sourceCommit.
-// GitHub previews the pinned edition. Page numbers stay in the link text.
-export const officialOverviewFor = commit => `https://github.com/openai/math/blob/${commit}/overview.pdf`;
-export const officialOverview = officialOverviewFor(sourceCommit);
+// Navigation follows one verified catalog edition. Manuscript citations keep their own commits.
+export const officialOverview = `https://github.com/openai/math/blob/${subjectSource.sourceCommit}/overview.pdf`;
+export const overviewEntryPages = subjectSource.entryPages;
+const editionDate = new Date(subjectSource.sourceDate);
+export const overviewEdition = text(
+  editionDate.toLocaleDateString('ja-JP',{dateStyle:'long',timeZone:'UTC'})+'版',
+  editionDate.toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})+' edition',
+);
 export const overviewTitle = 'OpenAI Research Catalog';
 const fieldTranslations = [
   {
@@ -154,10 +158,6 @@ export const fields = subjectSource.subjects.map((subject,index) => {
     title: text(translation.ja,subject.name), subtitle: subject.name,
     description: text(`公式カタログ ${range}。`,`Official catalogue ${range}.`),
     officialIds: subject.ids, range, page: subject.page,
-    ...(subject.sourceCommit ? {
-      officialOverview: officialOverviewFor(subject.sourceCommit),
-      sourceDate: subject.sourceDate,
-    } : {}),
   };
 });
 // Official catalogue numbers and internal manuscript IDs are different identifiers.

@@ -1,9 +1,10 @@
 ---
+import CatalogSource from './CatalogSource.astro';
 import ComicsLayout from '../layouts/ComicsLayout.astro';
 import CharacterIntro from './CharacterIntro.astro';
 import GuidePortrait from './GuidePortrait.astro';
-import {comicFields, comicsForBuild, englishComicFields, englishComicsForBuild, additionalComicSources, englishComicSources} from '../data/comics.mjs';
-import {officialOverview, overviewTitle} from '../data/site.mjs';
+import {comicFields, comicsForBuild, englishComicFields, englishComicsForBuild} from '../data/comics.mjs';
+import {officialOverview} from '../data/site.mjs';
 
 const {lang='ja'}=Astro.props;
 const english=lang==='en';
@@ -39,9 +40,8 @@ const description=english
    <span class="small muted">{english?`${activeFields} ${activeFields===1?'field':'fields'} · ${comics.length} ${comics.length===1?'catalog':'catalogs'}`:`${activeFields}分野・${comics.length}カタログの漫画`}</span>
   </div>
   <p class="section-intro">{english?'Field names, order, and catalog numbers follow the official OpenAI Research Catalog. Choose a field with English comics to browse its catalog list.':'公式 OpenAI Research Catalog の分野名・順序・カタログ番号に沿って案内します。漫画を掲載している分野から、カタログ一覧へ進めます。'}</p>
-  <p class="catalog-source"><a href={officialOverview} target="_blank" rel="noopener noreferrer">{overviewTitle} ↗</a><span class="small muted">{english?'October 6, 2026 edition · Opens in a new tab':'2026年10月6日版・別タブで開きます'}</span></p>
-  {(english?englishComicSources:additionalComicSources).map(source=><p class="catalog-source"><a href={source.overview} target="_blank" rel="noopener noreferrer">{english?'Additional official catalog edition':'追加分の公式カタログ'} ↗</a><span class="small muted">{english?`${source.date} edition · Paper links are pinned to the referenced version`:`${source.date}版・各漫画の原典リンクは参照版を固定しています`}</span></p>)}
-  <div class="field-grid">
+  <CatalogSource lang={lang}/>
+ <div class="field-grid">
    {fields.map(field=>{
     const count=field.comics.length;
     return <article class:list={['field-card',{'field-active':count>0}]}>
@@ -49,7 +49,7 @@ const description=english
      <h3>{count?<a href={`${home}fields/${field.id}/`}>{field.title[lang]} <span aria-hidden="true">↗</span></a>:field.title[lang]}</h3>
      {!english&&<p class="field-english" lang="en">{field.title.en}</p>}
      {!english&&<p>{count?'掲載中の漫画を、カタログ番号から探せます。':'漫画は順次追加します。'}</p>}
-     <div class="field-bottom"><a href={field.officialOverview??officialOverview} target="_blank" rel="noopener noreferrer">{english?'Official catalog':'公式カタログ'} · p. {field.page} ↗</a>{count>0&&<span>{english?'Comics: ':'漫画：'}{field.comics.map(comic=>comic.catalogId).join(' / ')}</span>}</div>
+     <div class="field-bottom"><a href={officialOverview} target="_blank" rel="noopener noreferrer">{english?'Official catalog':'公式カタログ'} · p. {field.page} ↗</a>{count>0&&<span>{english?'Comics: ':'漫画：'}{field.comics.map(comic=>comic.catalogId).join(' / ')}</span>}</div>
     </article>;
    })}
   </div>

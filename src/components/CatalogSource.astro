@@ -1,0 +1,10 @@
+---
+import {officialOverview, overviewEntryPages, overviewEdition, overviewTitle} from '../data/site.mjs';
+const {lang,catalogId}=Astro.props;
+const page=catalogId && overviewEntryPages[catalogId];
+if(catalogId && !page) throw Error('Missing official catalog page for '+catalogId);
+---
+<p class="catalog-source screen-only">
+ <a href={officialOverview} target="_blank" rel="noopener noreferrer">{overviewTitle}{page && ` · ${catalogId} · p. ${page}`} ↗</a>
+ <span class="small muted">{overviewEdition[lang]}{!page && (lang==='en'?' · Opens in a new tab':'・別タブで開きます')}</span>
+</p>

@@ -1,4 +1,5 @@
 ---
+import CatalogSource from './CatalogSource.astro';
 const {comic,lang='ja',alternateUrl}=Astro.props;
 const base=import.meta.env.BASE_URL;
 const field=comic.fields[0];
@@ -19,7 +20,7 @@ const imageCount=english?`${comic.pages.length} ${comic.pages.length===1?'page':
   <p class="comic-scope">{comic.scope}</p>
   <div class="comic-meta"><span>{english?'English comic':'日本語の漫画'}</span><span>{imageCount}</span></div>
   {comic.editorialNote&&<aside class="comic-editorial-note" aria-label="掲載画像の確認状況"><strong>確認中の事項</strong><p>{comic.editorialNote}</p></aside>}
- </header>
+ <CatalogSource lang={lang} catalogId={comic.catalogId}/></header>
  <nav class="comic-contents" aria-label={english?'On this page':'このページの内容'}>
   {comic.pages.some(page=>page.label)?comic.pages.map((page,index)=><a href={`#comic-page-${index+1}`}>{page.label??(english?`Page ${index+1}`:`${index+1}枚目`)}</a>):<a href="#comic">{english?'Read the comic':'漫画を読む'}</a>}
   {!english&&<a href="#iwai-notes">岩井の補足</a>}
@@ -58,6 +59,6 @@ const imageCount=english?`${comic.pages.length} ${comic.pages.length===1?'page':
   </div>)}
   {comic.relatedManuscripts.length>0&&<details class="comic-source-list"><summary>{english?`Other papers in ${catalogLabel} (${comic.relatedManuscripts.length})`:`${catalogLabel}に収録された関連原稿（${comic.relatedManuscripts.length}件）`}</summary><p class="small muted">{english?'Listed in the order of the original catalog.':'公式カタログの収録順です。漫画がすべての原稿・結果を扱うことを意味しません。'}</p><ol>{comic.relatedManuscripts.map(paper=><li><a href={paper.sourceUrl} target="_blank" rel="noopener noreferrer" lang="en">{paper.title} ↗</a></li>)}</ol></details>}
  </section>
- <aside class="comic-verification" aria-label={english?'Reading the original papers':'確認範囲'}><h2>{english?'Reading the original papers':'原典を読むときに'}</h2><p>{comic.verificationNote} <a href={comic.officialCatalogUrl} target="_blank" rel="noopener noreferrer">{english?'Official catalog and papers ↗':'公式カタログの原典一覧 ↗'}</a></p></aside>
+ <aside class="comic-verification" aria-label={english?'Reading the original papers':'確認範囲'}><h2>{english?'Reading the original papers':'原典を読むときに'}</h2><p>{comic.verificationNote} <a href={comic.officialCatalogUrl} target="_blank" rel="noopener noreferrer">{english?'Paper list for the cited edition ↗':'漫画制作時の原典一覧 ↗'}</a></p></aside>
  <nav class="comic-back-links" aria-label={english?'Comics navigation':'漫画版内の移動'}>{field&&<a href={fieldUrl}>{english?`← ${field.title.en} comics`:`← ${field.title.ja}の漫画一覧`}</a>}<a href={home}>{english?'English Comics home →':'漫画トップへ →'}</a></nav>
 </div>

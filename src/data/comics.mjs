@@ -1,6 +1,6 @@
 import entries from './comics.json' with {type:'json'};
 import official from './comic-catalogs.json' with {type:'json'};
-import {catalogs, fields, papers, officialOverviewFor} from './site.mjs';
+import {catalogs, fields, papers} from './site.mjs';
 
 // Official bibliography is independent of the usual editions' publication state.
 export function resolveComics(records, normalCatalogs=catalogs, normalPapers=papers, bibliography=official) {
@@ -40,7 +40,7 @@ const result = records.map(entry => {
   return {...entry, title:catalog.title, normalCatalog, targetPapers, manuscripts,
     relatedManuscripts:manuscripts.filter(item=>!targetPapers.some(target=>target.path===item.path)),
     officialCatalogUrl:`https://github.com/openai/math/blob/${sourceCommit}/CONTENTS.md`,
-    fields:fields.filter(field => catalog.subject?field.title.en===catalog.subject.name:field.officialIds.includes(entry.catalogId))};
+    fields:fields.filter(field => field.officialIds.includes(entry.catalogId))};
 });
 
 if (new Set(result.map(item => item.catalogId)).size !== result.length) {
@@ -71,36 +71,17 @@ export const englishComicsForBuild = visibleComics(englishComics,process.env.COM
 
 // Official membership and order come from the shared catalogue, while the
 // visible comics come only from this edition's registry and preview state.
-function ranges(ids){const groups=[];for(const id of ids){const last=groups.at(-1);if(last&&Number(id)===Number(last.at(-1))+1)last.push(id);else groups.push([id]);}return groups.map(g=>g.length===1?g[0]:`${g[0]}–${g.at(-1)}`).join(' / ');}
-const visibleComicIds = new Set([...comicsForBuild,...englishComicsForBuild].map(comic=>comic.catalogId));
-// Use the editions referenced by this language or by the shared subject list.
-function sourcesForComics(visible) {
- const ids=new Set(visible.map(c=>c.catalogId));
- const editions=new Set(fields.map(field=>field.officialOverview).filter(Boolean));
- for(const c of official.catalogs) if(ids.has(c.id)&&c.sourceCommit) editions.add(officialOverviewFor(c.sourceCommit));
- return official.catalogs.filter(c=>c.sourceCommit&&editions.has(officialOverviewFor(c.sourceCommit)));
-}
-const japaneseSources=sourcesForComics(comicsForBuild);
-const englishSources=sourcesForComics(englishComicsForBuild);
-function fieldsForComics(visible,sources) {
+function fieldsForComics(visible) {
  const comicsById=new Map(visible.map(comic=>[comic.catalogId,comic]));
- return fields.map(field=>{
-  const subject=sources.map(c=>c.subject).filter(s=>s?.name===field.title.en)
-   .sort((a,b)=>a.sourceDate.localeCompare(b.sourceDate)).at(-1);
-  const ids=subject
-   ? [...subject.ids,...field.officialIds.filter(id=>!subject.ids.includes(id)&&visibleComicIds.has(id))]
-   : field.officialIds;
-  const comics=ids.map(id=>comicsById.get(id)).filter(comic=>comic?.fields.some(f=>f.id===field.id));
-  return {...field,...(subject?{
-   officialIds:ids,range:ranges(ids),page:subject.page,
-   officialOverview:officialOverviewFor(subject.sourceCommit),
-  }:{}),comics};
- });
+ for(const comic of visible) {
+  if(!comic.fields.length) throw Error('Update the shared catalog edition for comic '+comic.catalogId);
+ }
+ return fields.map(field=>({
+  ...field,
+  comics:field.officialIds.map(id=>comicsById.get(id)).filter(Boolean),
+ }));
 }
-export const comicFields = fieldsForComics(comicsForBuild,japaneseSources);
+export const comicFields = fieldsForComics(comicsForBuild);
 export const activeComicFields = comicFields.filter(field => field.comics.length > 0);
-export const englishComicFields = fieldsForComics(englishComicsForBuild,englishSources);
+export const englishComicFields = fieldsForComics(englishComicsForBuild);
 export const activeEnglishComicFields = englishComicFields.filter(field=>field.comics.length>0);
-const sourceLinks=sources=>[...new Map(sources.filter(c=>c.sourceCommit&&c.sourceCommit!==official.sourceCommit).map(c=>[c.sourceCommit,{date:c.sourceDate,overview:officialOverviewFor(c.sourceCommit)}])).values()];
-export const additionalComicSources=sourceLinks(japaneseSources);
-export const englishComicSources=sourceLinks(englishSources);

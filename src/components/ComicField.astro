@@ -1,6 +1,6 @@
 ---
 import ComicsLayout from '../layouts/ComicsLayout.astro';
-import {officialOverview} from '../data/site.mjs';
+import {officialOverview, overviewEdition} from '../data/site.mjs';
 
 const {field,lang='ja'}=Astro.props;
 const english=lang==='en';
@@ -18,7 +18,7 @@ const prototype=field.comics.some(comic=>comic.status!=='published');
   <p class="eyebrow">COMICS · FIELD GUIDE</p><h1>{fieldName}</h1>
   {!english&&<p class="official" lang="en">{field.title.en}</p>}
   <p class="lede">{english?'Comics in this field are listed by official catalog number.':'この分野の漫画を、公式カタログ番号の順に掲載しています。'}</p>
-  <a href={field.officialOverview??officialOverview} target="_blank" rel="noopener noreferrer">{english?'Official catalog':'公式カタログ'} · p. {field.page} ↗</a>
+  <a href={officialOverview} target="_blank" rel="noopener noreferrer">{english?'Official catalog':'公式カタログ'} · {overviewEdition[lang]} · p. {field.page} ↗</a>
  </header>
  <section class="comic-catalog-list" aria-labelledby="comic-catalog-heading">
   <div class="section-head"><h2 id="comic-catalog-heading">{english?'Comics in this field':'この分野の漫画'}</h2><span class="small muted">{countLabel}</span></div>

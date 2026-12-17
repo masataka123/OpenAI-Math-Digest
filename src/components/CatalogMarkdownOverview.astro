@@ -1,4 +1,5 @@
 ---
+import CatalogSource from './CatalogSource.astro';
 import Layout from '../layouts/Layout.astro';
 import {renderDraft} from '../lib/render-draft.mjs';
 import {fieldsForCatalog,papers} from '../data/site.mjs';
@@ -15,6 +16,13 @@ const article=await renderDraft(articles[`../../drafts/${directory}/article.${la
  lang,paperId:'overview',catalogId:catalog.id,base,sectionIds:catalog.overviewSectionIds??[],
  diagramSource:stem=>figures[`../../public/diagrams/${directory}/${stem}.svg`],
 });
+// Retain the source editions cited in each guide and its printed booklet.
+for(const part of ['introHtml','html']){
+ if(article[part]) article[part]=article[part].replace(
+  /(<a href="https:\/\/github\.com\/openai\/math\/blob\/[a-f0-9]{40}\/overview\.pdf"[^>]*>[^<]+)<\/a>/g,
+  '$1<span class="screen-only">'+(en?' (edition cited in the guide)':'（執筆時の版）')+'</span></a>',
+ );
+}
 const fields=fieldsForCatalog(catalog.id),pdf=pdfEditions[catalog.id]?.[lang];
 const single=catalog.paperIds.length===1;
 const inventories=import.meta.glob('../../drafts/catalog-*/overview/presentation.json',{import:'default',eager:true});
@@ -30,7 +38,7 @@ if(article.html.includes('CATALOGINVENTORYTOKEN'))throw Error('Inventory must be
    <p class="eyebrow">CATALOGUE {catalog.id}</p><h1 lang={lang}>{catalog.markdownTitlePhrases?.[lang] ? catalog.markdownTitlePhrases[lang].map(phrase=><span class="title-phrase">{phrase}</span>) : catalog.title[lang]}</h1>
    {!en&&<p class="official" lang="en">{catalog.title.en}</p>}
    <p class="lede" set:html={article.ledeHtml}/>
-  </header>
+  <CatalogSource lang={lang} catalogId={catalog.id}/></header>
   {pdf&&<aside class="catalog-pdf" aria-label={en?'PDF edition':'PDF版'}><a href={base+'pdf/'+pdf.file} target="_blank" rel="noopener noreferrer">{single?(en?'Read the catalogue guide and article as a PDF':'カタログ案内と記事をPDFで読む'):(en?`Read the guide and all ${catalog.paperIds.length} articles as a PDF`:`カタログ案内と全${catalog.paperIds.length}篇をPDFで読む`)} ↗</a><p>{en?'English':'日本語'} · {pdf.pages}{en?' pages':'ページ'} · {(pdf.bytes/1048576).toFixed(1)} MB · {pdf.date}{en?' edition':'版'}<br/>{en?'Linked contents, proof diagrams, and source references.':'目次・証明図・原典へのリンク付き。'}</p></aside>}
   <nav class="catalog-nav" aria-label={en?'On this page':'このページの内容'}>{article.headings.map(h=><a href={'#'+h.slug}>{h.text}</a>)}</nav>
   {article.introHtml&&<div class="article-prose draft-intro" set:html={article.introHtml}/>}
