@@ -2,6 +2,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {fromHtml} from 'hast-util-from-html';
+import {comicCredit} from '../../src/data/comic-reading.mjs';
 import {checkLinks} from '../check-links.mjs';
 import {catalogIndex} from './catalog-index.mjs';
 import {hash,readJSON,writeJSON,exists,atomic,inside,relative,runtime,command,git,withLock,fingerprint,directoryHash} from './common.mjs';
@@ -70,7 +71,7 @@ export async function plan(root,{run,inputs=[],catalogs=[],edition,prepend=false
   }
  }
  await writeJSON(path.join(directory,'manifest.json'),manifest);await writeJSON(path.join(directory,'runtime.json'),env);
- await atomic(path.join(directory,'HANDOFF.md'),`# 漫画掲載の受付\n\n対象: ${manifest.catalogs.map(e=>e.catalogId).join('・')}\n\nmanifest.json の題名・対象論文・scopeを確認し、準備を実行してください。補足文は自動生成しません。\n\n再開: ${env.node} scripts/comics/run.mjs prepare --run ${JSON.stringify(relative(root,directory))}\n`);
+ await atomic(path.join(directory,'HANDOFF.md'),`# 漫画掲載の受付\n\n対象: ${manifest.catalogs.map(e=>e.catalogId).join('・')}\n\nmanifest.json の題名・対象論文・scopeと各画像の reading（対象読者、日付の根拠、制作モデルまたは推定区分）を確認し、準備を実行してください。補足文は自動生成しません。\n\n再開: ${env.node} scripts/comics/run.mjs prepare --run ${JSON.stringify(relative(root,directory))}\n`);
  return {directory,manifest,indexCacheReused:index.cacheReused};
 }
 
@@ -88,10 +89,9 @@ export function registration(oldEntries,oldMetadata,manifest,index,images){
    const alt=english?`${p.label?p.label+' edition of ':''}Catalog ${entry.catalogId}: ${entry.title.en}, an English comic.`:`カタログ${entry.catalogId}「${entry.title.ja}」を紹介する日本語の漫画`;
    // A changed label or a re-import must not redate a retained original.
    const before=current?.pages.find(old=>old.png===png.path.slice(7));
-   const reading=before?.reading??p.reading??{
-    audience:/^(一般向け|General audience|導入版|作り直し版)/.test(p.label??'')?'general':'graduate',
-    registeredOn:new Date(manifest.createdAt??Date.now()).toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'})
-   };
+   const reading=before?.reading??p.reading;
+   try { comicCredit(reading,manifest.lang??'ja'); }
+   catch(error) { throw Error(entry.catalogId+' / page '+(i+1)+' reading: '+error.message); }
    return {id:`page-${String(i+1).padStart(3,'0')}`,width:p.width,height:p.height,...(webp?{webp:webp.path.slice(7)}:{}),png:png.path.slice(7),...(p.label?{label:p.label}:{}),alt:p.reuse?.alt??current?.pages[i]?.alt??alt,reading};});
   const originals=images.filter(r=>r.catalogId===entry.catalogId).sort((a,b)=>a.page-b.page).map(r=>({path:r.images[0].path,sha256:r.images[0].sha256}));
   if(english){
@@ -124,6 +124,24 @@ export function registration(oldEntries,oldMetadata,manifest,index,images){
 }
 
 function nodes(n,p){return [...(p(n)?[n]:[]),...(n.children??[]).flatMap(c=>nodes(c,p))];}
+// Verify the rendered caption, including the marker for estimated values.
+export function checkComicCredits(tree,pages,lang){
+ const figures=nodes(tree,n=>n.tagName==='figure'&&n.properties.className?.includes('comic-page'));
+ if(figures.length!==pages.length)throw Error('Comic figure count differs');
+ const textOf=node=>nodes(node,n=>n.type==='text').map(n=>n.value).join('').trim();
+ for(const [i,figure] of figures.entries()){
+  const {reading}=pages[i];
+  const {date,dateText,modelText}=comicCredit(reading,lang);
+  const caption=figure.children.find(n=>n.tagName==='figcaption');
+  const credit=caption&&nodes(caption,n=>n.properties?.className?.includes('comic-credit'))[0];
+  const time=credit?.children.find(n=>n.tagName==='time');
+  const model=credit?.children.find(n=>n.tagName==='span');
+  if(figure.properties.dataAudience!==reading.audience || time?.properties.dateTime!==date ||
+    textOf(time)!==dateText || !model || textOf(model)!==modelText)
+   throw Error('Missing or incorrect comic credit: '+pages[i].png);
+ }
+}
+
 export async function inspectBuilt(root,directory,dist){
  const manifest=await readJSON(path.join(directory,'manifest.json'));
  const site=await import(pathToFileURL(path.join(root,'src/data/comics.mjs')).href+'?run='+Date.now());
@@ -145,12 +163,17 @@ export async function inspectBuilt(root,directory,dist){
  const htmlHashes={},checks=[];
  for(const route of routes){const file=inside(dist,route.route+'index.html'),raw=await readFile(file,'utf8'),tree=fromHtml(raw);htmlHashes[route.route]=hash(raw);const links=nodes(tree,n=>n.type==='element'&&n.tagName==='a').map(n=>n.properties.href);const issues=[];
   if(route.kind==='catalog'){
+   checkComicCredits(tree,route.pages,route.lang??'ja');
    if(route.targetUrls.some(url=>!links.includes(url)))issues.push('Missing target source');
    const text=nodes(tree,n=>n.type==='text').map(n=>n.value).join('');
    if(route.supplement.status==='approved'){for(const p of route.supplement.text?.split('\n\n')??[])if(!text.includes(p))issues.push('Author text differs');}
    else if(english){if(raw.includes('id="iwai-notes"'))issues.push('Unexpected author supplement');}
    else if(!raw.includes('comic-pending'))issues.push('Missing author-pending status');
    for(const page of route.pages)for(const asset of [page.png,page.webp].filter(Boolean))if(!await exists(inside(dist,asset)))issues.push('Missing image: '+asset);
+  }else if(route.kind==='home'){
+   for(const id of ['about-comics-heading','comic-credits-heading']){
+    if(!nodes(tree,n=>n.tagName==='h2'&&n.properties.id===id).length)issues.push('Missing h2: '+id);
+   }
   }else if(route.kind==='field'){const actual=nodes(tree,n=>n.type==='element'&&n.properties.dataComicCatalog).map(n=>n.properties.dataComicCatalog);if(JSON.stringify(actual)!==JSON.stringify(route.ids))issues.push('Field order differs');}
   else if(route.kind==='entry'&&!links.includes('/OpenAI-Math-Digest/'+route.link))issues.push('Missing English comics entry');
   if(issues.length)throw Error(route.route+': '+issues.join(', '));checks.push({route:route.route,ok:true});

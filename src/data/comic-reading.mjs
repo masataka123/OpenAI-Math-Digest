@@ -1,10 +1,13 @@
 // Dates are calendar dates in Japan. The thresholds follow the creator's
 // model-switching convention, not the model used for publication checks.
 export function comicCredit(reading, lang) {
+  if (!reading) throw Error('Missing comic reading metadata');
   const {createdOn, fileDate, publishedOn, model} = reading;
+  if (model !== undefined && (typeof model !== 'string' || !model.trim()))
+    throw Error('Invalid comic model');
   const date = createdOn ?? fileDate ?? publishedOn ?? reading.registeredOn;
   if (!['general','graduate'].includes(reading.audience)) throw Error('Invalid audience');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0,10) !== date)
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,10) !== date)
     throw Error('Invalid comic date: ' + date);
   const estimate = date >= '2026-12-11' ? 'GPT-6.3 Astra'
     : date >= '2026-11-17' ? 'GPT-6.2 Sol' : 'GPT-6.1 Sol';

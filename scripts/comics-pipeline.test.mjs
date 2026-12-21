@@ -5,14 +5,15 @@ import path from 'node:path';
 import os from 'node:os';
 import {createHash} from 'node:crypto';
 import {parseCatalogues,catalogIndex} from './comics/catalog-index.mjs';
-import {registration,validateManifest,runDirectory} from './comics/pipeline.mjs';
+import {fromHtml} from 'hast-util-from-html';
+import {registration,validateManifest,runDirectory,checkComicCredits} from './comics/pipeline.mjs';
 import {parseArgs} from './comics/run.mjs';
 import {withLock,writeJSON,hash,readJSON,directoryHash,command} from './comics/common.mjs';
 import {publish,verifyPublic,assertRegistryScope,repository} from './comics/release.mjs';
 
 const source='a'.repeat(40),manuscript={title:'Paper',path:'preprints/Paper/paper.pdf'};
 const index={sourceCommit:source,catalogs:[{id:'071',title:{en:'Circle domains'},manuscripts:[manuscript]}]};
-const manifest={version:1,sourceCommit:source,catalogs:[{catalogId:'071',edition:'v1',title:{ja:'円領域',en:'Circle domains'},scope:'Provided image scope',targetSourcePaths:[manuscript.path],pages:[{input:{file:'/provided/Catalog_071.png'},sha256:'b'.repeat(64),width:2,height:3}]}]};
+const manifest={version:1,sourceCommit:source,catalogs:[{catalogId:'071',edition:'v1',title:{ja:'円領域',en:'Circle domains'},scope:'Provided image scope',targetSourcePaths:[manuscript.path],pages:[{reading:{audience:'graduate',fileDate:'2026-10-25'},input:{file:'/provided/Catalog_071.png'},sha256:'b'.repeat(64),width:2,height:3}]}]};
 const images=[{catalogId:'071',page:1,images:[{path:'assets/comics/catalog-071/original/Catalog_071.png',sha256:'b'.repeat(64)},{path:'public/images/comics/catalog-071/v1/page-001.png',dimensions:[2,3]},{path:'public/images/comics/catalog-071/v1/page-001.webp',dimensions:[2,3]}]}];
 async function temporary(t){const root=await mkdtemp(path.join(os.tmpdir(),'comic-pipeline-'));t.after(()=>rm(root,{recursive:true,force:true}));return root;}
 
@@ -133,4 +134,23 @@ test('family anchors delimit December manuscript lists',()=>{
 \resultentry{382}{Arithmetic}`;
  const raw='**244. Logic**\n&emsp;[Logic](preprints/logic/paper.pdf)\n<a name="family-382"></a>**382. Arithmetic**\n&emsp;[Arithmetic](preprints/arithmetic/paper.pdf)\n';
  assert.deepEqual(parseCatalogues(tex,raw).map(c=>c.manuscripts.map(p=>p.title)),[['Logic'],['Arithmetic']]);
+});
+
+test('new comics require valid per-image dates, audience and a usable model or estimate',()=>{
+ for(const reading of [undefined,{}, {audience:'general'}, {audience:'graduate',createdOn:'2026-02-30'},
+   {audience:'invalid',fileDate:'2026-10-25'}, {audience:'general',createdOn:'2026-11-12',model:' '}]) {
+  const input=structuredClone(manifest);
+  input.catalogs[0].pages[0].reading=reading;
+  assert.throws(()=>registration([],{sourceCommit:source,catalogs:[]},input,index,images),/071 \/ page 1 reading/);
+ }
+});
+
+test('credit checks detect missing or incorrect details in the generated caption',()=>{
+ const pages=[{png:'sample.png',reading:{audience:'general',fileDate:'2026-12-17'}}];
+ const html='<figure class="comic-page" data-audience="general"><figcaption><span class="comic-credit"><time datetime="2026-12-17">制作日（推定） 2026年12月17日</time><span>GPT-6.3 Astra（推定）</span></span></figcaption></figure>';
+ const inspect=source=>checkComicCredits(fromHtml(source),pages,'ja');
+ inspect(html);
+ for(const token of ['comic-credit','2026-12-17','制作日（推定）','GPT-6.3 Astra','general']){
+  assert.throws(()=>inspect(html.replace(token,'')),/incorrect comic credit/);
+ }
 });

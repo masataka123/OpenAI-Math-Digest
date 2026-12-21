@@ -65,4 +65,10 @@ const description=english
    <slot name="about"/>
   </div>
  </section>
+ <section id="comic-credits" class="comic-about" aria-labelledby="comic-credits-heading">
+  <h2 id="comic-credits-heading">{english?'When the comics were made':<>漫画の制作日と<span class="credit-subject">使用モデルについて</span></>}</h2>
+  <div class="comic-about-body">
+   <slot name="credits"/>
+  </div>
+ </section>
 </ComicsLayout>
