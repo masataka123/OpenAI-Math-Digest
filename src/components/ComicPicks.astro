@@ -1,0 +1,141 @@
+---
+import {comicsForBuild,englishComicsForBuild} from '../data/comics.mjs';
+import {comicPools} from '../data/comic-reading.mjs';
+const {lang, current=''}=Astro.props;
+const en=lang==='en';
+const base=import.meta.env.BASE_URL;
+const home=base+'comics/'+(en?'en/':'');
+const pools=comicPools(en?englishComicsForBuild:comicsForBuild);
+const guides=[
+ {id:'riefe',kind:'general',name:en?'Riefe':'リーフェ',
+  invite:en?'What math will we discover today?':['今日はどんな数学に','出会えるかな？'],
+  action:en?(current?'Another general comic':'Pick a general comic'):(current?'一般向けをもう一冊':'一般向けをおまかせで読む')},
+ {id:'klaus',kind:'graduate',name:en?'Klaus':'クラウス',
+  invite:en?'Ready for a deeper dive?':['少し難しい数学に','挑戦してみませんか？'],
+  action:en?(current?'Another graduate comic':'Pick a graduate‑level comic'):(current?'院生向けをもう一冊':'院生向けをおまかせで読む')}
+];
+---
+<section class:list={['shelf',{'again':current}]} aria-labelledby="picks-heading" data-current={current} data-home={home}>
+ <div class="shelf-title">
+  <h2 id="picks-heading">
+   <svg width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14 7Q8 3 2 4v15q7-1 12 3 5-4 12-3V4q-6-1-12 3v15"/><path d="m18 5 0 7 2-1 2 1V4"/></svg>
+   {current?(en?'One more comic?':'もう一冊、読んでいく？'):(en?'Folio Library picks':'フォリオ図書館のおまかせ選書')}
+  </h2>
+  {!current&&<a href={base+lang+'/folio/'}>{en?'Folio World Guide':'フォリオの世界へ'} →</a>}
+ </div>
+ <div class="selections">
+  {guides.map(g=>pools[g.kind].some(([id])=>id!==current)&&
+   <a class={'selection '+g.kind} href={home+'#fields'} data-kind={g.kind} data-pool={JSON.stringify(pools[g.kind])}>
+    <img width="200" height="200" src={base+'images/comics/guides/'+g.id+'.webp'} alt="" loading={current?'lazy':'eager'}/>
+    <span class="words">
+     {!current&&<><span class="speaker">{g.name}</span><span class="invite">{Array.isArray(g.invite)?g.invite.map(phrase=><span class="phrase">{phrase}</span>):g.invite}</span></>}
+     <span class="pick-action">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-2 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></svg>
+      {!en&&!current?<span><span class="phrase">{g.action.slice(0,5)}</span><wbr/><span class="phrase">{g.action.slice(5)}</span></span>:g.action}
+     </span>
+    </span>
+   </a>)}
+ </div>
+</section>
+<script>
+ import {pickComic} from '../data/comic-reading.mjs';
+ type Entry = [string, number];
+ const shelf = document.querySelector<HTMLElement>('.shelf')!;
+ const {current='',home} = shelf.dataset;
+ for (const link of shelf.querySelectorAll<HTMLAnchorElement>('[data-pool]')) {
+   const pool:Entry[] = JSON.parse(link.dataset.pool!);
+   const key = 'folio-picks-v1/'+document.documentElement.lang+'/'+link.dataset.kind;
+   const ids = new Set(pool.map(([id])=>id));
+   let fallback:string[] = [];
+   function history():string[] {
+     try {
+       const stored = JSON.parse(localStorage.getItem(key) || '[]');
+       if(Array.isArray(stored)) return stored.filter(id=>ids.has(id));
+     } catch {}
+     return fallback;
+   }
+   function remember(id:string) {
+     const seen = history();
+     if(seen.at(-1)===id) return;
+     fallback = [...(new Set(seen).size>=ids.size?[]:seen.filter(item=>item!==id)), id];
+     try { localStorage.setItem(key,JSON.stringify(fallback)); } catch {}
+   }
+   // Ordinary visits count only once a page of this difficulty is visible.
+   if (current && 'IntersectionObserver' in window) {
+     const observer=new IntersectionObserver(entries=>{
+       if(entries.some(e=>e.isIntersecting)) {remember(current); observer.disconnect();}
+     });
+     document.querySelectorAll('.comic-page[data-audience="'+link.dataset.kind+'"]').forEach(el=>observer.observe(el));
+   }
+   function choose() {
+     const [id,page]=pickComic(pool,history(),current);
+     link.href=home+'catalog/'+id+'/#comic-page-'+page;
+     return id;
+   }
+   // A real destination also supports opening a pick in another tab.
+   let selected = choose();
+   window.addEventListener('pageshow',event=>{if(event.persisted) selected=choose();});
+   link.addEventListener('click',()=>{
+     if(history().includes(selected)) selected=choose();
+     remember(selected);
+   });
+ }
+</script>
+
+<style>
+ .shelf{border-top:1px solid var(--line);padding-top:20px;grid-column:1/-1;margin:0}
+ .shelf-title{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-bottom:16px}
+ .shelf-title h2{display:flex;align-items:center;gap:10px;line-height:1.5;font-size:clamp(1.14rem,2.2vw,1.65rem);margin:0;letter-spacing:.01em}
+ .shelf-title a{font-size:.9rem}
+ .shelf-title svg{color:#9b6c2c;flex:none}
+ .selections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+ .selection{--deep:#154f42;--wash:#d1e8d7;--edge:#9bbbae;display:flex;align-items:center;justify-content:space-evenly;position:relative;isolation:isolate;color:var(--deep);background:linear-gradient(117deg,var(--wash),#fffdf4 76%);border:1px solid var(--edge);border-radius:14px;min-width:0;padding:18px 4% 18px 1%;text-decoration:none;box-shadow:0 3px 0 #203b3010}
+ .selection::before{content:"";position:absolute;inset:6px;z-index:-1;border:1px solid #b4904e70;border-radius:9px;pointer-events:none}
+ .selection.graduate{--deep:#193653;--edge:#9aaabb;--wash:#d7e2ef;flex-direction:row-reverse;background:linear-gradient(243deg,var(--wash),#fffdf4 76%);padding:18px 1% 18px 4%}
+ .selection img{display:block;flex:0 0 38%;width:38%;height:auto;object-fit:contain;max-width:202px;min-width:0;filter:drop-shadow(0 5px 4px #3d290e1a)}
+ .words{display:flex;align-items:flex-start;flex-direction:column;gap:8px;min-width:0;max-width:62%}
+ .speaker{display:flex;gap:10px;align-items:center;font-weight:bold;font-size:.92rem;letter-spacing:.08em}
+ .speaker::after{content:"";width:46px;height:1px;background:#ba9048}
+ .invite{font-weight:600;font-size:clamp(1rem,1.6vw,1.32rem);line-height:1.55;text-wrap:balance;min-height:3.1em}
+ .pick-action{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:44px;padding:10px 16px;border-radius:7px;color:#fff;background:var(--deep);font:600 clamp(.875rem,1.3vw,1rem)/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;text-wrap:balance;text-align:center}
+ .phrase{display:inline-block;max-width:100%}
+ .pick-action svg{flex:none;color:#f9d99d}
+ .selection:is(:hover,:focus-visible){border-color:var(--deep);box-shadow:0 4px 12px #18232d18}
+ .selection:is(:hover,:focus-visible) .pick-action{filter:brightness(1.2)}
+ .again{margin:0;padding:26px 0}
+ .again .selection{padding:8px 14px;gap:6px;justify-content:center}
+ .again .selection img{max-width:86px}
+ .again .words{max-width:none}
+ .again .shelf-title h2{font-size:1.28rem}
+ @media(prefers-reduced-motion:no-preference){
+  .selection img{transition:transform .22s ease-out}
+  .selection:is(:hover,:focus-visible) img{transform:translateY(-4px) rotate(-4deg)}
+  .graduate:is(:hover,:focus-visible) img{transform:translateY(-4px) rotate(4deg)}
+ }
+ @media(max-width:950px){
+  .selections{gap:14px}
+  .pick-action{padding:9px;gap:6px}
+ }
+ @media(max-width:800px){
+  .selections{grid-template-columns:1fr}
+  .selection img{max-width:148px}
+  .words{width:62%;gap:5px}
+  .invite{min-height:0;font-size:1.05rem}
+  .again .words{width:auto}
+  .again .selection img{max-width:68px}
+  .shelf-title{margin-bottom:12px}
+  .shelf{margin:4px 0 8px;padding-top:12px}
+  .again{margin:0}
+ }
+ @media(max-width:480px){
+  .shelf-title h2{font-size:clamp(1rem,4.7vw,1.18rem);gap:6px;letter-spacing:0}
+  .shelf-title svg{width:21px}
+  .selection .invite{font-size:clamp(.82rem,4.05vw,.94rem)}
+  .selection .speaker{font-size:.78rem}
+  .pick-action{font-size:.84rem;gap:5px;padding:8px}
+  .selection img{max-width:36%}
+  .pick-action svg{width:16px}
+  .again .selection img{max-width:58px}
+ }
+ @media print{.shelf{display:none}}
+</style>

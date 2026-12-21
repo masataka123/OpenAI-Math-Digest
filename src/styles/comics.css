@@ -60,7 +60,7 @@
 .comics-home-hero .hero{min-width:0}
 .comics-home-hero .hero h1{font-size:clamp(2.5rem,5.4vw,4.75rem)}
 .comics-home-hero .hero h1 em{display:inline-block}
-.comics-home-hero .reading-guide{min-width:0}
+
 .comics-site .field-card h3 a,.comic-catalog-intro h3 a{display:block}
 .comic-field-intro{padding-bottom:32px}
 .comic-catalog-row{grid-template-columns:84px minmax(0,1fr)}
@@ -116,3 +116,33 @@
  .comics-site .comic-page,.comics-site .comic-section{scroll-margin-top:12px}
 }
 @media print{.comic-viewer,.comic-image-tools,.comic-contents,.comics-mobile-menu{display:none!important}}
+
+/* Folio Library */
+.home-hero.comics-home-hero{grid-template-columns:1.12fr 1fr;gap:28px clamp(24px,5vw,74px);padding:8px 0 44px}
+.comics-home-hero .hero{padding:0}
+.comics-home-hero .hero h1{margin:12px 0 0;line-height:1.2}
+.comics-nav .lede{margin:0 0 16px;line-height:1.85}
+.comics-nav .creator-credit{margin:14px 0 0}
+.comics-nav .button{margin:3px 5px 3px 0}
+.comic-information{min-width:0}
+.comic-credit{display:flex;flex-wrap:wrap;gap:0 14px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.comic-credit>*{display:inline-block}
+.comic-credit>span::before{content:"";border-left:1px solid var(--line);margin-right:14px}
+.comic-level{margin-left:12px;color:#23624d}
+.comic-page[data-audience="graduate"] .comic-level{color:#27456b}
+@media(max-width:800px){
+ .home-hero.comics-home-hero{grid-template-columns:1fr;gap:14px;padding-bottom:24px}
+ .comics-nav{order:3}
+ .comics-nav .lede{margin-bottom:10px}
+ .comics-nav .creator-credit{margin-top:6px}
+ .comics-nav .button{font-size:.875rem;padding:10px 12px}
+}
+@media(max-width:480px){
+ .comic-credit{flex-direction:column}
+ .comic-credit>span::before{content:none}
+ .comics-nav .lede{font-size:.92rem}
+ .comics-home-hero .hero h1{font-size:clamp(1.85rem,9.1vw,2.7rem)}
+}
+
+@media(prefers-reduced-motion:reduce){html.comics-document{scroll-behavior:auto}}
+html.comics-document:has(.comic-page:target){scroll-behavior:auto}

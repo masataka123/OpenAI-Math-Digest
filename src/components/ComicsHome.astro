@@ -2,7 +2,7 @@
 import CatalogSource from './CatalogSource.astro';
 import ComicsLayout from '../layouts/ComicsLayout.astro';
 import CharacterIntro from './CharacterIntro.astro';
-import GuidePortrait from './GuidePortrait.astro';
+import ComicPicks from './ComicPicks.astro';
 import {comicFields, comicsForBuild, englishComicFields, englishComicsForBuild} from '../data/comics.mjs';
 import {officialOverview} from '../data/site.mjs';
 
@@ -24,15 +24,14 @@ const description=english
   <div class="hero">
    <p class="eyebrow">OPENAI MATH DIGEST · {english?'ENGLISH COMICS':'COMICS'}</p>
    <h1>{english?<>Read the Math Catalog<br/><em>in comics.</em></>:<>漫画で読む、<br/><em>数学のカタログ。</em></>}</h1>
+  </div>
+  <div class="comics-nav">
    <p class="lede">{english?'Browse comics by field and catalog number. Each comic links to the original paper and any related articles.':'分野とカタログ番号から、漫画を探せます。各漫画ページから、関連する通常記事や原論文にも進めます。'}</p>
    <a class="button primary" href="#fields">{english?'Browse comics by field':'分野から漫画を探す'} <span aria-hidden="true">↓</span></a>
    {!english&&englishComicsForBuild.length>0&&<a class="button" href={`${base}comics/en/`} lang="en" hreflang="en">English Comics <span aria-hidden="true">→</span></a>}
    <p class="creator-credit">{english?'Created by ':'制作者：'}<a href={english?'https://masataka123.github.io/blog3_e/':'https://masataka123.github.io/blog3/'} rel="author">{english?'Masataka Iwai':'岩井 雅崇'}</a><span class="creator-affiliation">{english?' · The University of Osaka':'（大阪大学）'}</span></p>
   </div>
-  <aside class="reading-guide guide-home" aria-label={english?'Comics reading guide':'漫画版の案内役'}>
-   <GuidePortrait lang={lang}/>
-   <div class="guide-speech"><p class="eyebrow">{english?'From comics to papers':'漫画から、原典へ。'}</p><p>{english?'Choose a field to see the available comics. Tap or click a comic page to zoom in.':'分野を選ぶと、掲載中の漫画を探せます。各カタログの漫画はタップすると拡大して読めます。'}</p></div>
-  </aside>
+  <ComicPicks lang={lang}/>
  </div>
  <section id="fields" aria-labelledby="comic-fields-heading">
   <div class="section-head">

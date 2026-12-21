@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Inventory PNG-named attachments/ZIPs and prepare selected PNG or JPEG images."""
 import argparse
+from datetime import date, datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib.util
@@ -66,11 +67,25 @@ def inventory(inputs, renumber=False, lang='ja'):
             raise ValueError(f'Duplicate/invalid catalogue page: {name}')
         seen.add((number, page))
         data = read_source(source)
+        # Treat file dates as estimates only. ZIP member times are local wall times.
+        jst = timezone(timedelta(hours=9))
+        if source.get('member'):
+            with zipfile.ZipFile(source['file']) as archive:
+                stamp = archive.getinfo(source['member']).date_time
+            try:
+                file_date = date(*stamp[:3])
+            except ValueError:
+                file_date = date.min
+        else:
+            file_date = datetime.fromtimestamp(Path(source['file']).stat().st_mtime, jst).date()
+        if not date(2026, 9, 29) <= file_date <= datetime.now(jst).date():
+            file_date = None
         with Image.open(io.BytesIO(data)) as image:
             if image.format not in ('PNG', 'JPEG'):
                 raise ValueError(f'Not a PNG or JPEG: {name}')
             image.load()
             rows.append({'catalogId': number, 'page': page, 'input': source,
+                         **({'fileDate': file_date.isoformat()} if file_date else {}),
                          'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data),
                          'width': image.width, 'height': image.height,
                          'mode': image.mode, 'sourceFormat': image.format, 'gamma': image.info.get('gamma')})

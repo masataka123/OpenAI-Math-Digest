@@ -1,4 +1,6 @@
 ---
+import ComicPicks from './ComicPicks.astro';
+import {comicCredit} from '../data/comic-reading.mjs';
 import ComicSupplement from './ComicSupplement.astro';
 import CatalogSource from './CatalogSource.astro';
 const {comic,lang='ja',alternateUrl}=Astro.props;
@@ -9,6 +11,7 @@ const home=`${base}comics/${english?'en/':''}`;
 const fieldUrl=field&&`${home}fields/${field.id}/`;
 const catalogLabel=english?`Catalog ${comic.catalogId}`:`カタログ${comic.catalogId}`;
 const heading=english?comic.title.en:comic.title.ja;
+const credits=comic.pages.map(page=>comicCredit(page.reading,lang));
 const imageCount=english?`${comic.pages.length} ${comic.pages.length===1?'page':'pages'}`:`${comic.pages.length}枚`;
 ---
 <div class="comic-heading">
@@ -30,9 +33,12 @@ const imageCount=english?`${comic.pages.length} ${comic.pages.length===1?'page':
 </div>
 
 <section id="comic" class="comic-reader" aria-label={english?`${catalogLabel} comic`:`${catalogLabel}の漫画`}>
- {comic.pages.map((page,index)=><figure class="comic-page" id={`comic-page-${index+1}`}>
+ {comic.pages.map((page,index)=><figure class="comic-page" data-audience={page.reading.audience} id={`comic-page-${index+1}`}>
   <figcaption class="comic-image-tools">
-   <span class="comic-page-number">{page.label?(english?`Page ${index+1}: ${page.label}`:`${index+1}枚目：${page.label}`):comic.pages.length>1?`${index+1} / ${comic.pages.length}`:english?'Comic':'漫画'}<span class="comic-reading-hint">{english?'Select the image to zoom':'タップして拡大できます'}</span></span>
+   <div class="comic-information">
+    <span class="comic-page-number">{page.label?(english?`Page ${index+1}: ${page.label}`:`${index+1}枚目：${page.label}`):comic.pages.length>1?`${index+1} / ${comic.pages.length}`:english?'Comic':'漫画'}{(!page.label||/作り直し|これまで|導入版|詳細版/.test(page.label))&&<span class="comic-level">{page.reading.audience==='general'?(english?'General audience':'一般向け'):(english?'Graduate level':'院生向け')}</span>}<span class="comic-reading-hint">{english?'Select the image to zoom':'タップして拡大できます'}</span></span>
+    <span class="comic-credit"><time datetime={credits[index].date}>{credits[index].dateText}</time><span>{credits[index].modelText}</span></span>
+   </div>
    <span class="comic-tool-links"><a href={`${base}${page.png}`} data-comic-trigger>{english?'Zoom in ↗':'拡大して読む ↗'}</a><a href={`${base}${page.png}`} target="_blank" rel="noopener noreferrer">{english?'Open image ↗':'画像を直接開く ↗'}</a></span>
   </figcaption>
   <a class="comic-image-link" href={`${base}${page.png}`} data-comic-trigger aria-label={english?`Zoom in on comic page ${index+1}`:`漫画${index+1}枚目を拡大して読む`}>
@@ -51,6 +57,7 @@ const imageCount=english?`${comic.pages.length} ${comic.pages.length===1?'page':
    ?<ComicSupplement supplement={comic.supplement} />
    :<p class="comic-pending">岩井による補足文は、まだ提供されていません。</p>}
  </section>}
+ <ComicPicks lang={lang} current={comic.catalogId}/>
  <section id="related" class="comic-section">
   <h2>{english?'Related articles and sources':'関連する通常記事・原典'}</h2>
   {comic.normalCatalog&&<div class="comic-related-catalog"><h3>{english?`${catalogLabel} reading guide`:`${catalogLabel}の通常版`}</h3><p>{heading}</p><div class="comic-related-links"><a href={`${base}ja/catalog/${comic.catalogId}/`} lang="ja">日本語の通常版 →</a><a href={`${base}en/catalog/${comic.catalogId}/`}>English edition →</a></div></div>}

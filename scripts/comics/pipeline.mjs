@@ -46,7 +46,7 @@ export async function plan(root,{run,inputs=[],catalogs=[],edition,prepend=false
  if(catalogs.length){if(inputs.length)throw Error('Use inputs or existing catalogue numbers, not both.');for(const n of catalogs){const e=entries.find(e=>e.catalogId===n);if(!e)throw Error('No registered comic: '+n);for(const [i,p] of e.pages.entries()){
    // Existing IMAGE_BUILD records preserve the source for every selected page.
    const first=i===0?e.original:e.originalPages?.[i];if(!first)throw Error('Missing original-page record for '+n+'/'+(i+1));
-   inventory.push({catalogId:n,page:i+1,input:{file:path.join(root,first.path)},sha256:first.sha256,width:p.width,height:p.height});
+   inventory.push({catalogId:n,page:i+1,label:p.label,reading:p.reading,input:{file:path.join(root,first.path)},sha256:first.sha256,width:p.width,height:p.height});
   }}}
  if(!inventory.length)throw Error('Supply --input PNG/DIRECTORY/ZIP or --catalogs NNN,NNN');
  const normal=await import(pathToFileURL(path.join(root,'src/data/site.mjs')).href);
@@ -57,13 +57,16 @@ export async function plan(root,{run,inputs=[],catalogs=[],edition,prepend=false
   if(lang==='en'&&(!old||!known))throw Error('Register the existing bibliography and Japanese comic first: '+n);
   const current=lang==='en'?old.english:old;
   const incoming=inventory.filter(e=>e.catalogId===n).sort((a,b)=>a.page-b.page);
-  const pages=incoming.map(({input,sha256,width,height,label})=>({input,sha256,width,height,
-   ...(label?{label}:{})}));
+  const pages=incoming.map(({input,sha256,width,height,label,reading,fileDate})=>({
+   input,sha256,width,height,...(label?{label}:{}),
+   reading:reading??{audience:/^(一般向け|General audience)/.test(label??'')?'general':'graduate',
+    ...(fileDate?{fileDate}:{registeredOn:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'})})}
+  }));
   manifest.catalogs.push({catalogId:n,edition:edition??(current?.pages[0]?.png.match(/\/(v\d+)\//)?.[1]??'v1'),title:known?.title??{ja:normalCat?.title.ja??null,en:cat.titleNeedsReview?null:cat.title.en},scope:current?.scope??null,targetSourcePaths:old?.targetSourcePaths??(cat.manuscripts.length===1?[cat.manuscripts[0].path]:[]),pages});
   if(prepend){
    const entry=manifest.catalogs.at(-1);if(!old||old.pages.length!==1||entry.pages.length!==1)throw Error('--prepend currently requires one supplied image and one existing image per comic');
    entry.edition=edition??`v${Number(old.pages[0].png.match(/\/v(\d+)\//)?.[1]??1)+1}`;
-   entry.pages[0].label='作り直し版';entry.pages.push({input:{file:path.join(root,old.original.path)},sha256:old.original.sha256,width:old.pages[0].width,height:old.pages[0].height,label:'これまでの掲載版',reuse:structuredClone(old.pages[0])});
+   entry.pages[0].label='作り直し版';entry.pages[0].reading.audience='general';entry.pages.push({input:{file:path.join(root,old.original.path)},sha256:old.original.sha256,width:old.pages[0].width,height:old.pages[0].height,label:'これまでの掲載版',reuse:structuredClone(old.pages[0])});
   }
  }
  await writeJSON(path.join(directory,'manifest.json'),manifest);await writeJSON(path.join(directory,'runtime.json'),env);
@@ -83,7 +86,13 @@ export function registration(oldEntries,oldMetadata,manifest,index,images){
   const pages=entry.pages.map((p,i)=>{const row=images.find(r=>r.catalogId===entry.catalogId&&r.page===i+1);if(!row)throw Error('Missing image result');const png=row.images.find(a=>a.path.endsWith('.png')&&a.path.startsWith('public/')),webp=row.images.find(a=>a.path.endsWith('.webp'));if(!png||png.dimensions[0]!==p.width||png.dimensions[1]!==p.height)throw Error('Input image dimensions changed');
    if(p.reuse&&!current?.pages.some(old=>old.png===p.reuse.png&&old.webp===p.reuse.webp))throw Error('Reused image is not a registered page');
    const alt=english?`${p.label?p.label+' edition of ':''}Catalog ${entry.catalogId}: ${entry.title.en}, an English comic.`:`カタログ${entry.catalogId}「${entry.title.ja}」を紹介する日本語の漫画`;
-   return {id:`page-${String(i+1).padStart(3,'0')}`,width:p.width,height:p.height,...(webp?{webp:webp.path.slice(7)}:{}),png:png.path.slice(7),...(p.label?{label:p.label}:{}),alt:p.reuse?.alt??current?.pages[i]?.alt??alt};});
+   // A changed label or a re-import must not redate a retained original.
+   const before=current?.pages.find(old=>old.png===png.path.slice(7));
+   const reading=before?.reading??p.reading??{
+    audience:/^(一般向け|General audience|導入版|作り直し版)/.test(p.label??'')?'general':'graduate',
+    registeredOn:new Date(manifest.createdAt??Date.now()).toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'})
+   };
+   return {id:`page-${String(i+1).padStart(3,'0')}`,width:p.width,height:p.height,...(webp?{webp:webp.path.slice(7)}:{}),png:png.path.slice(7),...(p.label?{label:p.label}:{}),alt:p.reuse?.alt??current?.pages[i]?.alt??alt,reading};});
   const originals=images.filter(r=>r.catalogId===entry.catalogId).sort((a,b)=>a.page-b.page).map(r=>({path:r.images[0].path,sha256:r.images[0].sha256}));
   if(english){
    const previousOriginals=current?.originalPages??(current?[current.original]:[]);
