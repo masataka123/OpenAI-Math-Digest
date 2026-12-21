@@ -1,4 +1,5 @@
 ---
+import ComicSupplement from './ComicSupplement.astro';
 import CatalogSource from './CatalogSource.astro';
 const {comic,lang='ja',alternateUrl}=Astro.props;
 const base=import.meta.env.BASE_URL;
@@ -47,7 +48,7 @@ const imageCount=english?`${comic.pages.length} ${comic.pages.length===1?'page':
  {!english&&<section id="iwai-notes" class="comic-section">
   <div class="section-head"><h2>岩井の補足</h2>{comic.supplement.status!=='approved'&&<span class="badge">準備中</span>}</div>
   {comic.supplement.status==='approved'&&comic.supplement.text
-   ?<div class="comic-author-note">{comic.supplement.text.split('\n\n').map(paragraph=><p>{paragraph}</p>)}</div>
+   ?<ComicSupplement supplement={comic.supplement} />
    :<p class="comic-pending">岩井による補足文は、まだ提供されていません。</p>}
  </section>}
  <section id="related" class="comic-section">

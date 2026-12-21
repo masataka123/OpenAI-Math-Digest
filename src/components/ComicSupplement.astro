@@ -1,0 +1,54 @@
+---
+const {supplement} = Astro.props;
+const {text, links = [], reply} = supplement;
+const base = import.meta.env.BASE_URL;
+const spans = links.map(({label, href}) => {
+  const start = text.indexOf(label);
+  if (!label || start < 0 || text.lastIndexOf(label) !== start || label.includes('\n')) {
+    throw Error('The supplement link must identify one passage: ' + label);
+  }
+  const internal = /^comics\/catalog\/\d{3}\/$/.test(href);
+  if (!internal && !/^https:\/\//.test(href)) throw Error('Invalid supplement URL');
+  return {start, label, href: internal ? base + href : href, external: !internal};
+}).sort((a, b) => a.start - b.start);
+
+let offset = 0;
+const paragraphs = text.split('\n\n').map(paragraph => {
+  const parts = [];
+  let pos = 0;
+  for (const link of spans) {
+    const index = link.start - offset;
+    if (index < 0 || index >= paragraph.length) continue;
+    if (index < pos) throw Error('Overlapping supplement links');
+    parts.push(paragraph.slice(pos, index), link);
+    pos = index + link.label.length;
+  }
+  parts.push(paragraph.slice(pos));
+  offset += paragraph.length + 2;
+  return parts;
+});
+---
+<div class="comic-author-note">
+  {paragraphs.map(parts => <p>{parts.map(part => typeof part === 'string' ? part :
+    <a href={part.href} target={part.external ? '_blank' : undefined} rel={part.external ? 'noopener noreferrer' : undefined}>{part.label}</a>
+  )}</p>)}
+</div>
+{reply && <aside class="comic-reply" aria-labelledby="comic-reply-heading">
+  <h3 id="comic-reply-heading">相棒のAIの返答</h3>
+  <p>{reply.intro}</p>
+  <blockquote>{reply.quote.map(line => <p>{line}</p>)}</blockquote>
+  {reply.closing.map(line => <p>{line}</p>)}
+</aside>}
+<style>
+  .comic-author-note a { text-decoration:underline; text-underline-offset:.2em; }
+  .comic-reply {
+    margin-top:1.5rem;
+    padding:clamp(16px,3vw,28px);
+    border-left:4px solid var(--link);
+    background:#edf0e8;
+    overflow-wrap:anywhere;
+  }
+  .comic-reply h3 { color:var(--link); font-size:1.07rem; }
+  .comic-reply p { margin:.8em 0 0; line-height:1.9; }
+  .comic-reply blockquote { margin:1.1em 0; padding-left:1em; border-left:2px solid #aabca0; }
+</style>
