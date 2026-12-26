@@ -12,16 +12,25 @@ export async function http(url,options={}){
  if(!result.ok)throw Error(`HTTP ${result.status}: ${url}`);return result;
 }
 async function pool(items,work,limit=4){let next=0;const results=[];await Promise.all(Array.from({length:Math.min(limit,items.length)},async()=>{while(next<items.length){const i=next++;results[i]=await work(items[i]);}}));return results;}
-export async function verifyPublic(root,{run,base='https://masataka123.github.io/OpenAI-Math-Digest/',fetcher=http}){
+export async function verifyPublic(root,{run,base='https://masataka123.github.io/OpenAI-Math-Digest/',fetcher=http,retry}){
  const directory=runDirectory(root,run),report=await readJSON(path.join(directory,'report.json'));if(!report.htmlHashes)throw Error('Prepare this run first');
  const dist=inside(root,report.dist),tasks=Object.entries(report.htmlHashes).map(([route,sha256])=>({kind:'html',route,sha256}));
  const seen=new Set();for(const target of report.routes.filter(r=>r.kind==='catalog'))for(const page of target.pages){
   for(const file of [page.png,page.webp].filter(Boolean)){if(seen.has(file))continue;seen.add(file);const data=await readFile(inside(dist,file));tasks.push({kind:file===page.png&&page.webp?'png-head':'image',route:file,sha256:hash(data),bytes:data.length});}
  }
- const started=performance.now();const results=await pool(tasks,async task=>{try{const response=await fetcher(new URL(task.route,base).href,{method:task.kind==='png-head'?'HEAD':'GET'});
+ const started=performance.now();const check=async task=>{try{const response=await fetcher(new URL(task.route,base).href,{method:task.kind==='png-head'?'HEAD':'GET'});
   if(task.kind==='png-head'){if(Number(response.headers.get('content-length'))!==task.bytes)throw Error('PNG size differs');}
   else if(hash(Buffer.from(await response.arrayBuffer()))!==task.sha256)throw Error('Published content differs');return {...task,ok:true};
- }catch(error){return {...task,ok:false,error:error.message};}});
+ }catch(error){return {...task,ok:false,error:error.message};}};
+ const results=await pool(tasks,check);
+ // Pages can expose a mix of versions during propagation. Only retry
+ // failed URLs in this invocation, never accept a mismatch as success.
+ if(retry)for(const delay of [3000,8000]){
+  const failed=tasks.map((_,i)=>i).filter(i=>!results[i].ok);
+  if(!failed.length)break;
+  await retry(delay);
+  await pool(failed,async i=>{results[i]=await check(tasks[i]);});
+ }
  const proof={base,recordedAt:new Date().toISOString(),siteFingerprint:report.siteFingerprint,manifestHash:report.manifestHash,durationMs:Math.round(performance.now()-started),checks:results.length,passed:results.filter(r=>r.ok).length,results};await writeJSON(path.join(directory,'public-checks.json'),proof);
  if(proof.passed!==proof.checks)throw Error('Public verification failed; inspect public-checks.json.');return proof;
 }
@@ -78,16 +87,16 @@ export async function publish(root,{run,authorized=false,dryRun=false,waitMs=900
   }
   if(!report.release.pushed){await gitCommand(['-c','http.version=HTTP/1.1','-c','http.postBuffer=524288000','push','origin','main']);report.release.pushed=true;await saveReport(directory,report);}
   const deadline=Date.now()+waitMs;let delay=15000,last='';
-  while(Date.now()<deadline){
+  while(report.release.workflow?.conclusion!=='success'&&Date.now()<deadline){
    const response=await fetcher(`https://api.github.com/repos/${repo}/actions/runs?head_sha=${report.release.commit}&per_page=5`);const data=await response.json();const runs=(data.workflow_runs??[]).filter(r=>r.head_sha===report.release.commit&&r.event==='push');
-   const current=runs.find(r=>r.name==='Build and deploy OpenAI Math Digest')??runs[0];
+   const current=runs.find(r=>r.name==='Build and deploy OpenAI Math Digest');
    if(current){report.release.workflow={id:current.id,url:current.html_url,status:current.status,conclusion:current.conclusion};await saveReport(directory,report);
     const status=current.status+'/'+current.conclusion;if(status!==last){console.log('GitHub: '+status);last=status;}
     if(current.status==='completed'){if(current.conclusion!=='success')throw Error('GitHub publication failed: '+current.html_url);break;}}
-   await sleep(delay);delay=Math.min(60000,Math.round(delay*1.5));
+   await sleep(delay);delay=Math.min(30000,Math.round(delay*1.5));
   }
   if(report.release.workflow?.conclusion!=='success')throw Error('Publication is still pending; resume publish with this same run.');
-  const proof=await verifyPublic(root,{run,fetcher});report.release.verifiedAt=proof.recordedAt;report.release.checks=proof.checks;report.release.lastInvocationMs=Math.round(performance.now()-invocationClock);report.status='published';report.error=null;report.next='公開確認済み。本人の補足は提供・公開指示を受けて追記。';await saveReport(directory,report);
+  const proof=await verifyPublic(root,{run,fetcher,retry:sleep});report.release.verifiedAt=proof.recordedAt;report.release.checks=proof.checks;report.release.lastInvocationMs=Math.round(performance.now()-invocationClock);report.status='published';report.error=null;report.next='公開確認済み。本人の補足は提供・公開指示を受けて追記。';await saveReport(directory,report);
   await writeJSON(path.join(directory,'deployment.json'),report.release);
   // One small record-only commit; it never triggers a second site deployment.
   await finishRecords();return report;

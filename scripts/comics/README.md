@@ -8,6 +8,14 @@
 npm run comics:plan -- --run batch-name --input /absolute/path/to/images.zip
 ```
 
+通常はZIPをそのまま渡す。サイトの分野一覧と同じコミットの保存済み公式資料を探し、Git blobを照合する。計画には分野名・公式資料のページ・版・対象読者・既存画像の再利用を表示する。公式分類とサイトの所属が一致しなければ止まる。別版を指定する場合は `--source coordination/comics/source/YYYYMMDD` を使う。
+
+### 画像名と差し替え
+
+- `general/Catalog_379.png` と `graduate/Catalog_379.png` は同名でも別の画像として受け付け、一般向けを上、院生向けを下に置く。英語版は両方とも末尾が `_EN.png`。単独でもフォルダーの区分を採用する。
+- 片方だけが届いた場合は、その区分だけ更新し、もう片方は原本・掲載画像・制作情報を引き継ぐ。前後編のどの画像を更新するか特定できない場合は止める。フォルダー指定と連番・版名を同じ番号で混ぜない。
+- 従来の `_2` と無印、`_A` と `_B` の組も引き続き利用できる。制作日とモデル、題名、対象原稿、紹介文、分野は準備前に確認する。新規の紹介文や本人の補足は自動生成しない。
+
 個別PNGは `--input` を複数指定でき、画像フォルダーも受け取る。ファイル名は `Catalog_071.png`。複数枚なら `Catalog_071.png`、`Catalog_071_002.png` の順。ZIPのREADMEやFinder付随物は実行・掲載しない。欠番・重複・不正パスは停止する。
 
 英語版は `comics:plan -- --lang en --run NAME --input /absolute/path/to/images.zip`。既存の題名・原典と紐付け、英語の `scope` を確認する。`Catalog_NNN_2_EN.png` と `Catalog_NNN_EN.png` がそろう場合は、前者を上の「General audience」、後者を下の「Specialist」として取り込む。1枚の場合はその画像を掲載する。元の名前は画像の記録に残し、日本語の画像と補足は保持する。英語版には補足欄を設けない。必要に応じて既存書誌と一致する `--source` を指定する。
@@ -22,11 +30,19 @@ npm run comics:prepare -- --run batch-name
 
 原本保存・同一画素の画像変換・登録・既存内容の保持・テスト・引用・ビルド・リンク・既存PDF検査・表示対象の照合を実行する。PDFは生成しない。`report.json` と `HANDOFF.md` が唯一の機械記録。別の文書へ数値・SHAを転記しない。`lastInvocation` は今回の処理時間、各工程の `durationMs` はその工程を最後に実行した時間。AIの操作間隔・対象範囲の判断・目視は別の時間である。
 
-画像だけの差替えは `plan --edition v2` など明示した新しい版を使う。旧原本・旧掲載画像は保持する。差替えでも本人の補足は保持する。新規登録の補足は `awaiting-author` / 本文null。補足をAIで埋めない。
+差替えはカタログ・言語ごとに掲載中の全ページの最大版を調べ、次の版を自動で割り当てる。明示する場合は `plan --edition v2` 等で既存より新しい版を指定する。原本のSHAが同じページは再圧縮せず、制作日・モデルを維持する。確認記録は新しい先頭原本のSHAと当該runの `EDITORIAL.md`（なければ `HANDOFF.md`）を参照する。旧原本・旧掲載画像は保持する。差替えでも本人の補足は保持する。新規登録の補足は `awaiting-author` / 本文null。補足をAIで埋めない。
 
 作り直し版を既存の1枚より前に追加する場合は `plan --input /absolute/path/images.zip --prepend` を使う。各番号の今回画像1枚を「作り直し版」、既存画像を「これまでの掲載版」として並べる。ファイル名の末尾 `_2` 等は今回の入力内の順序だけに使い、掲載順はこの指定を優先する。新画像は次の版へ保存し、既存の原本・掲載画像は再変換せず、画素照合してそのまま参照する。補足は保持する。3枚以上への追加・数学的な対象範囲の変更はこのモードの対象外。
 
 NodeがPATHにない場合は `runtime.json` / `HANDOFF.md` の実行可能なNodeを使い、例えば `NODE_PATH_TO_BINARY scripts/comics/run.mjs prepare --run batch-name` と実行する。Python/Pillow/cwebpは初回に探して `tmp/comics-runtime.json` へ記録する。環境を変える場合は `COMICS_PYTHON` を明示する。
+
+### 同じ検査を再利用できる条件
+
+新規WebPの圧縮設定は可逆の `-lossless -exact -z 3`。原本と掲載用画像の全RGBA画素を照合する。旧画像は変更しない。テストと引用確認、ビルド後のリンクとPDFの検査はそれぞれ並行する。失敗時はほかの処理が終了してからロックを解放する。
+
+PDF検査は当該runの出力を参照する。通常サイトの `dist` を移動したり、手でリンクを張り替えたりする必要はない。漫画の入稿データを除くソース、通常の日英カタログ・論文HTML全件、PDF本体・台帳、実行環境の照合結果が一致する場合だけ前回の合格記録を使う。初回・判定不能・変更時は全件を再検査する。ローカルの記録は `tmp/comics-cache/pdf-check.json`。GitHub Actionsではmainへのpush時のみ、同じ入力の検査成功を照合する。PRでは毎回全件検査する。記事のビルド、引用・リンク検査は引き続き実施する。
+
+`status --run NAME` の `imageCounts`、`pdfCacheHit`、`lastInvocation` で再利用数と実行時間を確認できる。初回変換と同一画像の再照合、ローカル処理とGitHubへの反映時間は区別する。
 
 ## 画面検査
 
@@ -46,7 +62,7 @@ let result = await reviewTools.runBrowserReview({
 nodeRepl.write(result);
 ```
 
-トップ・対象分野・対象漫画を1280/375/320pxで確認し、画像を含む読込完了を待ってから撮影する。画像読込・寸法・補足本文・一覧順・横はみ出しと、代表画像の全体表示・原寸・拡大・Esc・フォーカス復帰を記録する。共通関数が返した画面を担当者が目視した後、所見を記録する。
+トップ・対象分野・対象漫画を1280/375/320pxで確認し、画像を含む読込完了を待ってから撮影する。画像読込・寸法・補足本文・一覧順・横はみ出しと、代表画像の全体表示・原寸・拡大・Esc・フォーカス復帰を記録する。失敗・中断後は同じ関数を再実行する。サイト、manifest、ビルド結果が一致する場合だけ成功した画面の記録を再利用する。撮影対象は画像のSHAも検査する。拡大操作は毎回行い、複数枚の作品があれば2枚目も確認する。最初から検査する場合は `resume:false` を渡す。共通関数が返した画面を担当者が目視した後、所見を記録する。
 
 ```sh
 npm run comics:review -- --run batch-name --reviewer comics-hq --notes '今回の画面を目視。題名・画像・補足欄の配置を確認。'
@@ -62,7 +78,7 @@ npm run comics:review -- --run batch-name --reviewer comics-hq --notes '今回�
 npm run comics:publish -- --run batch-name --authorized
 ```
 
-対象データ・実際に生成/確認した画像・当該runの記録だけをcommit/pushし、GitHub Actionsを待つ。公開HTML・画像の一致を検査し、記録を保存する。最後の記録用commitはskip ciで二度目の配信を起こさない。その他の変更を一括stageせず、既存の他のstaged変更があれば停止する。現在の入力・出力・画面確認が一致しなければ公開しない。
+対象データ・実際に生成/確認した画像・当該runの記録だけをcommit/pushし、GitHub Actionsを待つ。該当する公開ワークフローの成功を確認し、公開HTML・画像の一致を検査する。配信直後に一致しないURLだけを最大2回再確認し、なお一致しなければ失敗として記録する。最後の記録用commitはskip ciで二度目の配信を起こさない。その他の変更を一括stageせず、既存の他のstaged変更があれば停止する。現在の入力・出力・画面確認が一致しなければ公開しない。
 
 `publish --authorized --dry-run` は送信計画の確認だけで、stage・commit・pushしない。既存版の確認は `verify --run batch-name`。新規画像なしの再確認で既存漫画を再公開しない。
 
@@ -75,7 +91,7 @@ npm run comics:publish -- --run batch-name --authorized
 ## 検査
 
 ```sh
-node --test scripts/comics-pipeline.test.mjs
+node --test scripts/comics*.test.mjs
 python3 -m unittest discover -s scripts/comics -p 'test_*.py'
 ```
 

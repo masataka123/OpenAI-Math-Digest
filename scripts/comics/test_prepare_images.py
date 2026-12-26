@@ -1,5 +1,6 @@
 """Regression checks for color metadata and invisible RGB preservation."""
 import importlib.util
+import json
 from pathlib import Path
 import shutil
 import struct
@@ -78,6 +79,23 @@ class PrepareImagesTest(unittest.TestCase):
         for name, data in old.items():
             self.assertEqual((images.ROOT / name).read_bytes(), data)
         self.assertTrue((images.ROOT / 'public/images/comics/catalog-999/v2/page-002.webp').exists())
+
+    def test_replay_checks_published_pixels_without_encoding(self):
+        if not images.CWEBP:
+            self.skipTest('cwebp is required')
+        Image.new('RGB', (2, 2), (12, 45, 67)).save(self.original)
+        first = images.prepare(self.original)
+        self.assertFalse(first['publishedAssetsReused'])
+        record = images.ROOT / 'coordination/comics/catalog-999/IMAGE_BUILD.json'
+        self.assertEqual(json.loads(record.read_text())['webpArguments'],
+                         ['-lossless', '-exact', '-z', '3', '-mt', '-metadata', 'icc'])
+        with patch.object(images.subprocess, 'run', side_effect=AssertionError('unexpected encoding')):
+            replay = images.prepare(self.original)
+            self.assertTrue(replay['publishedAssetsReused'])
+            self.assertEqual(first['images'], replay['images'])
+            Image.new('RGB', (2, 2), (0, 0, 0)).save(images.ROOT / first['images'][1]['path'])
+            with self.assertRaisesRegex(RuntimeError, 'Pixels differ'):
+                images.prepare(self.original)
 
 
 if __name__ == '__main__':

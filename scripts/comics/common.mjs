@@ -48,13 +48,21 @@ export async function withLock(root,work){
  try{return await work();}finally{await rm(folder,{recursive:true,force:true});}
 }
 
-export async function fingerprint(root,{exclude=()=>false}={}){
+export async function fingerprint(root,{exclude=()=>false,includeFull=false}={}){
  // Content hashes, including untracked author drafts, invalidate every old check.
  const files=[];async function walk(dir){if(!await exists(dir))return;for(const item of await readdir(dir,{withFileTypes:true})){const p=path.join(dir,item.name);if(item.isDirectory()){if(!['node_modules','__pycache__'].includes(item.name))await walk(p);}else if(!item.isSymbolicLink()&&(/\.(?:astro|mjs|js|css|json|md|html|svg|png|webp|jpg|woff2?|pdf)$/.test(item.name)))files.push(p);}}
  for(const folder of ['src','public'])await walk(path.join(root,folder));
  // Article renderers consume Markdown/JSON from drafts; their source is protected too.
  const tracked=await git(root,['ls-files','--cached','--others','--exclude-standard','drafts','scripts','package.json','package-lock.json','astro.config.mjs']);
  for(const file of tracked.split('\n').filter(Boolean))if(/\.(?:md|json|mjs|js|py)$/.test(file)&&await exists(path.join(root,file)))files.push(path.join(root,file));
- const digest=createHash('sha256');for(const file of [...new Set(files)].sort()){if(exclude(relative(root,file)))continue;digest.update(relative(root,file)+'\0');digest.update(hash(await readFile(file)));}
- return digest.digest('hex');
+ const digest=createHash('sha256'),full=includeFull?createHash('sha256'):null;
+ for(const file of [...new Set(files)].sort()){
+  const name=relative(root,file),skip=exclude(name);
+  if(skip&&!full)continue;
+  const sha=hash(await readFile(file));
+  if(!skip)digest.update(name+'\0').update(sha);
+  full?.update(name+'\0').update(sha);
+ }
+ const selected=digest.digest('hex');
+ return full?{selected,full:full.digest('hex')}:selected;
 }

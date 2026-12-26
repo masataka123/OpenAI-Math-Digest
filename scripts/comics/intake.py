@@ -19,6 +19,15 @@ from PIL import Image
 NAME = re.compile(r'^Catalog_(\d{3})(?:_(\d{1,3}|A|B))?\.png$', re.I)
 ENGLISH_NAME = re.compile(r'^Catalog_(\d{3})(?:_(2|A|B))?_EN\.png$', re.I)
 MAX_IMAGE_BYTES = 100 * 1024 * 1024
+AUDIENCES = ('general', 'graduate')
+
+
+def audience_folder(source):
+    path = PurePosixPath(source.get('member', source['file']))
+    folders = {part.lower() for part in path.parent.parts} & set(AUDIENCES)
+    if len(folders) > 1:
+        raise ValueError(f'Conflicting audience folders: {path}')
+    return next(iter(folders), None)
 
 
 def read_source(source):
@@ -49,7 +58,7 @@ def inventory(inputs, renumber=False, lang='ja'):
                     if item.is_dir() or '__MACOSX' in name.parts or name.name.startswith('._'):
                         continue
                     if filename.fullmatch(name.name):
-                        if name.is_absolute() or '..' in name.parts:
+                        if name.is_absolute() or '..' in name.parts or '\\' in item.filename or re.match(r'^[A-Za-z]:', item.filename):
                             raise ValueError('Unsafe ZIP entry')
                         candidates.append({'file': str(file), 'member': item.filename})
         elif filename.fullmatch(file.name):
@@ -62,7 +71,10 @@ def inventory(inputs, renumber=False, lang='ja'):
         name = PurePosixPath(source.get('member', source['file'])).name
         match = filename.fullmatch(name)
         number, suffix = match[1], (match[2] or '').upper()
-        page = suffix if suffix in ('A', 'B') else int(suffix or 1)
+        audience = audience_folder(source)
+        if audience and suffix:
+            raise ValueError(f'Use unsuffixed images in audience folders: {name}')
+        page = audience or (suffix if suffix in ('A', 'B') else int(suffix or 1))
         if page == 0 or (number, page) in seen:
             raise ValueError(f'Duplicate/invalid catalogue page: {name}')
         seen.add((number, page))
@@ -85,6 +97,7 @@ def inventory(inputs, renumber=False, lang='ja'):
                 raise ValueError(f'Not a PNG or JPEG: {name}')
             image.load()
             rows.append({'catalogId': number, 'page': page, 'input': source,
+                         **({'audience': audience} if audience else {}),
                          **({'fileDate': file_date.isoformat()} if file_date else {}),
                          'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data),
                          'width': image.width, 'height': image.height,
@@ -96,7 +109,13 @@ def inventory(inputs, renumber=False, lang='ja'):
         group = {r['page']: r for r in rows if r['catalogId'] == number}
         general, specialist = ('General audience', 'Specialist') if lang == 'en' else ('一般向け', '専門向け')
         labels = {}
-        if 'A' in group or 'B' in group:
+        if set(group).intersection(AUDIENCES):
+            if set(group).difference(AUDIENCES):
+                raise ValueError(f'Mixed audience folders and numbered pages: {number}')
+            order = [key for key in AUDIENCES if key in group]
+            if len(order) == 2:
+                labels = {'general': general, 'graduate': 'Graduate students' if lang == 'en' else '院生向け'}
+        elif 'A' in group or 'B' in group:
             if set(group) not in ({'A', 'B'}, {2, 'A', 'B'}):
                 raise ValueError(f'Expected A and B with optional _2: {number}')
             labels = {2: general, 'A': specialist + ' A', 'B': specialist + ' B'}
@@ -111,7 +130,7 @@ def inventory(inputs, renumber=False, lang='ja'):
                 raise ValueError(f'Page sequence must start at 1 without gaps: {number}')
         for position, key in enumerate(order, 1):
             row = group[key]
-            if renumber or lang == 'en' or labels:
+            if key not in AUDIENCES and (renumber or lang == 'en' or labels):
                 row['suppliedPage'] = key
             if key in labels:
                 row['label'] = labels[key]
@@ -163,12 +182,19 @@ def prepare(manifest, root):
                 if not match or match[1] != catalog_id:
                     raise ValueError(f'Unexpected English original name: {name}')
                 stem = Path(name).stem
+                # Folder pairs share a basename. Use the established English
+                # general-edition spelling and retain both input paths in intake.
+                if audience_folder(page['input']) == 'general':
+                    stem = f'Catalog_{catalog_id}_2_EN'
             else:
                 stem = f'Catalog_{catalog_id}{suffix}'
             original = root / 'assets/comics' / folder / 'original' / f'{stem}{edition_suffix}.png'
             if original.exists() and original.read_bytes() != data:
                 raise ValueError(f'Existing original differs; use an explicit new edition: {original}')
             sources.append((comic, page_number, original, data))
+    if len({source[2] for source in sources}) != len(sources):
+        raise ValueError('Duplicate original destination')
+
     def prepare_one(source):
         comic, number, original, data = source
         page = comic['pages'][number - 1]

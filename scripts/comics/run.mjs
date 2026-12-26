@@ -32,7 +32,7 @@ export async function main(argv=process.argv.slice(2)){
  if(command==='serve'){
   const report=await readJSON(path.join(directory,'report.json'));const server=await serveBuiltSite(path.join(root,report.dist),'/OpenAI-Math-Digest/');console.log(server.origin+'/OpenAI-Math-Digest/comics/');console.log('Run directory: '+directory);await new Promise(()=>{});return;
  }
- if(command==='plan')console.log(JSON.stringify({directory:result.directory,catalogs:result.manifest.catalogs.map(e=>e.catalogId),next:'Confirm manifest.json, then prepare.'},null,2));
- else console.log(JSON.stringify(result.status?{status:result.status,run:result.run,steps:result.steps&&Object.fromEntries(Object.entries(result.steps).map(([n,s])=>[n,{status:s.status,durationMs:s.durationMs,reused:s.reused}])),lastInvocation:result.lastInvocation,next:result.next}:result,null,2));
+ if(command==='plan')console.log(JSON.stringify({directory:result.directory,source:result.manifest.sourceDirectory,catalogs:result.manifest.catalogs.map(e=>({id:e.catalogId,field:e.field.name,page:e.field.page,edition:e.edition,pages:e.pages.map(p=>p.reading.audience+(p.reuse?' (reuse)':''))})),next:'Confirm manifest.json, then prepare.'},null,2));
+ else console.log(JSON.stringify(result.status?{status:result.status,run:result.run,steps:result.steps&&Object.fromEntries(Object.entries(result.steps).map(([n,s])=>[n,{status:s.status,durationMs:s.durationMs,reused:s.reused}])),fields:result.fields,imageCounts:result.imageCounts,pdfCacheHit:result.pdfCacheHit,lastInvocation:result.lastInvocation,next:result.next}:result,null,2));
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(error=>{console.error(error.message);process.exitCode=1;});

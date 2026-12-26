@@ -13,16 +13,58 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Omit only review screenshots. Keep inventories, originals and all public files.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/coordination/**/*.png
+            !/coordination/**/*.jpg
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm test
-      - run: npm run check:citations
-      - run: npm run build
-      - run: npm run check:links
-      - run: npm run check:pdf
+      - name: Build all pages and run independent checks
+        shell: bash
+        run: |
+          npm test & tests=$!
+          npm run check:citations & citations=$!
+          npm run build
+          wait "$tests"
+          wait "$citations"
+      - name: Fingerprint PDF inputs
+        id: pdf
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: node scripts/comics/ci-pdf-key.mjs
+      - name: Look up an exact successful PDF check (no files restored)
+        id: checked
+        if: steps.pdf.outputs.key != ''
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: src/data/pdf-editions.json
+          key: pages-pdf-v1-${{ steps.pdf.outputs.key }}
+          lookup-only: true
+      - name: Check all links and validate PDFs on a cache miss
+        shell: bash
+        env:
+          PDF_CHECKED: ${{ steps.checked.outcome == 'success' && steps.checked.outputs.cache-hit == 'true' }}
+        run: |
+          npm run check:links & links=$!
+          if [[ "$PDF_CHECKED" != true ]]; then
+            npm run check:pdf
+          else
+            echo 'Reusing successful PDF validation for identical inputs.'
+          fi
+          wait "$links"
+      - name: Record successful PDF validation
+        if: steps.pdf.outputs.key != '' && steps.checked.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: src/data/pdf-editions.json
+          key: pages-pdf-v1-${{ steps.pdf.outputs.key }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

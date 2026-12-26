@@ -154,3 +154,27 @@ test('credit checks detect missing or incorrect details in the generated caption
   assert.throws(()=>inspect(html.replace(token,'')),/incorrect comic credit/);
  }
 });
+
+test('image replacement updates the review hash and record in the first registration',()=>{
+ const first=registration([],{sourceCommit:source,catalogs:[]},manifest,index,images);
+ const replacement=structuredClone(images),plan=structuredClone(manifest);
+ plan.catalogs[0].edition='v2';
+ replacement[0].images[0].sha256=plan.catalogs[0].pages[0].sha256='e'.repeat(64);
+ for(const file of replacement[0].images)file.path=file.path.replace('/v1/','/v2/');
+ const result=registration(first.entries,first.metadata,plan,index,replacement,'runs/example/HANDOFF.md');
+ assert.equal(result.entries[0].review.imageSha256,'e'.repeat(64));
+ assert.equal(result.entries[0].review.record,'runs/example/HANDOFF.md');
+ assert.deepEqual(registration(result.entries,result.metadata,plan,index,replacement).changed,[]);
+});
+
+test('during propagation only mismatched URLs are fetched again',async t=>{
+ const f=await releaseFixture(t),counts=new Map();
+ f.report.htmlHashes['comics/catalog/071/']=hash('new');
+ await writeJSON(path.join(f.directory,'report.json'),f.report);
+ const proof=await verifyPublic(f.root,{run:f.run,retry:async()=>{},fetcher:async url=>{
+  const n=(counts.get(url)??0)+1;counts.set(url,n);
+  return new Response(url.endsWith('071/')?(n===1?'stale':'new'):'checked page');
+ }});
+ assert.equal(proof.passed,2);
+ assert.deepEqual([...counts.values()],[1,2]);
+});

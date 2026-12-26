@@ -44,6 +44,44 @@ class IntakeTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'A and B'):
                 intake.inventory(files[:2], lang=lang)
 
+    def test_audience_folders_order_and_preserve_both_originals(self):
+        other = io.BytesIO()
+        Image.new('RGB', (3, 4), (15, 80, 20)).save(other, format='PNG')
+        for lang, end, labels in [('ja', '', ['一般向け', '院生向け']),
+                                  ('en', '_EN', ['General audience', 'Graduate students'])]:
+            file = self.root / f'folio-{lang}.zip'
+            name = f'Catalog_379{end}.png'
+            with zipfile.ZipFile(file, 'w') as archive:
+                archive.writestr('Folio/graduate/' + name, other.getvalue())
+                archive.writestr('Folio/general/' + name, self.png)
+                archive.writestr('Folio/README.md', 'Ignore me.')
+            rows = intake.inventory([file], lang=lang)
+            self.assertEqual([r['page'] for r in rows], [1, 2])
+            self.assertEqual([r['audience'] for r in rows], ['general', 'graduate'])
+            self.assertEqual([r['label'] for r in rows], labels)
+            result = intake.prepare({'lang': lang, 'catalogs': [{'catalogId': '379', 'pages': rows}]}, self.root)
+            originals = [self.root / page['images'][0]['path'] for page in result]
+            self.assertEqual([p.read_bytes() for p in originals], [self.png, other.getvalue()])
+
+    def test_single_audience_is_exposed_without_extra_label(self):
+        for number, folder in [('001', 'graduate'), ('002', 'general')]:
+            file = self.root / folder / f'Catalog_{number}.png'
+            file.parent.mkdir()
+            file.write_bytes(self.png)
+        rows = intake.inventory([self.root])
+        self.assertEqual([(r['page'], r['audience']) for r in rows], [(1, 'graduate'), (1, 'general')])
+        self.assertTrue(all('label' not in row for row in rows))
+
+    def test_conflicting_audience_and_unsafe_paths_are_refused(self):
+        for extra in ['other/general/', 'general/graduate/', '', 'C:/graduate/', '../graduate/']:
+            with self.subTest(extra=extra):
+                file = self.root / 'input.zip'
+                with zipfile.ZipFile(file, 'w') as archive:
+                    archive.writestr('general/Catalog_071.png', self.png)
+                    archive.writestr(extra + 'Catalog_071.png', self.png)
+                with self.assertRaises(ValueError):
+                    intake.inventory([file])
+
     def test_japanese_general_first(self):
         files = [self.root / f'Catalog_383{suffix}.png' for suffix in ('', '_2')]
         for file in files:

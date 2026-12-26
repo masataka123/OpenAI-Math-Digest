@@ -4,6 +4,8 @@ import {pathToFileURL} from 'node:url';
 import {fromHtml} from 'hast-util-from-html';
 import {comicCredit} from '../../src/data/comic-reading.mjs';
 import {checkLinks} from '../check-links.mjs';
+import {checkPdfs} from './pdf-check.mjs';
+import {planEdition,lastEdition} from './editions.mjs';
 import {catalogIndex} from './catalog-index.mjs';
 import {hash,readJSON,writeJSON,exists,atomic,inside,relative,runtime,command,git,withLock,fingerprint,directoryHash} from './common.mjs';
 
@@ -38,6 +40,14 @@ export function validateManifest(manifest,index,bibliography){
 }
 export async function plan(root,{run,inputs=[],catalogs=[],edition,prepend=false,source,lang='ja'}){
  const directory=runDirectory(root,run);if(await exists(path.join(directory,'manifest.json')))throw Error('Run already exists; resume it instead of replacing its manifest.');
+ // Match the verified edition used by the site's field navigation.
+ if(!source&&await exists(path.join(root,'src/data/catalog-subjects.json'))){
+  const {sourceCommit}=await readJSON(path.join(root,'src/data/catalog-subjects.json'));
+  for(const date of (await readdir(path.join(root,'coordination/comics/source'))).filter(f=>/^\d{8}$/.test(f)).sort().reverse()){
+   const dir='coordination/comics/source/'+date,file=path.join(root,dir,'PROVENANCE.json');
+   if(await exists(file)&&(await readJSON(file)).sourceCommit===sourceCommit){source=dir;break;}
+  }
+ }
  const env=await runtime(root),index=await catalogIndex(root,source),entries=await readJSON(path.join(root,'src/data/comics.json')),metadata=await readJSON(path.join(root,'src/data/comic-catalogs.json'));
  if(metadata.sourceCommit!==index.sourceCommit&&!source)throw Error('Comic metadata uses a different source commit');
  let inventory=[];
@@ -58,24 +68,18 @@ export async function plan(root,{run,inputs=[],catalogs=[],edition,prepend=false
   if(lang==='en'&&(!old||!known))throw Error('Register the existing bibliography and Japanese comic first: '+n);
   const current=lang==='en'?old.english:old;
   const incoming=inventory.filter(e=>e.catalogId===n).sort((a,b)=>a.page-b.page);
-  const pages=incoming.map(({input,sha256,width,height,label,reading,fileDate})=>({
-   input,sha256,width,height,...(label?{label}:{}),
-   reading:reading??{audience:/^(一般向け|General audience)/.test(label??'')?'general':'graduate',
-    ...(fileDate?{fileDate}:{registeredOn:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'})})}
-  }));
-  manifest.catalogs.push({catalogId:n,edition:edition??(current?.pages[0]?.png.match(/\/(v\d+)\//)?.[1]??'v1'),title:known?.title??{ja:normalCat?.title.ja??null,en:cat.titleNeedsReview?null:cat.title.en},scope:current?.scope??null,targetSourcePaths:old?.targetSourcePaths??(cat.manuscripts.length===1?[cat.manuscripts[0].path]:[]),pages});
-  if(prepend){
-   const entry=manifest.catalogs.at(-1);if(!old||old.pages.length!==1||entry.pages.length!==1)throw Error('--prepend currently requires one supplied image and one existing image per comic');
-   entry.edition=edition??`v${Number(old.pages[0].png.match(/\/v(\d+)\//)?.[1]??1)+1}`;
-   entry.pages[0].label='作り直し版';entry.pages[0].reading.audience='general';entry.pages.push({input:{file:path.join(root,old.original.path)},sha256:old.original.sha256,width:old.pages[0].width,height:old.pages[0].height,label:'これまでの掲載版',reuse:structuredClone(old.pages[0])});
-  }
+  const planned=planEdition(root,current,incoming,{lang,edition,prepend});
+  const field=normal.fields.find(f=>f.officialIds.includes(n));
+  if(!field||cat.subject&&cat.subject.name!==field.title.en)throw Error('Official field and site navigation disagree: '+n);
+  manifest.catalogs.push({catalogId:n,...planned,field:{name:field.title.ja,official:field.title.en,page:cat.subject?.page??field.page},
+   title:known?.title??{ja:normalCat?.title.ja??null,en:cat.titleNeedsReview?null:cat.title.en},targetSourcePaths:old?.targetSourcePaths??(cat.manuscripts.length===1?[cat.manuscripts[0].path]:[])});
  }
  await writeJSON(path.join(directory,'manifest.json'),manifest);await writeJSON(path.join(directory,'runtime.json'),env);
  await atomic(path.join(directory,'HANDOFF.md'),`# 漫画掲載の受付\n\n対象: ${manifest.catalogs.map(e=>e.catalogId).join('・')}\n\nmanifest.json の題名・対象論文・scopeと各画像の reading（対象読者、日付の根拠、制作モデルまたは推定区分）を確認し、準備を実行してください。補足文は自動生成しません。\n\n再開: ${env.node} scripts/comics/run.mjs prepare --run ${JSON.stringify(relative(root,directory))}\n`);
  return {directory,manifest,indexCacheReused:index.cacheReused};
 }
 
-export function registration(oldEntries,oldMetadata,manifest,index,images){
+export function registration(oldEntries,oldMetadata,manifest,index,images,reviewRecord='coordination/comics/README.md'){
  const entries=structuredClone(oldEntries),metadata=structuredClone(oldMetadata),changed=[];
  const english=manifest.lang==='en';
  for(const entry of manifest.catalogs){
@@ -92,13 +96,13 @@ export function registration(oldEntries,oldMetadata,manifest,index,images){
    const reading=before?.reading??p.reading;
    try { comicCredit(reading,manifest.lang??'ja'); }
    catch(error) { throw Error(entry.catalogId+' / page '+(i+1)+' reading: '+error.message); }
-   return {id:`page-${String(i+1).padStart(3,'0')}`,width:p.width,height:p.height,...(webp?{webp:webp.path.slice(7)}:{}),png:png.path.slice(7),...(p.label?{label:p.label}:{}),alt:p.reuse?.alt??current?.pages[i]?.alt??alt,reading};});
+   return {id:`page-${String(i+1).padStart(3,'0')}`,width:p.width,height:p.height,...(webp?{webp:webp.path.slice(7)}:{}),png:png.path.slice(7),...(p.label?{label:p.label}:{}),alt:p.reuse?.alt??(current?.pages[i]?.label===p.label?current?.pages[i]?.alt:null)??alt,reading};});
   const originals=images.filter(r=>r.catalogId===entry.catalogId).sort((a,b)=>a.page-b.page).map(r=>({path:r.images[0].path,sha256:r.images[0].sha256}));
   if(english){
    const previousOriginals=current?.originalPages??(current?[current.original]:[]);
    const sameImages=JSON.stringify(previousOriginals)===JSON.stringify(originals)&&
     JSON.stringify(current?.pages.map(p=>[p.png,p.webp]))===JSON.stringify(pages.map(p=>[p.png,p.webp]));
-   const previous=Number(current?.pages[0]?.png.match(/\/v(\d+)\//)?.[1]??0);
+   const previous=lastEdition(current);
    if(current&&!sameImages&&Number(edition.slice(1))<=previous)throw Error('Changed English images need a new edition: '+entry.catalogId);
    const variant={
     status:'published',scope:entry.scope,
@@ -114,10 +118,11 @@ export function registration(oldEntries,oldMetadata,manifest,index,images){
     if(entry.supplement&&JSON.stringify(existing.supplement)!==JSON.stringify(entry.supplement)){existing.supplement=structuredClone(entry.supplement);existing.updatedOn=entry.supplement.receivedOn;changed.push(entry.catalogId);}
     continue;
    }
-   const previous=Number(existing.pages[0].png.match(/\/v(\d+)\//)?.[1]??1);if(Number(edition.slice(1))<=previous)throw Error('Changed images need a new edition; existing images are never overwritten.');
+   const previous=lastEdition(existing);if(Number(edition.slice(1))<=previous)throw Error('Changed images need a new edition; existing images are never overwritten.');
+   existing.review={status:'publication-checks-only',record:reviewRecord,imageSha256:originals[0].sha256,requestedModel:'gpt-6.1-sol',requestedReasoningEffort:'xhigh'};
    Object.assign(existing,{original:originals[0],originalPages:originals,pages,scope:entry.scope,targetSourcePaths:entry.targetSourcePaths,updatedOn:entry.supplement?.receivedOn??new Date().toISOString().slice(0,10),...(entry.supplement?{supplement:structuredClone(entry.supplement)}:{})});changed.push(entry.catalogId);
   }else{
-   entries.push({id:'catalog-'+entry.catalogId,catalogId:entry.catalogId,status:'published',imageLanguage:'ja',updatedOn:entry.supplement?.receivedOn??new Date().toISOString().slice(0,10),targetSourcePaths:entry.targetSourcePaths,scope:entry.scope,verificationNote:'原稿の主張を紹介するAI生成の漫画です。証明全体の独立検証は行っていません。正確な仮定・結論・出典は原論文でご確認ください。',original:originals[0],...(originals.length>1?{originalPages:originals}:{}),pages,supplement:entry.supplement?structuredClone(entry.supplement):{status:'awaiting-author',author:'岩井雅崇',text:null,receivedOn:null},review:{status:'publication-checks-only',record:'coordination/comics/README.md',imageSha256:originals[0].sha256,requestedModel:'gpt-6.1-sol',requestedReasoningEffort:'xhigh'},scopeRecord:{basis:'supplied-image-topic-reading',status:'topics-recorded-not-proof-verified',sourceCommit:index.sourceCommit}});changed.push(entry.catalogId);
+   entries.push({id:'catalog-'+entry.catalogId,catalogId:entry.catalogId,status:'published',imageLanguage:'ja',updatedOn:entry.supplement?.receivedOn??new Date().toISOString().slice(0,10),targetSourcePaths:entry.targetSourcePaths,scope:entry.scope,verificationNote:'原稿の主張を紹介するAI生成の漫画です。証明全体の独立検証は行っていません。正確な仮定・結論・出典は原論文でご確認ください。',original:originals[0],...(originals.length>1?{originalPages:originals}:{}),pages,supplement:entry.supplement?structuredClone(entry.supplement):{status:'awaiting-author',author:'岩井雅崇',text:null,receivedOn:null},review:{status:'publication-checks-only',record:reviewRecord,imageSha256:originals[0].sha256,requestedModel:'gpt-6.1-sol',requestedReasoningEffort:'xhigh'},scopeRecord:{basis:'supplied-image-topic-reading',status:'topics-recorded-not-proof-verified',sourceCommit:index.sourceCommit}});changed.push(entry.catalogId);
   }
  }
  return {entries,metadata,changed};
@@ -183,7 +188,7 @@ export async function inspectBuilt(root,directory,dist){
 
 async function saveReport(directory,report){
  report.updatedAt=new Date().toISOString();await writeJSON(path.join(directory,'report.json'),report);
- const steps=Object.entries(report.steps??{}).map(([name,s])=>`| ${name} | ${s.status} | ${s.durationMs??0} ms |`).join('\n');
+ const steps=Object.entries(report.steps??{}).map(([name,s])=>`| ${name} | ${s.reused?'reused':s.result?.cacheHit?'cached':s.status} | ${s.durationMs??0} ms |`).join('\n');
  await atomic(path.join(directory,'HANDOFF.md'),`# 漫画掲載の実行記録\n\n状態: ${report.status}\n\n対象: ${report.catalogIds.join('・')}\n\n| 工程 | 状態 | 実行時間 |\n|---|---|---|\n${steps}\n\n実測は各機械処理の時間です。対象範囲の判断・目視・AIの操作間隔は含みません。\n\n次: ${report.next??'report.json を確認'}\n\n再開: ${report.runtime?.node??'node'} scripts/comics/run.mjs prepare --run ${JSON.stringify(report.run)}\n\n${report.error?'失敗: '+report.error+'\n':''}`);
 }
 export async function prepare(root,{run}){return withLock(root,async()=>{
@@ -194,9 +199,18 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
  const env=await runtime(root),signature=hash(await readFile(manifestFile)),report=await exists(path.join(directory,'report.json'))?await readJSON(path.join(directory,'report.json')):{version:1,createdAt:new Date().toISOString(),run:relative(root,directory),catalogIds:manifest.catalogs.map(e=>e.catalogId),steps:{}};
  if(report.manifestHash&&report.manifestHash!==signature)throw Error('Manifest changed after preparation. Use a new run to preserve its previous evidence.');
  Object.assign(report,{manifestHash:signature,sourceFingerprint:index.sourceFingerprint,runtime:env,status:'preparing',error:null});
+ // Serialize report writes while independent checks run in parallel. Drain
+ // all active jobs before releasing the workspace lock on failure.
+ let pending=Promise.resolve();
+ const flush=()=>pending=pending.then(()=>saveReport(directory,report));
+ async function together(jobs){
+  const results=await Promise.allSettled(jobs);
+  const failure=results.find(r=>r.status==='rejected');
+  if(failure)throw failure.reason;
+ }
  async function step(name,key,work,artifacts=[]){const previous=report.steps[name];if(previous?.status==='passed'&&previous.key===key&&(await Promise.all(artifacts.map(exists))).every(Boolean)){previous.reused=true;return previous.result;}
-  const start=performance.now();report.steps[name]={status:'running',key,startedAt:new Date().toISOString()};await saveReport(directory,report);
-  try{const result=await work();report.steps[name]={...report.steps[name],status:'passed',durationMs:Math.round(performance.now()-start),result,reused:false};await saveReport(directory,report);return result;}catch(error){report.steps[name]={...report.steps[name],status:'failed',durationMs:Math.round(performance.now()-start),error:error.message};throw error;}}
+  const start=performance.now();report.steps[name]={status:'running',key,startedAt:new Date().toISOString()};await flush();
+  try{const result=await work();report.steps[name]={...report.steps[name],status:'passed',durationMs:Math.round(performance.now()-start),result,reused:false};await flush();return result;}catch(error){report.steps[name]={...report.steps[name],status:'failed',durationMs:Math.round(performance.now()-start),error:error.message};throw error;}}
  try{
   const currentEntries=await readJSON(path.join(root,'src/data/comics.json')),currentMeta=await readJSON(path.join(root,'src/data/comic-catalogs.json'));
   if(currentMeta.sourceCommit!==index.sourceCommit&&!manifest.sourceDirectory)throw Error('Registry/source commit mismatch');
@@ -208,7 +222,8 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
   // Decode and verify selected images each invocation; verified outputs are never re-encoded.
   const images=await step('images',signature+':'+Date.now(),async()=>{await command(env.python,['scripts/comics/intake.py','prepare','--root',root,'--manifest',manifestFile,'--output',imagesFile],{root,log:path.join(directory,'images.log')});return await readJSON(imagesFile);});
   await step('registration',signature+':'+hash(JSON.stringify([currentEntries,currentMeta])),async()=>{
-   const result=registration(currentEntries,currentMeta,manifest,index,images);
+   const editorial=path.join(directory,'EDITORIAL.md');
+   const result=registration(currentEntries,currentMeta,manifest,index,images,relative(root,await exists(editorial)?editorial:path.join(directory,'HANDOFF.md')));
    if(result.changed.length||JSON.stringify(currentMeta)!==JSON.stringify(result.metadata)){const comicsFile=path.join(root,'src/data/comics.json'),metadataFile=path.join(root,'src/data/comic-catalogs.json');const raw=await readFile(comicsFile,'utf8');if(hash(JSON.stringify(await readJSON(comicsFile)))!==hash(JSON.stringify(currentEntries))||hash(JSON.stringify(await readJSON(metadataFile)))!==hash(JSON.stringify(currentMeta)))throw Error('Concurrent registry change');
     // Appends retain the exact bytes of every pre-existing author paragraph.
     if(result.entries.length>currentEntries.length&&result.changed.every(id=>!currentEntries.some(e=>e.catalogId===id))){const addition=JSON.stringify(result.entries.slice(currentEntries.length),null,2);await atomic(comicsFile,raw.trimEnd().slice(0,-1).trimEnd()+(currentEntries.length?',':'')+addition.slice(1)+'\n');}
@@ -217,15 +232,23 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
    }return {changed:result.changed};
   });
   const signatureSite=await fingerprint(root),dist=path.join(root,'tmp/comics-pipeline',path.basename(directory),'dist');report.siteFingerprint=signatureSite;report.dist=relative(root,dist);
-  await step('tests',signatureSite,async()=>{const tests=(await readdir(path.join(root,'scripts'))).filter(f=>f.endsWith('.test.mjs')).map(f=>'scripts/'+f);await command(env.node,['--test',...tests],{root,log:path.join(directory,'tests.log')});return {log:'tests.log'};},[path.join(directory,'tests.log')]);
-  await step('image-tests',signatureSite,async()=>{await command(env.python,['-m','unittest','discover','-s','scripts/comics','-p','test_*.py'],{root,log:path.join(directory,'image-tests.log')});return {log:'image-tests.log'};},[path.join(directory,'image-tests.log')]);
-  await step('citations',signatureSite,async()=>{await command(env.node,['scripts/sync-citations.mjs','--check'],{root,log:path.join(directory,'citations.log')});return {log:'citations.log'};},[path.join(directory,'citations.log')]);
-  let buildKey=signatureSite;
-  if(report.steps.build?.result?.outputHash&&await exists(dist)&&await directoryHash(dist)!==report.steps.build.result.outputHash)buildKey+=':damaged-output';
+  await together([
+   step('tests',signatureSite,async()=>{const tests=(await readdir(path.join(root,'scripts'))).filter(f=>f.endsWith('.test.mjs')).map(f=>'scripts/'+f);await command(env.node,['--test',...tests],{root,log:path.join(directory,'tests.log')});return {log:'tests.log'};},[path.join(directory,'tests.log')]),
+   step('image-tests',signatureSite,async()=>{await command(env.python,['-m','unittest','discover','-s','scripts/comics','-p','test_*.py'],{root,log:path.join(directory,'image-tests.log')});return {log:'image-tests.log'};},[path.join(directory,'image-tests.log')]),
+   step('citations',signatureSite,async()=>{await command(env.node,['scripts/sync-citations.mjs','--check'],{root,log:path.join(directory,'citations.log')});return {log:'citations.log'};},[path.join(directory,'citations.log')]),
+  ]);
+  const buildKey=signatureSite;
+  if(report.steps.build?.result?.outputHash&&await exists(dist)&&await directoryHash(dist)!==report.steps.build.result.outputHash)delete report.steps.build;
   await step('build',buildKey,async()=>{await command(env.node,['node_modules/astro/astro.js','build','--outDir',dist],{root,log:path.join(directory,'build.log')});return {dist:report.dist,outputHash:await directoryHash(dist)};},[path.join(dist,'comics/index.html')]);
-  await step('links',signatureSite,async()=>{const result=await checkLinks({root:dist});await writeJSON(path.join(directory,'links.json'),result);if(result.errors.length)throw Error(result.errors.slice(0,5).join('\n'));return {pages:result.pages,checked:result.checked};},[path.join(directory,'links.json')]);
-  await step('pdf',signatureSite,async()=>{await command(env.node,['scripts/build-catalog-pdf.mjs','--check'],{root,log:path.join(directory,'pdf.log')});return {log:'pdf.log'};},[path.join(directory,'pdf.log')]);
+  const outputKey=signatureSite+':'+report.steps.build.result.outputHash;
+  await together([
+   step('links',outputKey,async()=>{const result=await checkLinks({root:dist});await writeJSON(path.join(directory,'links.json'),result);if(result.errors.length)throw Error(result.errors.slice(0,5).join('\n'));return {pages:result.pages,checked:result.checked};},[path.join(directory,'links.json')]),
+   step('pdf',outputKey+':'+invocationStarted,()=>checkPdfs(root,dist,env.node,path.join(directory,'pdf.log')),[path.join(directory,'pdf.log')])
+  ]);
   const built=await inspectBuilt(root,directory,dist);Object.assign(report,built);
+  report.fields=built.routes.filter(r=>r.kind==='field').map(r=>({route:r.route,ids:r.ids.filter(id=>report.catalogIds.includes(id))}));
+  report.imageCounts={total:images.length,reused:images.filter(img=>img.publishedAssetsReused).length};
+  report.pdfCacheHit=report.steps.pdf.result.cacheHit===true;
   const baseline=await readJSON(path.join(directory,'baseline.json')),nowEntries=await readJSON(path.join(root,'src/data/comics.json')),nowMeta=await readJSON(path.join(root,'src/data/comic-catalogs.json'));
   report.changedCatalogIds=[...new Set([...(report.changedCatalogIds??[]),...report.steps.registration.result.changed])];
   const changed=report.changedCatalogIds;
@@ -241,10 +264,11 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
   }
   if(baseline.entries.some(e=>!changed.includes(e.catalogId)&&JSON.stringify(e)!==JSON.stringify(nowEntries.find(n=>n.catalogId===e.catalogId))))throw Error('Unrelated comic/author supplement changed');
   if(baseline.metadata.catalogs.some(c=>JSON.stringify(c)!==JSON.stringify(nowMeta.catalogs.find(n=>n.id===c.id))))throw Error('Existing bibliography changed');
-  if(await fingerprint(root,{exclude:owned})!==protectedBefore)throw Error('Unrelated site files changed during preparation.');
+  const finalSite=await fingerprint(root,{exclude:owned,includeFull:true});
+  if(finalSite.selected!==protectedBefore)throw Error('Unrelated site files changed during preparation.');
   report.protection={unrelatedSiteFilesUnchanged:true,unrelatedComicsUnchanged:true,existingBibliographyUnchanged:true};
-  if(await fingerprint(root)!==signatureSite)throw Error('Site changed while being checked; resume for current inputs.');
-  const reviewFile=path.join(directory,'review.json');let reviewed=false;if(await exists(reviewFile)){const review=await readJSON(reviewFile);reviewed=review.siteFingerprint===signatureSite&&review.manifestHash===signature&&review.status==='passed'&&review.manualReview?.approved===true;}
+  if(finalSite.full!==signatureSite)throw Error('Site changed while being checked; resume for current inputs.');
+  const reviewFile=path.join(directory,'review.json');let reviewed=false;if(await exists(reviewFile)){const review=await readJSON(reviewFile);reviewed=review.outputHash===report.steps.build.result.outputHash&&review.siteFingerprint===signatureSite&&review.manifestHash===signature&&review.status==='passed'&&review.manualReview?.approved===true;}
   report.status=reviewed?'ready':'awaiting-review';report.next=reviewed?'公開指示があれば publish --authorized。既存版の確認だけなら verify。':'serveで表示し、browser-review.mjsの共通検査と目視を実施。';report.lastInvocation={startedAt:invocationStarted,finishedAt:new Date().toISOString(),durationMs:Math.round(performance.now()-invocationClock),reusedStages:Object.entries(report.steps).filter(([,s])=>s.reused).map(([n])=>n)};await saveReport(directory,report);return report;
  }catch(error){report.status='failed';report.error=error.message;report.next='原因を修正し、同じ run で prepare を再実行。';await saveReport(directory,report);throw error;}
 });}
@@ -254,7 +278,7 @@ export async function assertReady(root,directory){
  if(report.sourceFingerprint){const manifest=await readJSON(path.join(directory,'manifest.json')),index=await catalogIndex(root,manifest.sourceDirectory);if(index.sourceFingerprint!==report.sourceFingerprint||index.sourceCommit!==manifest.sourceCommit)throw Error('Official source changed after checks');}
  if(report.siteFingerprint!==await fingerprint(root)||report.manifestHash!==hash(await readFile(path.join(directory,'manifest.json'))))throw Error('Inputs changed after checks; prepare/review again.');
  if(Object.values(report.steps).some(s=>s.status!=='passed'))throw Error('Preparation has incomplete checks');
- if(review.status!=='passed'||review.siteFingerprint!==report.siteFingerprint||review.manifestHash!==report.manifestHash||review.manualReview?.approved!==true)throw Error('Current browser checks and explicit visual review are required');
+ if(review.outputHash!==report.steps.build.result.outputHash||review.status!=='passed'||review.siteFingerprint!==report.siteFingerprint||review.manifestHash!==report.manifestHash||review.manualReview?.approved!==true)throw Error('Current browser checks and explicit visual review are required');
  for(const [route,expected] of Object.entries(report.htmlHashes))if(hash(await readFile(inside(path.join(root,report.dist),route+'index.html')))!==expected)throw Error('Built HTML changed after review');
  return report;
 }

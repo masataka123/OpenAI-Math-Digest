@@ -27,6 +27,18 @@ def prepare(original, page_number=1, edition='v1'):
     output.mkdir(parents=True, exist_ok=True)
     stem = f'page-{page_number:03d}'
     png, webp = output / f'{stem}.png', output / f'{stem}.webp'
+    record_name = 'IMAGE_BUILD.json' if page_number == 1 and edition == 'v1' else f'IMAGE_BUILD-{edition}-{stem}.json'
+    record = ROOT / 'coordination/comics' / catalog / record_name
+    previous = json.loads(record.read_text()) if record.exists() else None
+    source_hash = digest(original)
+    if previous and previous['sourceSha256'] != source_hash:
+        raise RuntimeError(f'Original differs from build record: {original}. Use a new edition.')
+    # Keep the original effort when restoring a missing file from an older edition.
+    # Never use arbitrary command-line arguments from a record.
+    old_args = (previous or {}).get('webpArguments') or []
+    effort = '9' if any(pair == ('-z', '9') for pair in zip(old_args, old_args[1:])) else '3'
+    webp_arguments = ['-lossless', '-exact', '-z', effort, '-mt', '-metadata', 'icc']
+    png_reused, webp_reused = png.exists(), webp.exists()
     work = ROOT / 'tmp/comics-image-work' / catalog / edition
     work.mkdir(parents=True, exist_ok=True)
     with Image.open(original) as image:
@@ -36,7 +48,7 @@ def prepare(original, page_number=1, edition='v1'):
         # Keep unusual PNG transfer curves intact. cwebp may apply gamma
         # conversion, while a PNG re-save may discard the original gAMA chunk.
         png_only = 'gamma' in image.info and abs(image.info['gamma'] - 0.45455) > 0.00001
-        if not png.exists():
+        if not png_reused:
             temporary = work / f'{png.name}.{os.getpid()}.tmp'
             if png_only:
                 shutil.copyfile(original, temporary)
@@ -46,32 +58,32 @@ def prepare(original, page_number=1, edition='v1'):
             temporary.replace(png)
     if png_only and png.read_bytes() != original.read_bytes():
         raise RuntimeError(f'Gamma-tagged PNG differs from original: {png}')
-    if not png_only and not webp.exists():
+    if not png_only and not webp_reused:
         temporary = work / f'{webp.name}.{os.getpid()}.tmp'
-        subprocess.run([CWEBP, '-quiet', '-lossless', '-exact', '-z', '9', '-mt', '-metadata', 'icc',
+        subprocess.run([CWEBP, '-quiet', *webp_arguments,
                         str(png if source_format == 'JPEG' else original), '-o', str(temporary)], check=True)
         temporary.replace(webp)
-    assets = []
-    for path in [original, png] + ([] if png_only else [webp]):
+    assets = [{'path': str(original.relative_to(ROOT)), 'size': original.stat().st_size,
+               'dimensions': list(dimensions), 'sha256': source_hash, 'pixelsIdentical': True}]
+    for path in [png] + ([] if png_only else [webp]):
         with Image.open(path) as image:
             identical = image.size == dimensions and image.convert('RGBA').tobytes() == pixels
         if not identical:
             raise RuntimeError(f'Pixels differ: {path}. Use a new edition directory for changed images.')
         assets.append({'path': str(path.relative_to(ROOT)), 'size': path.stat().st_size,
                        'dimensions': list(dimensions), 'sha256': digest(path), 'pixelsIdentical': True})
-    record_name = 'IMAGE_BUILD.json' if page_number == 1 and edition == 'v1' else f'IMAGE_BUILD-{edition}-{stem}.json'
-    record = ROOT / 'coordination/comics' / catalog / record_name
     record.parent.mkdir(parents=True, exist_ok=True)
     # Existing verified records (including the 034 prototype) remain intact.
     if not record.exists():
-        record.write_text(json.dumps({'sourceSha256': digest(original), 'sourceFormat': source_format, 'tool': TOOL,
-            'webpArguments': None if png_only else ['-lossless', '-exact', '-z', '9', '-mt', '-metadata', 'icc'],
+        record.write_text(json.dumps({'sourceSha256': source_hash, 'sourceFormat': source_format, 'tool': TOOL,
+            'webpArguments': None if png_only else webp_arguments,
             'pngTool': 'original-byte-copy' if png_only else 'Pillow',
             'pngOptions': {} if png_only else {'optimize': True, 'compress_level': 9},
             'pngOnlyReason': 'Preserve nonstandard PNG gamma without color conversion.' if png_only else None,
             'images': assets}, ensure_ascii=False, indent=2) + '\n')
     print(f'{catalog}: verified original / PNG' + ('' if png_only else ' / lossless WebP'), flush=True)
-    return {'catalogId': catalog.removeprefix('catalog-'), 'images': assets}
+    return {'catalogId': catalog.removeprefix('catalog-'), 'images': assets,
+            'publishedAssetsReused': png_reused and (png_only or webp_reused)}
 
 
 if __name__ == '__main__':
