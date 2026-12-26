@@ -6,6 +6,11 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {pdfRuntime} from './pdf/runtime.mjs';
 import {gitSnapshot,ensureReviewNotes,collectPreparationArtifacts,renderHandoff,renderReviewEntry} from './preparation-handoff.mjs';
+import {measureUsage} from './storage/usage.mjs';
+
+async function storageUsage(root){
+ try{return await measureUsage(root);}catch(error){return {projectBytes:null,tmpBytes:null,freeBytes:null,warnings:['容量を計測できませんでした: '+error.message]};}
+}
 
 export function parsePreparationArgs(args){
  let catalog,forcePdf=false;
@@ -81,13 +86,14 @@ export async function prepareCatalogue(args=process.argv.slice(2)){
  await mkdir(directory,{recursive:true});
  const reportPath=path.join(directory,'report.json');
  const quote=value=>"'"+value.replaceAll("'","'\\''")+"'";
- const context={workspace:root,gitStart:await gitSnapshot(root),reviewNotes:await ensureReviewNotes(root,options.catalog),
+ const context={workspace:root,gitStart:await gitSnapshot(root),reviewNotes:await ensureReviewNotes(root,options.catalog),storageUsage:{before:await storageUsage(root)},
   runtime:{node:process.execPath,nodeVersion:process.version,python:env.PDF_PYTHON,browser:env.PDF_BROWSER_PATH??'installed Google Chrome (channel: chrome)',settingsFile:path.join(root,'tmp/pdf-runtime.json')},
   resumeCommand:`${quote(process.execPath)} scripts/prepare-catalog.mjs --catalog ${options.catalog}`};
  const record=async state=>{
   if(state.finishedAt){
    state.gitEnd=await gitSnapshot(root);
    state.artifacts=await collectPreparationArtifacts(root,directory,options.catalog);
+   state.storageUsage.after=await storageUsage(root);
   }
   await writeFile(reportPath+'.tmp',JSON.stringify(state,null,2)+'\n');
   await rename(reportPath+'.tmp',reportPath);

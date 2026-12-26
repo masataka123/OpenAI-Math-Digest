@@ -57,7 +57,7 @@
 COMICS_PREVIEW=1 npm run dev -- --host 127.0.0.1
 ```
 
-ビルドする場合は `COMICS_PREVIEW=1` を付け、`tmp/comics-preview/dist/` 等の専用出力先を使う。NodeがPATHにない今回の実行方法は[034試作記録](../coordination/comics/catalog-034/PROTOTYPE.md)を参照する。
+プレビューは `comics:prepare` の管理下に置き、[容量管理手順](STORAGE.md)に従う。公開用の作業場所を再利用し、配信・記録の確認後に専用出力だけを整理する。制作の run 名と容量管理のID、使用量・整理結果を報告する。旧プレビューや未公開の出力を一括削除しない。NodeがPATHにない今回の実行方法は[034試作記録](../coordination/comics/catalog-034/PROTOTYPE.md)を参照する。
 
 確認する項目：
 

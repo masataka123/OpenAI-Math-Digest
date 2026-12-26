@@ -26,7 +26,12 @@
     "comics:review": "node scripts/comics/run.mjs review",
     "comics:publish": "node scripts/comics/run.mjs publish",
     "comics:verify": "node scripts/comics/run.mjs verify",
-    "comics:status": "node scripts/comics/run.mjs status"
+    "comics:status": "node scripts/comics/run.mjs status",
+    "catalog:release": "node scripts/catalog-release.mjs",
+    "storage:report": "node scripts/storage/cli.mjs report",
+    "storage:audit": "node scripts/storage/cli.mjs audit",
+    "storage:clean": "node scripts/storage/cli.mjs clean",
+    "storage:publisher": "node scripts/storage/cli.mjs publisher"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "6.3.6",

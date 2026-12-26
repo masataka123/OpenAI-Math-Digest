@@ -1,21 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,readFile,rm,realpath} from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
 import {parseCatalogues,catalogIndex} from './comics/catalog-index.mjs';
 import {fromHtml} from 'hast-util-from-html';
 import {registration,validateManifest,runDirectory,checkComicCredits} from './comics/pipeline.mjs';
 import {parseArgs} from './comics/run.mjs';
-import {withLock,writeJSON,hash,readJSON,directoryHash,command} from './comics/common.mjs';
-import {publish,verifyPublic,assertRegistryScope,repository} from './comics/release.mjs';
+import {withLock,writeJSON,hash,readJSON,directoryHash,command,exists} from './comics/common.mjs';
+import {publish,verify,verifyPublic,verifyWorkflow,assertRegistryScope,repository,publicationTarget} from './comics/release.mjs';
+import {beginComicStorage,assertEmptyComicStorage,sealComicStorage,readComicStorage,comicStorageArgs} from './comics/storage.mjs';
 
 const source='a'.repeat(40),manuscript={title:'Paper',path:'preprints/Paper/paper.pdf'};
 const index={sourceCommit:source,catalogs:[{id:'071',title:{en:'Circle domains'},manuscripts:[manuscript]}]};
 const manifest={version:1,sourceCommit:source,catalogs:[{catalogId:'071',edition:'v1',title:{ja:'円領域',en:'Circle domains'},scope:'Provided image scope',targetSourcePaths:[manuscript.path],pages:[{reading:{audience:'graduate',fileDate:'2026-10-25'},input:{file:'/provided/Catalog_071.png'},sha256:'b'.repeat(64),width:2,height:3}]}]};
 const images=[{catalogId:'071',page:1,images:[{path:'assets/comics/catalog-071/original/Catalog_071.png',sha256:'b'.repeat(64)},{path:'public/images/comics/catalog-071/v1/page-001.png',dimensions:[2,3]},{path:'public/images/comics/catalog-071/v1/page-001.webp',dimensions:[2,3]}]}];
-async function temporary(t){const root=await mkdtemp(path.join(os.tmpdir(),'comic-pipeline-'));t.after(()=>rm(root,{recursive:true,force:true}));return root;}
+async function temporary(t){const root=await realpath(await mkdtemp(path.join(os.tmpdir(),'comic-pipeline-')));t.after(()=>rm(root,{recursive:true,force:true}));return root;}
 
 test('subprocess reads preserve Japanese characters split across byte chunks',async()=>{
  for(const stream of ['stdout','stderr']){
@@ -89,25 +91,40 @@ test('build fingerprints detect corrupted files even at the same path',async t=>
  const root=await temporary(t);await writeFile(path.join(root,'index.html'),'checked');const before=await directoryHash(root);await writeFile(path.join(root,'index.html'),'changed');assert.notEqual(await directoryHash(root),before);
 });
 
-async function releaseFixture(t){
- const root=await temporary(t),run='coordination/comics/runs/test',directory=path.join(root,run),dist='tmp/dist';await mkdir(path.join(root,dist,'comics'),{recursive:true});await mkdir(path.join(root,'src/data'),{recursive:true});
+async function releaseFixture(t,{managed=false,dedicated=false,asset=false}={}){
+ const repositoryRoot=await temporary(t),root=dedicated?path.join(repositoryRoot,'tmp/comics-publisher'):repositoryRoot;
+ await mkdir(root,{recursive:true});
+ const run='coordination/comics/runs/test',directory=path.join(root,run),storage=managed?await beginComicStorage(root,directory,{}):null,dist=storage?.dist??'tmp/dist';await mkdir(path.join(root,dist,'comics'),{recursive:true});await mkdir(path.join(root,'src/data'),{recursive:true});
  await writeJSON(path.join(root,'src/data/comics.json'),[{catalogId:'071'}]);await writeJSON(path.join(root,'src/data/comic-catalogs.json'),{catalogs:[]});await writeFile(path.join(root,dist,'comics/index.html'),'checked page');
- const report={run,catalogIds:['071'],steps:{tests:{status:'passed'}},siteFingerprint:'current',manifestHash:'manifest',dist,htmlHashes:{'comics/':hash('checked page')},routes:[{route:'comics/',kind:'home'}],status:'ready'};await writeJSON(path.join(directory,'report.json'),report);
+ const report={run,catalogIds:['071'],steps:{tests:{status:'passed'}},siteFingerprint:'current',manifestHash:'manifest',dist,htmlHashes:{'comics/':hash('checked page')},routes:[{route:'comics/',kind:'home'}],status:'ready'};
+ if(asset){await writeFile(path.join(root,dist,'comic.png'),'image bytes');report.routes.push({route:'comics/catalog/071/',kind:'catalog',pages:[{png:'comic.png'}]});report.publicAssets={'comic.png':{sha256:hash('image bytes'),bytes:11}};}
+ await writeJSON(path.join(directory,'report.json'),report);
+ if(managed)await sealComicStorage(root,directory,report);
  await writeJSON(path.join(directory,'manifest.json'),manifest);
- const calls=[],state={staged:[],commits:0,failPush:false,pushFailed:false};
+ const calls=[],state={staged:[],commits:0,head:'a'.repeat(40),remote:'a'.repeat(40),branch:dedicated?'codex/comics-fast-publish':'main',registered:true,failPush:false,pushFailed:false,failRecordPush:false,recordPushFailed:false};
  const gitCommand=async args=>{calls.push(args);const key=args.join(' ');
-  if(key==='branch --show-current')return 'main';if(key==='diff --cached --name-only')return state.staged.join('\n');
+  if(key==='branch --show-current')return state.branch;if(key==='diff --cached --name-only')return state.staged.join('\n');
+  if(key==='rev-parse --show-toplevel')return root;
+  if(key==='rev-parse --git-common-dir')return path.join(repositoryRoot,'.git');
+  if(key==='worktree list --porcelain')return state.registered?'worktree '+root+'\nHEAD '+state.head+'\nbranch refs/heads/'+state.branch+'\n':'';
   if(args[0]==='show')return args[1].endsWith('/comics.json')?'[]':'{"catalogs":[]}';
   if(key==='remote get-url origin')return 'https://github.com/owner/repo.git';
   if(args[0]==='status')return ' M src/data/comics.json\n?? '+run+'/report.json';
   if(args[0]==='add'){state.staged=args[2]===run?[run+'/report.json']:args.slice(2);return '';}
-  if(args[0]==='commit'){state.commits++;state.staged=[];return '';}
-  if(key==='rev-parse HEAD')return 'c'.repeat(40);
-  if(key==='ls-remote origin refs/heads/main')return 'c'.repeat(40)+'\trefs/heads/main';
-  if(args.includes('push')){if(state.failPush&&!state.pushFailed){state.pushFailed=true;throw Error('temporary connection failure');}return '';}
+  if(args[0]==='commit'){state.commits++;state.head=(args.at(-1).startsWith('Publish comics')?'c':'d').repeat(40);state.staged=[];return '';}
+  if(key==='rev-parse HEAD')return state.head;
+  if(key==='ls-remote origin refs/heads/main')return state.remote+'\trefs/heads/main';
+  if(args[0]==='merge-base')return '';
+  if(args[0]==='log')return args.includes('--format=%s')?(state.unrelatedRecord?'Unrelated edit':'Record comics publication verification [skip ci]'):run+'/report.json';
+  if(args.includes('push')){
+   if(managed)assert.equal(await exists(path.join(root,dist)),true,'build retained until record push finishes');
+   if(state.failPush&&!state.pushFailed){state.pushFailed=true;throw Error('temporary connection failure');}
+   if(args[0]==='push'&&state.failRecordPush&&!state.recordPushFailed){state.recordPushFailed=true;throw Error('record push connection failure');}
+   state.remote=state.head;return '';
+  }
   throw Error('Unexpected git operation: '+key);
  };
- const fetcher=async url=>url.startsWith('https://api.github.com/')?new Response(JSON.stringify({workflow_runs:[{id:1,head_sha:'c'.repeat(40),event:'push',name:'Build and deploy OpenAI Math Digest',status:'completed',conclusion:'success',html_url:'https://github.com/owner/repo/actions/runs/1'}]})):new Response('checked page');
+ const fetcher=async url=>url.startsWith('https://api.github.com/')?Response.json(url.includes('/jobs?')?{jobs:['build','deploy'].map(name=>({name,status:'completed',conclusion:'success'}))}:{workflow_runs:[{id:1,head_sha:'c'.repeat(40),head_branch:'main',path:'.github/workflows/pages.yml',event:'push',name:'Build and deploy OpenAI Math Digest',status:'completed',conclusion:'success',html_url:'https://github.com/owner/repo/actions/runs/1'}]}):new Response(url.endsWith('comic.png')?'image bytes':'checked page');
  return {root,run,directory,report,state,calls,gitCommand,fetcher,ready:async()=>readJSON(path.join(directory,'report.json'))};
 }
 
@@ -123,6 +140,132 @@ test('publication resumes after a failed push without duplicating the content co
  const f=await releaseFixture(t);f.state.failPush=true;await assert.rejects(publish(f.root,{...f,authorized:true}),/connection failure/);assert.equal(f.state.commits,1);
  const result=await publish(f.root,{...f,authorized:true});assert.equal(result.status,'published');assert.equal(f.state.commits,2);assert.equal((await readJSON(path.join(f.directory,'public-checks.json'))).passed,1);
  await publish(f.root,{...f,authorized:true,dryRun:true});assert.equal(f.state.commits,2);
+});
+
+test('an existing unregistered run stays unregistered and keeps its build after publication',async t=>{
+ const f=await releaseFixture(t);
+ assert.equal(await beginComicStorage(f.root,f.directory,f.report,{existing:true}),null);
+ await assert.rejects(assertEmptyComicStorage(f.root,f.directory,f.report),/unregistered build/);
+ await publish(f.root,{...f,authorized:true});
+ assert.equal(await readComicStorage(f.root,f.directory,f.report),null);
+ assert.equal(await readFile(path.join(f.root,f.report.dist,'comics/index.html'),'utf8'),'checked page');
+});
+
+test('an interrupted nonempty build is retained instead of being emptied on retry',async t=>{
+ const root=await temporary(t),directory=path.join(root,'coordination/comics/runs/interrupted'),report={};
+ const record=await beginComicStorage(root,directory,report);report.dist=record.dist;
+ await assertEmptyComicStorage(root,directory,report);
+ await writeFile(path.join(root,record.dist,'partial.html'),'partial user-visible evidence');
+ await assert.rejects(assertEmptyComicStorage(root,directory,report),/not empty/);
+ assert.equal(await readFile(path.join(root,record.dist,'partial.html'),'utf8'),'partial user-visible evidence');
+});
+
+test('only the new managed build is removed after publication verification and record push',async t=>{
+ const f=await releaseFixture(t,{managed:true,asset:true}),other=path.join(f.root,'tmp/unrelated');
+ await mkdir(other,{recursive:true});await writeFile(path.join(other,'keep'),'retained');
+ await publish(f.root,{...f,authorized:true});
+ const storage=await readComicStorage(f.root,f.directory,f.report);
+ assert.equal(storage.status,'cleaned');assert.ok(storage.bytes>0);
+ assert.equal(await exists(path.join(f.root,f.report.dist)),false);
+ assert.equal(await readFile(path.join(other,'keep'),'utf8'),'retained');
+ assert.ok(await exists(path.join(f.root,path.dirname(storage.dist),'.storage-owner.json')));
+ assert.ok(await exists(path.join(f.directory,'public-checks.json')));
+ assert.equal((await verify(f.root,{run:f.run,fetcher:f.fetcher})).passed,2);
+ const count=f.calls.length;
+ await publish(f.root,{...f,authorized:true,ready:async()=>{throw Error('must not rebuild');}});
+ assert.equal(f.calls.length,count,'a completed run does not publish or record twice');
+});
+
+test('status prints current managed usage and leaves legacy runs without a storage section',async t=>{
+ const script=fileURLToPath(new URL('./comics/run.mjs',import.meta.url));
+ const f=await releaseFixture(t,{managed:true});
+ await publish(f.root,{...f,authorized:true});
+ const status=JSON.parse((await command(process.execPath,[script,'status','--run',f.run],{root:f.root})).output);
+ assert.equal(status.storage.id,comicStorageArgs(f.root,f.directory).id);
+ assert.equal(status.storage.status,'cleaned');assert.ok(status.storage.bytes>0);
+ for(const key of ['before','prepared','after'])assert.ok(status.storage[key]);
+ const legacy=await releaseFixture(t);
+ assert.equal(Object.hasOwn(JSON.parse((await command(process.execPath,[script,'status','--run',legacy.run],{root:legacy.root})).output),'storage'),false);
+});
+
+test('failed record pushes retain the build and resume without a second content publication',async t=>{
+ const f=await releaseFixture(t,{managed:true});f.state.failRecordPush=true;
+ await assert.rejects(publish(f.root,{...f,authorized:true}),/record push connection/);
+ assert.equal(await exists(path.join(f.root,f.report.dist)),true);
+ assert.equal((await readComicStorage(f.root,f.directory,f.report)).status,'failed');
+ await publish(f.root,{...f,authorized:true,ready:async()=>{throw Error('record-only retry needs no build check');}});
+ assert.equal((await readComicStorage(f.root,f.directory,f.report)).status,'cleaned');
+ assert.equal(f.calls.filter(args=>args[0]==='commit'&&args.at(-1).startsWith('Publish comics')).length,1);
+});
+
+test('record-only retries recheck deployment and live content before deleting output',async t=>{
+ const f=await releaseFixture(t,{managed:true});f.state.failRecordPush=true;
+ await assert.rejects(publish(f.root,{...f,authorized:true}),/record push connection/);
+ const commits=f.state.commits;
+ await assert.rejects(publish(f.root,{...f,authorized:true,sleep:async()=>{},fetcher:async(url,options)=>url.startsWith('https://api.github.com/')?f.fetcher(url,options):new Response('changed live page')}),/verification failed/);
+ assert.equal(f.state.commits,commits);assert.equal(await exists(path.join(f.root,f.report.dist)),true);
+ await publish(f.root,{...f,authorized:true});
+ assert.equal((await readComicStorage(f.root,f.directory,f.report)).status,'cleaned');
+});
+
+test('workflow checks reject other branches, pull requests and skipped deployment jobs',async t=>{
+ const f=await releaseFixture(t);
+ for(const change of [{head_branch:'other'},{event:'pull_request'},{path:'.github/workflows/other.yml'},{head_sha:'e'.repeat(40)}]){
+  await assert.rejects(verifyWorkflow('owner/repo','c'.repeat(40),async(url,options)=>{
+   const data=await(await f.fetcher(url,options)).json();
+   return Response.json(data.workflow_runs?{workflow_runs:data.workflow_runs.map(r=>({...r,...change}))}:data);
+  }),/no successful Pages workflow/);
+ }
+ await assert.rejects(verifyWorkflow('owner/repo','c'.repeat(40),async(url,options)=>url.includes('/jobs?')?Response.json({jobs:[{name:'build',status:'completed',conclusion:'success'}]}):f.fetcher(url,options)),/successful build and deploy/);
+});
+
+test('a publication failure keeps its managed output for inspection',async t=>{
+ const f=await releaseFixture(t,{managed:true});f.state.failPush=true;
+ await assert.rejects(publish(f.root,{...f,authorized:true}),/connection failure/);
+ assert.equal(await exists(path.join(f.root,f.report.dist)),true);
+ assert.equal((await readComicStorage(f.root,f.directory,f.report)).status,'failed');
+});
+
+test('late user output changes block cleanup and preserve all files',async t=>{
+ const f=await releaseFixture(t,{managed:true});
+ await assert.rejects(publish(f.root,{...f,authorized:true,fetcher:async(url,options)=>{
+  if(!url.startsWith('https://api.github.com/'))await writeFile(path.join(f.root,f.report.dist,'user-note.txt'),'user work');
+  return f.fetcher(url,options);
+ }}),/added, replaced or changed/);
+ assert.equal(await readFile(path.join(f.root,f.report.dist,'user-note.txt'),'utf8'),'user work');
+ assert.equal(await readFile(path.join(f.root,f.report.dist,'comics/index.html'),'utf8'),'checked page');
+});
+
+test('a mismatched managed build target is refused before staging or sending',async t=>{
+ const f=await releaseFixture(t,{managed:true});
+ f.report.dist='tmp/wrong-target';await writeJSON(path.join(f.directory,'report.json'),f.report);
+ await assert.rejects(publish(f.root,{...f,authorized:true}),/does not match/);
+ assert.equal(f.calls.length,0);
+ assert.equal(await exists(path.join(f.root,'tmp/runs/comics',comicStorageArgs(f.root,f.directory).id,'dist')),true);
+});
+
+test('only the registered dedicated publisher can send HEAD to remote main',async t=>{
+ const f=await releaseFixture(t,{dedicated:true});
+ await publish(f.root,{...f,authorized:true});
+ assert.deepEqual(f.calls.filter(args=>args.includes('push')).map(args=>args.at(-1)),['HEAD:refs/heads/main','HEAD:refs/heads/main']);
+ const other=await releaseFixture(t);other.state.branch='codex/comics-fast-publish';
+ await assert.rejects(publicationTarget(other.root,other.gitCommand),/only in tmp\/comics-publisher/);
+ const unregistered=await releaseFixture(t,{dedicated:true});unregistered.state.registered=false;
+ await assert.rejects(publish(unregistered.root,{...unregistered,authorized:true}),/not registered/);
+ assert.ok(!unregistered.calls.some(args=>['add','commit','push'].includes(args[0])));
+});
+
+test('publisher retries reject changed remote heads and unrelated record commits',async t=>{
+ const f=await releaseFixture(t,{dedicated:true});f.state.failPush=true;
+ await assert.rejects(publish(f.root,{...f,authorized:true}),/connection failure/);
+ f.state.remote='e'.repeat(40);
+ await assert.rejects(publish(f.root,{...f,authorized:true}),/remote main changed/);
+ assert.equal(f.state.commits,1);
+ const records=await releaseFixture(t,{dedicated:true});records.state.failRecordPush=true;
+ await assert.rejects(publish(records.root,{...records,authorized:true}),/record push connection/);
+ records.state.unrelatedRecord=true;
+ await assert.rejects(publish(records.root,{...records,authorized:true}),/outside this run/);
+ assert.equal(records.state.commits,2);
 });
 
 test('public content mismatches fail and leave a failed verification record',async t=>{

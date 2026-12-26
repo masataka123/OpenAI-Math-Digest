@@ -1,5 +1,9 @@
 # OpenAI Math Digest の制作計画
 
+## 公開作業の容量管理
+
+解説版と漫画版は[共通手順](production/STORAGE.md)を使う。作業場所ごとに容量を測り、公開の確認後に専用の生成物を整理する。再開時は同じ作業場所の記録を確認し、作業用コピーを増やさない。
+
 ## 漫画掲載の入口（2026-10-24）
 
 漫画の追加・更新は [production/COMICS.md](production/COMICS.md) と [scripts/comics/README.md](scripts/comics/README.md) の共通処理を使う。取込み・登録・検査・画面確認・公開反映・記録をrun単位で管理し、一時スクリプトを毎回作り直さない。対象範囲の判断と目視は担当者が行う。漫画だけの追加では、通常記事の制作や冊子PDFの再生成を行わない。

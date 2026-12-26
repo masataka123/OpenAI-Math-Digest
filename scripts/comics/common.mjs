@@ -1,4 +1,5 @@
-import {readFile,writeFile,mkdir,rename,rm,access,readdir} from 'node:fs/promises';
+import {withPublisherLock} from '../storage/managed.mjs';
+import {readFile,writeFile,mkdir,rename,access,readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {spawn,spawnSync} from 'node:child_process';
@@ -36,17 +37,7 @@ export async function command(executable,args,{root,log,env={},timeout=300000}={
  return {startedAt,finishedAt:new Date().toISOString(),durationMs:Math.round(performance.now()-start),output};
 }
 export async function git(root,args){return (await command('git',args,{root})).output.trimEnd();}
-export async function withLock(root,work){
- const folder=path.join(root,'tmp/comics-pipeline.lock');await mkdir(path.dirname(folder),{recursive:true});
- try{await mkdir(folder);}catch(error){
-  if(error.code!=='EEXIST')throw error;
-  let owner;try{owner=await readJSON(path.join(folder,'owner.json'));}catch{throw Error('Comic pipeline lock has no owner; inspect '+folder);}
-  try{process.kill(owner.pid,0);throw Error('Another comic pipeline is running (pid '+owner.pid+').');}catch(check){if(check.code!=='ESRCH')throw check;}
-  await rm(folder,{recursive:true});await mkdir(folder);
- }
- await writeJSON(path.join(folder,'owner.json'),{pid:process.pid,startedAt:new Date().toISOString()});
- try{return await work();}finally{await rm(folder,{recursive:true,force:true});}
-}
+export const withLock=(root,work)=>withPublisherLock(root,'comics',work);
 
 export async function fingerprint(root,{exclude=()=>false,includeFull=false}={}){
  // Content hashes, including untracked author drafts, invalidate every old check.

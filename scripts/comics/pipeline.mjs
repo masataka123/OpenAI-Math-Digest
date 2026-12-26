@@ -8,6 +8,7 @@ import {checkPdfs} from './pdf-check.mjs';
 import {planEdition,lastEdition} from './editions.mjs';
 import {catalogIndex} from './catalog-index.mjs';
 import {hash,readJSON,writeJSON,exists,atomic,inside,relative,runtime,command,git,withLock,fingerprint,directoryHash} from './common.mjs';
+import {beginComicStorage,assertEmptyComicStorage,sealComicStorage,failComicStorage,comicStorageSummary} from './storage.mjs';
 
 export function runDirectory(root,name){
  if(!name)throw Error('Specify --run NAME (or the saved run directory).');
@@ -165,7 +166,7 @@ export async function inspectBuilt(root,directory,dist){
   ...fields.map(f=>({route:`${home}fields/${f.id}/`,kind:'field',ids:f.comics.map(c=>c.catalogId),...language})),
   ...targets.map(e=>({route:`${home}catalog/${e.catalogId}/`,kind:'catalog',catalogId:e.catalogId,pages:e.pages,supplement:e.supplement,targetUrls:e.targetPapers.map(p=>p.sourceUrl),...language})),
  ];
- const htmlHashes={},checks=[];
+ const htmlHashes={},publicAssets={},checks=[];
  for(const route of routes){const file=inside(dist,route.route+'index.html'),raw=await readFile(file,'utf8'),tree=fromHtml(raw);htmlHashes[route.route]=hash(raw);const links=nodes(tree,n=>n.type==='element'&&n.tagName==='a').map(n=>n.properties.href);const issues=[];
   if(route.kind==='catalog'){
    checkComicCredits(tree,route.pages,route.lang??'ja');
@@ -174,7 +175,10 @@ export async function inspectBuilt(root,directory,dist){
    if(route.supplement.status==='approved'){for(const p of route.supplement.text?.split('\n\n')??[])if(!text.includes(p))issues.push('Author text differs');}
    else if(english){if(raw.includes('id="iwai-notes"'))issues.push('Unexpected author supplement');}
    else if(!raw.includes('comic-pending'))issues.push('Missing author-pending status');
-   for(const page of route.pages)for(const asset of [page.png,page.webp].filter(Boolean))if(!await exists(inside(dist,asset)))issues.push('Missing image: '+asset);
+   for(const page of route.pages)for(const asset of [page.png,page.webp].filter(Boolean)){
+    if(!await exists(inside(dist,asset)))issues.push('Missing image: '+asset);
+    else if(!publicAssets[asset]){const data=await readFile(inside(dist,asset));publicAssets[asset]={sha256:hash(data),bytes:data.length};}
+   }
   }else if(route.kind==='home'){
    for(const id of ['about-comics-heading','comic-credits-heading']){
     if(!nodes(tree,n=>n.tagName==='h2'&&n.properties.id===id).length)issues.push('Missing h2: '+id);
@@ -183,7 +187,7 @@ export async function inspectBuilt(root,directory,dist){
   else if(route.kind==='entry'&&!links.includes('/OpenAI-Math-Digest/'+route.link))issues.push('Missing English comics entry');
   if(issues.length)throw Error(route.route+': '+issues.join(', '));checks.push({route:route.route,ok:true});
  }
- return {routes,htmlHashes,checks};
+ return {routes,htmlHashes,publicAssets,checks};
 }
 
 async function saveReport(directory,report){
@@ -196,8 +200,14 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
  const directory=runDirectory(root,run),manifestFile=path.join(directory,'manifest.json'),manifest=await readJSON(manifestFile),index=await catalogIndex(root,manifest.sourceDirectory);
  const bibliography=await readJSON(path.join(root,'src/data/comic-catalogs.json'));
  validateManifest(manifest,index,bibliography);
- const env=await runtime(root),signature=hash(await readFile(manifestFile)),report=await exists(path.join(directory,'report.json'))?await readJSON(path.join(directory,'report.json')):{version:1,createdAt:new Date().toISOString(),run:relative(root,directory),catalogIds:manifest.catalogs.map(e=>e.catalogId),steps:{}};
+ const existing=await exists(path.join(directory,'report.json'));
+ const report=existing?await readJSON(path.join(directory,'report.json')):{version:1,createdAt:new Date().toISOString(),run:relative(root,directory),catalogIds:manifest.catalogs.map(e=>e.catalogId),steps:{}};
+ if(report.release?.commit)throw Error('This run already has a publication commit; resume publish or use verify. Use a new run for new changes.');
+ const env=await runtime(root),signature=hash(await readFile(manifestFile));
  if(report.manifestHash&&report.manifestHash!==signature)throw Error('Manifest changed after preparation. Use a new run to preserve its previous evidence.');
+ const storage=await beginComicStorage(root,directory,report,{existing});
+ if(storage&&['published','cleaned'].includes(storage.status))throw Error('This managed run is already published. Use a new run for new changes.');
+ if(storage){report.dist=storage.dist;report.storage=comicStorageSummary(storage);}
  Object.assign(report,{manifestHash:signature,sourceFingerprint:index.sourceFingerprint,runtime:env,status:'preparing',error:null});
  // Serialize report writes while independent checks run in parallel. Drain
  // all active jobs before releasing the workspace lock on failure.
@@ -231,15 +241,21 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
     if(JSON.stringify(currentMeta)!==JSON.stringify(result.metadata))await writeJSON(metadataFile,result.metadata);
    }return {changed:result.changed};
   });
-  const signatureSite=await fingerprint(root),dist=path.join(root,'tmp/comics-pipeline',path.basename(directory),'dist');report.siteFingerprint=signatureSite;report.dist=relative(root,dist);
+  const signatureSite=await fingerprint(root),dist=storage?inside(root,storage.dist):path.join(root,'tmp/comics-pipeline',path.basename(directory),'dist');
+  if(!storage&&report.dist&&report.dist!==relative(root,dist))throw Error('Unregistered build path differs. Preserve it and prepare a new run.');
+  if(storage&&report.steps.build?.result?.outputHash){
+   if(report.steps.build.key!==signatureSite)throw Error('Managed build inputs changed. Use a new run to preserve the previous build.');
+   if(!await exists(dist)||await directoryHash(dist)!==report.steps.build.result.outputHash)throw Error('Managed build changed or is missing. Preserve this run and use a new run.');
+  }
+  report.siteFingerprint=signatureSite;report.dist=relative(root,dist);
   await together([
    step('tests',signatureSite,async()=>{const tests=(await readdir(path.join(root,'scripts'))).filter(f=>f.endsWith('.test.mjs')).map(f=>'scripts/'+f);await command(env.node,['--test',...tests],{root,log:path.join(directory,'tests.log')});return {log:'tests.log'};},[path.join(directory,'tests.log')]),
    step('image-tests',signatureSite,async()=>{await command(env.python,['-m','unittest','discover','-s','scripts/comics','-p','test_*.py'],{root,log:path.join(directory,'image-tests.log')});return {log:'image-tests.log'};},[path.join(directory,'image-tests.log')]),
    step('citations',signatureSite,async()=>{await command(env.node,['scripts/sync-citations.mjs','--check'],{root,log:path.join(directory,'citations.log')});return {log:'citations.log'};},[path.join(directory,'citations.log')]),
   ]);
   const buildKey=signatureSite;
-  if(report.steps.build?.result?.outputHash&&await exists(dist)&&await directoryHash(dist)!==report.steps.build.result.outputHash)delete report.steps.build;
-  await step('build',buildKey,async()=>{await command(env.node,['node_modules/astro/astro.js','build','--outDir',dist],{root,log:path.join(directory,'build.log')});return {dist:report.dist,outputHash:await directoryHash(dist)};},[path.join(dist,'comics/index.html')]);
+  if(!storage&&report.steps.build?.result?.outputHash&&await exists(dist)&&await directoryHash(dist)!==report.steps.build.result.outputHash)throw Error('Unregistered build changed. Preserve it and prepare a new run.');
+  await step('build',buildKey,async()=>{await assertEmptyComicStorage(root,directory,report);await command(env.node,['node_modules/astro/astro.js','build','--outDir',dist],{root,log:path.join(directory,'build.log')});return {dist:report.dist,outputHash:await directoryHash(dist)};},[path.join(dist,'comics/index.html')]);
   const outputKey=signatureSite+':'+report.steps.build.result.outputHash;
   await together([
    step('links',outputKey,async()=>{const result=await checkLinks({root:dist});await writeJSON(path.join(directory,'links.json'),result);if(result.errors.length)throw Error(result.errors.slice(0,5).join('\n'));return {pages:result.pages,checked:result.checked};},[path.join(directory,'links.json')]),
@@ -269,8 +285,9 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
   report.protection={unrelatedSiteFilesUnchanged:true,unrelatedComicsUnchanged:true,existingBibliographyUnchanged:true};
   if(finalSite.full!==signatureSite)throw Error('Site changed while being checked; resume for current inputs.');
   const reviewFile=path.join(directory,'review.json');let reviewed=false;if(await exists(reviewFile)){const review=await readJSON(reviewFile);reviewed=review.outputHash===report.steps.build.result.outputHash&&review.siteFingerprint===signatureSite&&review.manifestHash===signature&&review.status==='passed'&&review.manualReview?.approved===true;}
+  if(storage)report.storage=comicStorageSummary(await sealComicStorage(root,directory,report));
   report.status=reviewed?'ready':'awaiting-review';report.next=reviewed?'公開指示があれば publish --authorized。既存版の確認だけなら verify。':'serveで表示し、browser-review.mjsの共通検査と目視を実施。';report.lastInvocation={startedAt:invocationStarted,finishedAt:new Date().toISOString(),durationMs:Math.round(performance.now()-invocationClock),reusedStages:Object.entries(report.steps).filter(([,s])=>s.reused).map(([n])=>n)};await saveReport(directory,report);return report;
- }catch(error){report.status='failed';report.error=error.message;report.next='原因を修正し、同じ run で prepare を再実行。';await saveReport(directory,report);throw error;}
+ }catch(error){report.status='failed';report.error=error.message;report.next='原因を修正し、同じ run で prepare を再実行。入力・生成物が変わった場合は新しいrunを使う。';if(storage)try{report.storage=comicStorageSummary(await failComicStorage(root,directory,report));}catch(storageError){report.storageError=storageError.message;}await saveReport(directory,report);throw error;}
 });}
 
 export async function assertReady(root,directory){

@@ -68,3 +68,13 @@ test('unexpected runner exception is timed and recorded as a failed step',async(
  await assert.rejects(runPreparation({catalog:'357',run:async()=>{throw Error('launch failed');},record:async state=>{final=structuredClone(state);}}),/citations failed/);
  assert.equal(final.status,'failed');assert.equal(final.steps[0].exitCode,1);assert.ok(final.steps[0].seconds>=0);
 });
+test('handoff records capacity observations and keeps stage-2 dist separate from release cleanup',()=>{
+ const state={catalog:'357',status:'automated-checks-passed',steps:[],pdf:'reused',storageUsage:{before:{projectBytes:2e9,tmpBytes:1e9,freeBytes:8e9,warnings:['空き容量に注意']},after:{projectBytes:3e9,tmpBytes:2e9,freeBytes:7e9,warnings:['空き容量に注意']}}};
+ const md=renderHandoff(state,'/execution');
+ assert.match(md,/開始前 \| 2\.00 GB \| 1\.00 GB \| 8\.00 GB/);
+ assert.match(md,/終了後 \| 3\.00 GB \| 2\.00 GB \| 7\.00 GB/);
+ assert.match(md,/共通distを再利用/);assert.match(md,/共通distや過去の成果物を自動削除しません/);
+ assert.match(md,/storage:publisher -- --kind catalog/);assert.match(md,/catalog:release -- prepare --catalog 357/);
+ assert.match(md,/catalog:release -- verify --run <run>/);assert.match(md,/GitHub Actionsのbuild\/deploy成功と実サイトのハッシュ一致/);
+ assert.equal(md.match(/空き容量に注意/g).length,1);
+});

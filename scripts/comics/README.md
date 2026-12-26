@@ -28,7 +28,11 @@ PNGというファイル名でも実体がJPEGの場合は原本のバイト列�
 npm run comics:prepare -- --run batch-name
 ```
 
-原本保存・同一画素の画像変換・登録・既存内容の保持・テスト・引用・ビルド・リンク・既存PDF検査・表示対象の照合を実行する。PDFは生成しない。`report.json` と `HANDOFF.md` が唯一の機械記録。別の文書へ数値・SHAを転記しない。`lastInvocation` は今回の処理時間、各工程の `durationMs` はその工程を最後に実行した時間。AIの操作間隔・対象範囲の判断・目視は別の時間である。
+原本保存・同一画素の画像変換・登録・既存内容の保持・テスト・引用・ビルド・リンク・既存PDF検査・表示対象の照合を実行する。PDFは生成しない。工程と再開操作の機械記録は `report.json` と `HANDOFF.md` を参照し、別の文書へ数値・SHAを転記しない。`lastInvocation` は今回の処理時間、各工程の `durationMs` はその工程を最後に実行した時間。AIの操作間隔・対象範囲の判断・目視は別の時間である。
+
+新しい準備runのビルド先は `tmp/runs/comics/<storage-id>/dist/`。storage-idは公開runの相対パスから決まり、同名の別ディレクトリと混同しない。生成前・生成後・公開後の容量は共通管理の `storage.json` に記録する。`comics:status`・`prepare`・`publish` の結果には、登録済みの場合だけ `storage` のID・状態・出力容量・`before` / `prepared` / `after` を表示する。詳細なファイル台帳と `.storage-owner.json` は管理領域に残し、別文書へ転記しない。
+
+登録済みの出力を再ビルドで空にしない。同じ入力・同じ生成物なら成功したbuildを再利用する。中断時の部分出力、入力や出力の変更を検出した場合は保持して停止するので、新しいrun名で準備する。従来の `report.json` があり共通管理へ未登録のrunは、以前のビルド先を保持し、自動削除へ取り込まない。旧runの再ビルドが必要な場合も新しいrunを使う。
 
 差替えはカタログ・言語ごとに掲載中の全ページの最大版を調べ、次の版を自動で割り当てる。明示する場合は `plan --edition v2` 等で既存より新しい版を指定する。原本のSHAが同じページは再圧縮せず、制作日・モデルを維持する。確認記録は新しい先頭原本のSHAと当該runの `EDITORIAL.md`（なければ `HANDOFF.md`）を参照する。旧原本・旧掲載画像は保持する。差替えでも本人の補足は保持する。新規登録の補足は `awaiting-author` / 本文null。補足をAIで埋めない。
 
@@ -80,7 +84,13 @@ npm run comics:publish -- --run batch-name --authorized
 
 対象データ・実際に生成/確認した画像・当該runの記録だけをcommit/pushし、GitHub Actionsを待つ。該当する公開ワークフローの成功を確認し、公開HTML・画像の一致を検査する。配信直後に一致しないURLだけを最大2回再確認し、なお一致しなければ失敗として記録する。最後の記録用commitはskip ciで二度目の配信を起こさない。その他の変更を一括stageせず、既存の他のstaged変更があれば停止する。現在の入力・出力・画面確認が一致しなければ公開しない。
 
+通常の公開元は `main`。専用の登録済みworktree `tmp/comics-publisher` とそのブランチ `codex/comics-fast-publish` も使用できる。共通の `npm run storage:publisher -- --kind comics` で登録・ブランチ・変更状態を確認し、必要な準備をその作業場所で行う。専用ブランチからの送信は `HEAD:refs/heads/main` を明示する。別の作業場所やブランチは拒否し、新規公開前にremote mainとの一致、再開時に保存した公開commitと当該runだけの記録commitを確認する。強制pushは行わない。
+
+新規の管理runは、対象SHA・push/main・Pagesワークフローとbuild/deploy両ジョブの成功、実サイトの一致、公開記録のcommit/pushがすべて完了した後だけ、そのrun専用の `dist` を自動削除する。原本・掲載画像・PDF・画面・ログ・公開記録・管理台帳は残す。失敗・中断・未公開runは削除しない。台帳と実体の一致を確認できない場合も保持する。最初に成功した照合は `publication-receipt.json`、直近の照合は `public-checks.json` に保存する。
+
 `publish --authorized --dry-run` は送信計画の確認だけで、stage・commit・pushしない。既存版の確認は `verify --run batch-name`。新規画像なしの再確認で既存漫画を再公開しない。
+
+記録pushの失敗後は同じ `publish` を再実行する。対象SHAのActionsと実サイトを再照合してから記録保存・後処理を再開し、完了済みの本文commitを作り直さない。削除済みrunの `publish` は完了記録を返す。`verify` は保存したHTML・画像のハッシュを使い、削除後も対象SHAのActionsと実サイトを再確認できる。既存runを新たな公開用ビルドへ戻す操作には使わない。
 
 失敗・中断したときは `HANDOFF.md` を読み、同じrunで該当コマンドを再実行する。成功した同一版の検査は再利用し、画像は再変換せず画素を照合する。入力が変われば検査を更新し、manifest自体を変更する場合は新しいrunを作る。実行中の二重操作はロックで止め、終了済みプロセスのロックは次回に回収する。
 

@@ -2,6 +2,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import path from 'node:path';
+import {formatBytes} from './storage/usage.mjs';
 
 const exec=promisify(execFile);
 export async function gitSnapshot(root){
@@ -60,10 +61,16 @@ export function renderHandoff(state,directory){
  const pdfs=state.artifacts?.pdfs??[];
  const browser=state.artifacts?.browser;
  const runtime=state.runtime;
+ const usage=state.storageUsage;
+ const usageRow=(label,value)=>`| ${label} | ${formatBytes(value?.projectBytes)} | ${formatBytes(value?.tmpBytes)} | ${formatBytes(value?.freeBytes)} |`;
  return `# カタログ${state.catalog}：第2段階の機械処理引継ぎ\n\n`+
  `- 状態：${status}\n- 実行ID：${path.basename(directory)}\n- 作業場所：${state.workspace??'未取得'}\n- 開始：${state.startedAt}\n- 終了：${state.finishedAt??'未終了'}\n- 総所要時間：${state.totalSeconds??'未確定'} 秒（このコマンドの実行時間。読解・執筆時間は含まない）\n- 開始時Git：${git(state.gitStart)}\n- 終了時Git：${git(state.gitEnd)}\n\n`+
  `Git情報だけでは未コミット成果物の同一性を保証しません。画面記録のHTMLハッシュとPDFハッシュを参照し、検査後に変更した対象は再検査してください。\n\n`+
  (runtime?`## 実行環境\n\n- Node：${cell(runtime.node)} (${cell(runtime.nodeVersion)})\n- Pythonの選択値：${cell(runtime.python)}\n- Chromeの選択値：${cell(runtime.browser)}\n- 設定ファイル：${link('tmp/pdf-runtime.json',runtime.settingsFile)}（存在する場合のみ読み込む）\n\n実行時の選択値です。Python・Chromeの起動成功は該当工程のログを参照してください。次回はこの環境と下記コマンドを確認し、変更やエラーがある場合だけ再調査します。\n\n`:'')+
+ `## 容量と公開用の作業場所\n\nこの第2段階は作業場所の共通distを再利用します。今回のHANDOFF・ログ・画像一覧は残し、共通distや過去の成果物を自動削除しません。\n\n`+
+ `| 計測時点 | 作業場所全体 | tmp | ディスク空き |\n|---|---:|---:|---:|\n${usageRow('開始前',usage?.before)}\n${usageRow('終了後',usage?.after)}\n\n`+
+ [...new Set([...(usage?.before?.warnings??[]),...(usage?.after?.warnings??[])])].map(w=>'- 容量：'+cell(w)+'\n').join('')+
+ `\n第3段階では、同じ公開用チェックアウトを再利用します。\`npm run storage:publisher -- --kind catalog\`で案内されるきれいな作業場所を使い、公開対象コミットのHEADで\`npm run catalog:release -- prepare --catalog ${state.catalog}\`を実行してください。run ID、HEAD、対象の日英ページ・PDF・資産のハッシュを記録し、出力は\`tmp/runs/catalog/<run>/dist\`へ限定します。第2段階のPDF内容・画面の目視確認を置き換える工程ではありません。\n\n公開指示に基づくpushは別工程です。対象版のPages反映後に、同じHEADとrun IDで\`npm run catalog:release -- verify --run <run>\`を実行します。対象コミットのGitHub Actionsのbuild/deploy成功と実サイトのハッシュ一致を取得できた場合だけ、そのrunに登録したdistを削除します。失敗時は出力と記録を残すので、原因を確認して同じverifyを再実行してください。毎回のgit archive展開や、公開時のサイト全体コピーは不要です。\n\n`+
  `## 工程結果\n\n| 工程 | 結果 | 秒 | 証拠 |\n|---|---|---:|---|\n${stepRows}\n\n`+
  `未掲載の工程は未実施です。${state.activeStep?`実行中または停止工程：${state.activeStep}。`:''}${state.failedStep?`失敗工程：${state.failedStep}。`:''}\n${state.error?'\nエラー：'+cell(state.error)+'\n':''}\n`+
  `## 成果物と検査記録\n\n- ${link('全体記録（JSON）','report.json')}\n- PDF処理：${({generated:'再生成',reused:'再利用','not-checked':'未照合','regeneration-required':'再生成が必要'})[state.pdf]??state.pdf}\n- 以下は版情報の値です。今回のPDF照合：${pdfChecked?'成功':'未完了'}。紙面の目視確認は含みません。\n`+
