@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-27T04:52:04.030Z",
+  "sourceCommit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "sourceDirectory": "coordination/comics/source/20261221",
+  "catalogs": [
+    {
+      "catalogId": "021",
+      "edition": "v1",
+      "scope": "選んだ素数の倍数を覆い隠すと、残った整数どうしの間隔はどこまで広がるでしょうか。2、3、5 を使った例から考えます。",
+      "pages": [
+        {
+          "input": {
+            "file": "/Users/iwai/Desktop/2026_10_chatGPTの世界/2026_1020_comics_openAI/アーカイブ.zip",
+            "member": "Catalog_021.png"
+          },
+          "sha256": "09820ec3454341da6c56cf141f37f4b7974dea87b08a35659b0d8c9e7d3cd42a",
+          "width": 2480,
+          "height": 3508,
+          "reading": {
+            "audience": "general",
+            "fileDate": "2026-12-26"
+          }
+        }
+      ],
+      "field": {
+        "name": "数論",
+        "official": "Number theory",
+        "page": 2
+      },
+      "title": {
+        "ja": "ヤコブスタール関数の二次上界",
+        "en": "A quadratic bound for Jacobsthal's function"
+      },
+      "targetSourcePaths": [
+        "preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf"
+      ],
+      "supplement": {
+        "status": "approved",
+        "author": "岩井雅崇",
+        "text": "これぞ一般向け。素数を k 個選んで、それらの倍数を全部消す。残った整数の間隔は、一番広いところでも、ある定数×k の2乗以下である。\n\nこれ面白いけど、普通こんなこと考えないし、こんな評価が成り立つとも思わないよなー。",
+        "receivedOn": "2026-12-27"
+      }
+    },
+    {
+      "catalogId": "092",
+      "edition": "v1",
+      "scope": "9マスを4枚のマットで覆う例から、同じ形の凸体を平行移動して空間を覆うときの平均の重なりを考えます。",
+      "pages": [
+        {
+          "input": {
+            "file": "/Users/iwai/Desktop/2026_10_chatGPTの世界/2026_1020_comics_openAI/アーカイブ.zip",
+            "member": "Catalog_092.png"
+          },
+          "sha256": "954926cc8da045c1a46526876652c6a554a03dcca0a1773c618c188e9b68d78f",
+          "width": 2480,
+          "height": 3508,
+          "reading": {
+            "audience": "general",
+            "fileDate": "2026-12-26"
+          }
+        }
+      ],
+      "field": {
+        "name": "凸幾何学・距離幾何学",
+        "official": "Convex and metric geometry",
+        "page": 11
+      },
+      "title": {
+        "ja": "凸体の被覆密度の最適なオーダー",
+        "en": "The optimal order of convex-body covering density"
+      },
+      "targetSourcePaths": [
+        "preprints/A-single-lattice-covering-bound-of-order-n-log-n-September-23-2026/paper.pdf",
+        "preprints/Translative-covering-densities-of-order-n-log-n-September-23-2026/paper.pdf"
+      ],
+      "supplement": {
+        "status": "approved",
+        "author": "岩井雅崇",
+        "text": "ほえー。何となくわかるようでわからん定理。\n\n漫画の例だと、真ん中のマスには4枚重なっているけど、9マス全体で平均すると約1.8枚。これを n 次元で考えたとき、一番覆いにくい形だと、どんなにうまく並べても平均で n log n 枚くらいは必要になるってことかな？",
+        "receivedOn": "2026-12-27"
+      }
+    },
+    {
+      "catalogId": "110",
+      "edition": "v1",
+      "scope": "噴水に向かうのは花屋と本屋のどちらの配達員か。次の依頼を知らずに配達員を選ぶ場合と、依頼の順番をすべて知っている場合の総移動距離を比べます。",
+      "pages": [
+        {
+          "input": {
+            "file": "/Users/iwai/Desktop/2026_10_chatGPTの世界/2026_1020_comics_openAI/アーカイブ.zip",
+            "member": "Catalog_110.png"
+          },
+          "sha256": "35c68e6696d716b0e56af15216b37794cab4dbec08704249e6d7a3569ef9ea13",
+          "width": 2480,
+          "height": 3508,
+          "reading": {
+            "audience": "general",
+            "fileDate": "2026-12-26"
+          }
+        }
+      ],
+      "field": {
+        "name": "理論計算機科学",
+        "official": "Theoretical computer science",
+        "page": 13
+      },
+      "title": {
+        "ja": "ランダム化 k-サーバー問題",
+        "en": "Optimal-order randomized k-server on arbitrary metrics"
+      },
+      "targetSourcePaths": [
+        "preprints/Squared-logarithmic-randomized-k-server-on-arbitrary-metrics-September-24-2026/Squared-logarithmic-randomized-k-server-on-arbitrary-metrics-September-24-2026.pdf"
+      ],
+      "supplement": {
+        "status": "approved",
+        "author": "岩井雅崇",
+        "text": "この漫画、ちょっと説明不足かも。\n\n噴水と花屋に、この順番で配達の依頼が来るとする。「花屋にいる配達員が噴水に行って、そこから花屋に戻ってくる」よりも、「本屋にいる配達員が噴水に行く」だけの方が効率がよい。花屋にはもともと配達員がいるからである。\n\nでも、これは「噴水の次に花屋に配達の依頼が来る」とアレンがあらかじめ知っているからできることである。次の依頼が本屋だったら、話は逆になる。次にどこから依頼が来るか知らないニーナには、どちらがよいかわからない。そこで、ランダムに配達員を選ぶことを考える。\n\nじゃあ、ランダムに配達員を動かしたニーナは、全部知っているアレンと比べて、平均でどれくらい余計に移動することになるのだろうか？\n\n配達員が k 人いて、漫画のように全員が別々の場所からスタートするとする。誰を動かすかの確率をうまく決めれば、どんな順番で依頼が来ることになっていても、ニーナの総移動距離の期待値をアレンの最短移動距離の C(log(k+1))² 倍以下に抑えられるのである。",
+        "receivedOn": "2026-12-27"
+      }
+    },
+    {
+      "catalogId": "148",
+      "edition": "v1",
+      "scope": "リボンを縮めて重ねる例から、重なりによって失われる情報と自己相似測度のハウスドルフ次元の関係をたどります。",
+      "pages": [
+        {
+          "input": {
+            "file": "/Users/iwai/Desktop/2026_10_chatGPTの世界/2026_1020_comics_openAI/アーカイブ.zip",
+            "member": "Catalog_148.png"
+          },
+          "sha256": "279a20ee140358069257bfa0ccac08006086f0940d073b7d5f942b1845adacf4",
+          "width": 2480,
+          "height": 3508,
+          "reading": {
+            "audience": "graduate",
+            "fileDate": "2026-12-26"
+          }
+        }
+      ],
+      "field": {
+        "name": "力学系・エルゴード理論",
+        "official": "Dynamical systems and ergodic theory",
+        "page": 17
+      },
+      "title": {
+        "ja": "実直線上の自己相似測度の次元公式",
+        "en": "The dimension formula for self-similar measures on the line"
+      },
+      "targetSourcePaths": [
+        "preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026/main.pdf"
+      ],
+      "supplement": {
+        "status": "approved",
+        "author": "岩井雅崇",
+        "text": "これわからん。漫画にすればわかるかと思ったが、そもそもの動機がよくわからんかった。",
+        "receivedOn": "2026-12-27"
+      }
+    },
+    {
+      "catalogId": "149",
+      "edition": "v1",
+      "scope": "二酸化窒素と四酸化二窒素の反応を例に、時間がたっても各物質の濃度がゼロに近づきすぎない条件を考えます。",
+      "pages": [
+        {
+          "input": {
+            "file": "/Users/iwai/Desktop/2026_10_chatGPTの世界/2026_1020_comics_openAI/アーカイブ.zip",
+            "member": "Catalog_149.png"
+          },
+          "sha256": "a541fbf110789e2d1a3b8ee6de42f8122d4eb0e1c0ef5e58ff6081d6ee5fcc13",
+          "width": 2480,
+          "height": 3508,
+          "reading": {
+            "audience": "general",
+            "fileDate": "2026-12-26"
+          }
+        }
+      ],
+      "field": {
+        "name": "力学系・エルゴード理論",
+        "official": "Dynamical systems and ergodic theory",
+        "page": 17
+      },
+      "title": {
+        "ja": "弱可逆な反応ネットワークの永続性",
+        "en": "Permanence for weakly reversible reaction networks"
+      },
+      "targetSourcePaths": [
+        "preprints/Uniform-Permanence-in-Weakly-Reversible-Mass-Action-Systems-October-5-2026/permanence.pdf"
+      ],
+      "supplement": {
+        "status": "approved",
+        "author": "岩井雅崇",
+        "text": "びっくりした。化学に関わる数学もOpenAIカタログにあったみたいである。化学反応について、ガチの数学でいろいろわかるんですね。化学と数学って結構離れていると勝手に思っていた。どうやって定式化して解決しているんですかね？",
+        "receivedOn": "2026-12-27"
+      }
+    },
+    {
+      "catalogId": "239",
+      "edition": "v1",
+      "scope": "成分が 1 と −1 の対称行列について、行列式が 0 になる確率が行列のサイズとともにどのくらい速く減るかを調べます。",
+      "pages": [
+        {
+          "input": {
+            "file": "/Users/iwai/Desktop/2026_10_chatGPTの世界/2026_1020_comics_openAI/アーカイブ.zip",
+            "member": "Catalog_239.png"
+          },
+          "sha256": "f702ce916cb0f2153dd1b03af89ea196b957ae2035b726dbb1031e20dc384b50",
+          "width": 2480,
+          "height": 3508,
+          "reading": {
+            "audience": "graduate",
+            "fileDate": "2026-12-26"
+          }
+        }
+      ],
+      "field": {
+        "name": "確率論・統計力学",
+        "official": "Probability and statistical mechanics",
+        "page": 24
+      },
+      "title": {
+        "ja": "ランダムな対称符号行列が特異になる確率",
+        "en": "Sharp singularity rates for symmetric sign matrices"
+      },
+      "targetSourcePaths": [
+        "preprints/The-sharp-exponential-rate-of-singularity-for-symmetric-Bernoulli-matrices-October-3-2026/symmetric-bernoulli-singularity.pdf"
+      ],
+      "supplement": {
+        "status": "approved",
+        "author": "岩井雅崇",
+        "text": "ランダムな n 次対称行列の対角成分と上三角成分を、それぞれ独立に、等確率で 1 か −1 に決める。\n\nこういう行列の行列式が0になる確率って低そうだし、まあ n を無限大に飛ばしたら0だろうと思うのが普通である。じゃあ、その確率を 1/n 乗してから n を無限大に飛ばすとどうなるのか？\n\n答えは 1/2 である。これは確かになるほどなーと思った。",
+        "receivedOn": "2026-12-27"
+      }
+    },
+    {
+      "catalogId": "263",
+      "edition": "v1",
+      "scope": "原子や分子は、中性のときより何個多く電子をつなぎとめておけるでしょうか。余分な電子の数の上限を扱います。",
+      "pages": [
+        {
+          "input": {
+            "file": "/Users/iwai/Desktop/2026_10_chatGPTの世界/2026_1020_comics_openAI/アーカイブ.zip",
+            "member": "Catalog_263.png"
+          },
+          "sha256": "78b8e3702fc142e3f2b628cbf1c076e1f959aad6abbb425ab103b09456de7815",
+          "width": 2480,
+          "height": 3508,
+          "reading": {
+            "audience": "general",
+            "fileDate": "2026-12-26"
+          }
+        }
+      ],
+      "field": {
+        "name": "数理物理学",
+        "official": "Mathematical physics",
+        "page": 30
+      },
+      "title": {
+        "ja": "イオン化予想と一般化イオン化予想",
+        "en": "The ionization and generalized ionization conjectures"
+      },
+      "targetSourcePaths": [
+        "preprints/Uniform-excess-charge-for-Coulomb-molecules-and-the-outer-radius-of-neutral-atoms-September-24-2026/paper.pdf"
+      ],
+      "supplement": {
+        "status": "approved",
+        "author": "岩井雅崇",
+        "text": "漫画149と同じくびっくりした。化学に関わる数学もOpenAIカタログにあったみたいである。今度はもっと物理に近い数学である。原子とか高校物理以来、全く触れていなかった。物理難しい……。\n\nちなみに、理論物理学者も数学者と同様にAIの影響を受けているらしい。以前、取材を受けたときに、記者の方が、理論物理学の人もAIの進歩にショックを受けて落ち込んでいたが、最近はAIを使ってやっていこうという方向にシフトしている、と言っていた気がする。うーん、数学者もそうなっていくんですかね？\n\n私はこだわりがなさすぎるので、「研究手法、数学にやりがいを感じるポイント、業績の評価方法など、今までのやり方でうまくいかなければ、方法や考え方を変えてアップデートしていけばいいんじゃない？」と思うんだけど。まあ、ここまでこだわりがなく、適当な数学者は少ないかもしれない。\n\nAIのおかげで、周りの数学者の数学に対する思いを聞く機会が増えたが、みんな結構真面目に考えていて偉いなーっと思った。私のAIに対する意見は「未来はわかんないからAIで遊ぼう」ですからね。",
+        "receivedOn": "2026-12-27",
+        "links": [
+          {
+            "label": "漫画149",
+            "href": "comics/catalog/149/"
+          }
+        ]
+      }
+    },
+    {
+      "catalogId": "266",
+      "edition": "v1",
+      "scope": "複素6次元空間で、異なる基底から選んだどの2本のベクトルも内積の絶対値が同じになるように、正規直交基底を何組取れるかを考えます。",
+      "pages": [
+        {
+          "input": {
+            "file": "/Users/iwai/Desktop/2026_10_chatGPTの世界/2026_1020_comics_openAI/アーカイブ.zip",
+            "member": "Catalog_266.png"
+          },
+          "sha256": "11b0891e86d19a846d6bb7f92635665fcb44d36a0a585924fb0e07831fc0747e",
+          "width": 2480,
+          "height": 3508,
+          "reading": {
+            "audience": "graduate",
+            "fileDate": "2026-12-26"
+          }
+        }
+      ],
+      "field": {
+        "name": "数理物理学",
+        "official": "Mathematical physics",
+        "page": 30
+      },
+      "title": {
+        "ja": "6次元の相互不偏基底は最大3組",
+        "en": "Exactly three mutually unbiased bases in dimension six"
+      },
+      "targetSourcePaths": [
+        "preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026.pdf"
+      ],
+      "supplement": {
+        "status": "approved",
+        "author": "岩井雅崇",
+        "text": "これ、問題の意味だけなら大学1年生でもわかる。でも、2次元から順番に見ていくと、最初につまずいたのが6次元だったらしい。何だこの問題。人類にとって線形代数は難しいってことですかね？",
+        "receivedOn": "2026-12-27"
+      }
+    },
+    {
+      "catalogId": "370",
+      "edition": "v1",
+      "scope": "重みのないレーン–エムデン系で、空間全体に正の定常解が存在する条件を、山の形と臨界双曲線を手がかりに考えます。",
+      "pages": [
+        {
+          "input": {
+            "file": "/Users/iwai/Desktop/2026_10_chatGPTの世界/2026_1020_comics_openAI/アーカイブ.zip",
+            "member": "Catalog_370.png"
+          },
+          "sha256": "b48974215bb6ced030cf490cdf5b081a9c58dcd44469db4effb8bd5c088519fa",
+          "width": 2480,
+          "height": 3508,
+          "reading": {
+            "audience": "graduate",
+            "fileDate": "2026-12-26"
+          }
+        }
+      ],
+      "field": {
+        "name": "偏微分方程式",
+        "official": "Partial differential equations",
+        "page": 41
+      },
+      "title": {
+        "ja": "レーン–エムデン系とエノン–レーン–エムデン系の劣臨界予想",
+        "en": "The Lane–Emden and Hénon–Lane–Emden conjectures"
+      },
+      "targetSourcePaths": [
+        "preprints/The-Subcritical-Henon-Lane-Emden-Conjecture-September-24-2026/paper.pdf"
+      ],
+      "supplement": {
+        "status": "approved",
+        "author": "岩井雅崇",
+        "text": "反応系の話。なるほど、臨界双曲線の下側では、動径解が存在しないことは以前からわかっていたが、今回、動径対称性を仮定しなくても正の解が存在しないことが一般にわかったということか。\n\n漫画でいうと、山が一つの動径対称な解が存在しないことはわかっていた。じゃあ峰を二つにしたらどうかというと、それもダメ。というか、どんな形でもダメなのか。\n\nじゃあ、そもそも空間全体で両方の濃度が正のまま、拡散と生成が釣り合う状態が存在するのは、臨界双曲線上とその上側だけってことですかね？",
+        "receivedOn": "2026-12-27"
+      }
+    }
+  ]
+}
