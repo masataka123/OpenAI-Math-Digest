@@ -47,7 +47,8 @@ drafts/catalog-NNN/<paper-id>/
 
 ```text
 OpenAI Math Digest のカタログ{{NNN}}、担当{{担当名}}をお願いします。
-作業先は /Users/iwai/Desktop/GitHub/OpenAI-Math-Digest です。
+作業先は /Users/iwai/Developer/GitHub/OpenAI-Math-Digest です。
+本部が指定した作業先を再利用し、リポジトリの複製は作らず、対象原典と確認記録の保存先を本部へ引き継いでください。
 数学の執筆担当としてgpt-6-astra / highを明示指定します。production/MODEL_ROLES.mdに従い、指定できない場合は代替で進めず報告してください。実際の指定を制作記録に残してください。
 production/FORMAT_CONTRACT.mdの4項目を必須として、AGENTS.md、PROJECT_PLAN.md、production/README.md、coordination/catalog-{{NNN}}/README.mdと、この指示書{{パス}}を読み、割り当てられた全記事を順次作成してください。
 日英本文・図・出典・状態記録を担当フォルダへ保存してください。初稿は1本最大60分で区切り、次の担当記事へ進んでください。1本ごとに成果物、確認範囲、未完成、本部への申し送りをこのチャットへ報告してください。
@@ -57,7 +58,8 @@ production/FORMAT_CONTRACT.mdの4項目を必須として、AGENTS.md、PROJECT_
 
 ```text
 OpenAI Math Digest のカタログ{{NNN}}、執筆者とは別の数学的内容点検を担当してください。
-作業先：/Users/iwai/Desktop/GitHub/OpenAI-Math-Digest
+作業先：/Users/iwai/Developer/GitHub/OpenAI-Math-Digest
+production/STORAGE.md に従い、本部と同じ原典を再利用し、作業用の全体コピーは作らないでください。
 指定：gpt-6-astra / high。指定できなければ代替で進めず報告してください。
 AGENTS.md、production/README.md、production/MODEL_ROLES.md、production/FORMAT_CONTRACT.mdと担当指示書{{パス}}を読み、{{対象原稿・原典台帳のパス}}を確認してください。
 公式原典から主要結果の仮定・量化・全結論、独立した証明節の主張、帰着、直接入力の記述と適用条件、日英・図・カタログ案内の数学的対応を照合してください。外部結果の証明の再帰検証や記事全文の再執筆は行わず、修正点を執筆担当へ返してください。

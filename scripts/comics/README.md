@@ -4,6 +4,8 @@
 
 ## 入口
 
+先に [容量管理の手順](../../production/STORAGE.md) で常設の作業場所を確認する。OS一時領域へ複製しない。対象確定後は `npm run storage:sources -- --manifest coordination/comics/runs/RUN/manifest.json` で原典を選ぶ。実行名を置き換え、必要時だけ `--fetch` を付ける。終了時に storage:report と storage:receipt で確認し、管理外の資料は保全して引き継ぐ。
+
 ```sh
 npm run comics:plan -- --run batch-name --input /absolute/path/to/images.zip
 ```

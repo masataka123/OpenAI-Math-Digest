@@ -2,10 +2,11 @@
 
 - ユーザーとの会話は日本語。サイト記事は日本語版・英語版を用意する。
 - 解説版・漫画版の公開では production/STORAGE.md に従う。公開用の作業場所を再利用し、実行ごとの全体コピーを作らない。公開先の確認後、その実行専用の登録済み出力だけを共通処理で整理し、容量と整理状態を報告する。未公開・作業中・検査記録・管理外のファイルは保持する。
+- 制作開始時と終了時は npm run storage:report で容量と一時領域を確認する。OS一時領域へ複製しない。専用の作業先は storage:publisher で照合し、原典は対象分だけ取得する。独自の入力・検証記録は永続的な場所へ保全し、.digest-private は公開しない。
 - 最初に PROJECT_PLAN.md を読む。既存の試作は完成記事ではない。
 - 新規カタログの制作は production/README.md とそこから参照する制作セットを使う。過去のカタログ固有の担当・公開許可・固定の分類数は引き継がない。現在のユーザー指示を優先する。
 - 新規記事・カタログの引用は production/CITATIONS.md に従う。表示名・結果番号・誌面/PDFページを共通記録から本文とTeXへ生成する。記事担当ごとに引用記録を分け、公開前にcheck:citationsと033・034との表示比較を行う。
-- 独立した GitHub リポジトリと GitHub Pages を使う。採用名称は OpenAI Math Digest。ユーザーが用意した作業先は /Users/iwai/Desktop/GitHub/OpenAI-Math-Digest。旧名称 geometry-proof-atlas は試作時のものなので移行時に更新する。
+- 独立した GitHub リポジトリと GitHub Pages を使う。採用名称は OpenAI Math Digest。ユーザーが用意した作業先は /Users/iwai/Developer/GitHub/OpenAI-Math-Digest。旧名称 geometry-proof-atlas は試作時のものなので移行時に更新する。
 - Geometry Paper Digest の Astro 構成・配色・書体・数式表示を再利用する。既存サイトのソースは変更しない。MIT の帰属表示を維持する。
 - サイト全体は数学の複数分野を扱う。当面の収録は代数幾何学・複素幾何学のカタログ034から始める。
 - 導線は「トップの分野一覧 → 各分野 → カタログの全体案内 → 個別論文 → 証明段階・引用先」。複数分野に属するカタログは同じ記事を参照する。公式カタログ番号と内部の論文IDを区別する。

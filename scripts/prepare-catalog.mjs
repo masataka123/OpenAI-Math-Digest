@@ -7,20 +7,24 @@ import {pathToFileURL} from 'node:url';
 import {pdfRuntime} from './pdf/runtime.mjs';
 import {gitSnapshot,ensureReviewNotes,collectPreparationArtifacts,renderHandoff,renderReviewEntry} from './preparation-handoff.mjs';
 import {measureUsage} from './storage/usage.mjs';
+import {persistCompletion,growthWarnings} from './storage/completion.mjs';
+import {assertWorkspace} from './storage/workspace.mjs';
+import {withPublisherLock} from './storage/managed.mjs';
 
 async function storageUsage(root){
  try{return await measureUsage(root);}catch(error){return {projectBytes:null,tmpBytes:null,freeBytes:null,warnings:['容量を計測できませんでした: '+error.message]};}
 }
 
 export function parsePreparationArgs(args){
- let catalog,forcePdf=false;
+ let catalog,forcePdf=false,allowTemporary;
  for(let i=0;i<args.length;i++){
   if(args[i]==='--catalog'&&!catalog&&/^\d{3}$/.test(args[i+1]??''))catalog=args[++i];
   else if(args[i]==='--regenerate-pdf'&&!forcePdf)forcePdf=true;
-  else throw Error(`Unknown or incomplete argument: ${args[i]}. Use --catalog NNN [--regenerate-pdf].`);
+  else if(args[i]==='--allow-temporary'&&!allowTemporary)allowTemporary=true;
+  else throw Error(`Unknown or incomplete argument: ${args[i]}. Use --catalog NNN [--regenerate-pdf] [--allow-temporary].`);
  }
  if(!catalog)throw Error('Use --catalog NNN. One catalogue is required.');
- return {catalog,forcePdf};
+ return {catalog,forcePdf,...(allowTemporary?{allowTemporary}:{})};
 }
 
 export function needsPdfGeneration(result,catalog){
@@ -76,6 +80,10 @@ export async function runPreparation({catalog,forcePdf=false,browserOutput='tmp/
 
 export async function prepareCatalogue(args=process.argv.slice(2)){
  const options=parsePreparationArgs(args);
+ const workspace=await assertWorkspace(process.cwd(),{operation:'catalog preparation',allowTemporary:options.allowTemporary});for(const warning of workspace.warnings)console.error('容量管理: '+warning);
+ return withPublisherLock(process.cwd(),'catalog',()=>prepareCatalogueInWorkspace(options));
+}
+async function prepareCatalogueInWorkspace(options){
  const {catalogs}=await import('../src/data/site.mjs');
  if(!catalogs.some(c=>c.id===options.catalog))throw Error(`Catalogue ${options.catalog} is not registered in src/data/site.mjs.`);
  // A damaged manifest must never turn into an empty manifest and erase other editions.
@@ -89,17 +97,24 @@ export async function prepareCatalogue(args=process.argv.slice(2)){
  const context={workspace:root,gitStart:await gitSnapshot(root),reviewNotes:await ensureReviewNotes(root,options.catalog),storageUsage:{before:await storageUsage(root)},
   runtime:{node:process.execPath,nodeVersion:process.version,python:env.PDF_PYTHON,browser:env.PDF_BROWSER_PATH??'installed Google Chrome (channel: chrome)',settingsFile:path.join(root,'tmp/pdf-runtime.json')},
   resumeCommand:`${quote(process.execPath)} scripts/prepare-catalog.mjs --catalog ${options.catalog}`};
+ const completionArgs={root,kind:'catalog-preparation',id:options.catalog+'-'+path.basename(directory)};
+ await persistCompletion({...completionArgs,phase:'started',record:{status:'preparing',before:context.storageUsage.before}});
  const record=async state=>{
+  let completionError;
   if(state.finishedAt){
    state.gitEnd=await gitSnapshot(root);
    state.artifacts=await collectPreparationArtifacts(root,directory,options.catalog);
    state.storageUsage.after=await storageUsage(root);
+   state.storageUsage.warnings=growthWarnings(state.storageUsage.before,state.storageUsage.after);
+   try{state.storageCompletion=await persistCompletion({...completionArgs,phase:state.status==='failed'?'failed':'retained',record:{status:state.status==='failed'?'failed':'retained-stage2',before:state.storageUsage.before,prepared:state.storageUsage.after,after:state.storageUsage.after}});}
+   catch(error){completionError=error;state.storageCompletion={status:'record-failed',error:error.message};}
   }
   await writeFile(reportPath+'.tmp',JSON.stringify(state,null,2)+'\n');
   await rename(reportPath+'.tmp',reportPath);
   // Each execution has its own folder; manual review notes live separately.
   await writeFile(path.join(directory,'HANDOFF.md'),renderHandoff(state,directory));
   if(state.finishedAt)await writeFile(path.join(directory,'REVIEW_ENTRY.md'),renderReviewEntry(state,directory));
+  if(completionError)throw Error('Private storage completion record failed; local evidence is retained. '+completionError.message);
  };
  const run=async(name,args)=>{
   console.log(`\n[${name}]`);

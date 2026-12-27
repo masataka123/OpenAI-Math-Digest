@@ -9,6 +9,7 @@ import {planEdition,lastEdition} from './editions.mjs';
 import {catalogIndex} from './catalog-index.mjs';
 import {hash,readJSON,writeJSON,exists,atomic,inside,relative,runtime,command,git,withLock,fingerprint,directoryHash} from './common.mjs';
 import {beginComicStorage,assertEmptyComicStorage,sealComicStorage,failComicStorage,comicStorageSummary} from './storage.mjs';
+import {formatBytes} from '../storage/usage.mjs';
 
 export function runDirectory(root,name){
  if(!name)throw Error('Specify --run NAME (or the saved run directory).');
@@ -193,7 +194,9 @@ export async function inspectBuilt(root,directory,dist){
 async function saveReport(directory,report){
  report.updatedAt=new Date().toISOString();await writeJSON(path.join(directory,'report.json'),report);
  const steps=Object.entries(report.steps??{}).map(([name,s])=>`| ${name} | ${s.reused?'reused':s.result?.cacheHit?'cached':s.status} | ${s.durationMs??0} ms |`).join('\n');
- await atomic(path.join(directory,'HANDOFF.md'),`# 漫画掲載の実行記録\n\n状態: ${report.status}\n\n対象: ${report.catalogIds.join('・')}\n\n| 工程 | 状態 | 実行時間 |\n|---|---|---|\n${steps}\n\n実測は各機械処理の時間です。対象範囲の判断・目視・AIの操作間隔は含みません。\n\n次: ${report.next??'report.json を確認'}\n\n再開: ${report.runtime?.node??'node'} scripts/comics/run.mjs prepare --run ${JSON.stringify(report.run)}\n\n${report.error?'失敗: '+report.error+'\n':''}`);
+ const storage=report.storage,usageRow=(label,value)=>`| ${label} | ${formatBytes(value?.projectBytes)} | ${formatBytes(value?.tmpBytes)} | ${formatBytes(value?.freeBytes)} |`;
+ const capacity=storage?`\n## 容量の準備時記録\n\n| 計測時点 | 作業場所全体 | tmp | ディスク空き |\n|---|---:|---:|---:|\n${usageRow('開始前',storage.before)}\n${usageRow('生成後',storage.prepared)}\n\n${(storage.warnings??[]).map(w=>'- '+w+'\n').join('')}\nこのreport.storageは公開記録に含める準備時の値です。整理後の最終値は通常リポジトリの非公開領域 .digest-private/storage/comics/${storage.id}.json に別保存し、statusで表示します。未公開・中断・管理外の出力と検査記録は保持します。\n`:'';
+ await atomic(path.join(directory,'HANDOFF.md'),`# 漫画掲載の実行記録\n\n状態: ${report.status}\n\n対象: ${report.catalogIds.join('・')}\n\n| 工程 | 状態 | 実行時間 |\n|---|---|---|\n${steps}\n\n実測は各機械処理の時間です。対象範囲の判断・目視・AIの操作間隔は含みません。\n${capacity}\n次: ${report.next??'report.json を確認'}\n\n再開: ${report.runtime?.node??'node'} scripts/comics/run.mjs prepare --run ${JSON.stringify(report.run)}\n\n${report.error?'失敗: '+report.error+'\n':''}`);
 }
 export async function prepare(root,{run}){return withLock(root,async()=>{
  const invocationStarted=new Date().toISOString(),invocationClock=performance.now();

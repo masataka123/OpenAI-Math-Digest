@@ -3,7 +3,7 @@ import {readFile,realpath} from 'node:fs/promises';
 import path from 'node:path';
 import {hash,readJSON,writeJSON,inside,relative,git,withLock,exists} from './common.mjs';
 import {assertReady,comicDirectory,isComicSupportFile,runDirectory,saveReport} from './pipeline.mjs';
-import {readComicStorage,failComicStorage,finishComicStorage} from './storage.mjs';
+import {readComicStorage,failComicStorage,finishComicStorage,persistComicCompletion} from './storage.mjs';
 
 const recordSubject='Record comics publication verification [skip ci]';
 
@@ -107,6 +107,7 @@ export async function verify(root,options){
  else await assertReady(root,directory);
  const proof=await verifyPublic(root,options);
  if(workflow){proof.workflow=workflow;await writeJSON(path.join(directory,'public-checks.json'),proof);}
+ if(report.status==='published')await persistComicCompletion(root,directory,report);
  return proof;
 }
 

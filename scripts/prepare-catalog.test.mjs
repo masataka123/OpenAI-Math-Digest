@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,rm,realpath} from 'node:fs/promises';
 import path from 'node:path';
 import {tmpdir} from 'node:os';
+import {command,exists} from './comics/common.mjs';
+import {fileURLToPath} from 'node:url';
+import {withPublisherLock} from './storage/managed.mjs';
 import {parsePreparationArgs,needsPdfGeneration,runPreparation} from './prepare-catalog.mjs';
 import {pdfRuntime} from './pdf/runtime.mjs';
 
@@ -19,6 +22,7 @@ async function simulate(failures={},forcePdf=false){
 
 test('requires one explicit registered-format catalogue and rejects mistyped options',()=>{
  assert.deepEqual(parsePreparationArgs(['--catalog','357']),{catalog:'357',forcePdf:false});
+ assert.equal(parsePreparationArgs(['--catalog','357','--allow-temporary']).allowTemporary,true);
  for(const args of [[],['--catalog','35'],['--catlog','357'],['--catalog','357','--catalog','356'],['--catalog','357','--force']])
   assert.throws(()=>parsePreparationArgs(args));
 });
@@ -81,4 +85,23 @@ test('browser failure prevents approval and records the gallery location',async(
  assert.equal(r.state.status,'failed');
  assert.match(r.state.browserReport,/index.html$/);
  assert.ok(r.calls.at(-1).args.includes('--references'));
+});
+
+const script=fileURLToPath(new URL('./prepare-catalog.mjs',import.meta.url));
+const guardEnv={CI:'',GITHUB_ACTIONS:''};
+
+test('stage-2 entry point refuses temporary output before creating preparation records',async t=>{
+ const root=await mkdtemp(path.join(tmpdir(),'digest-preparation-guard-'));
+ t.after(()=>rm(root,{recursive:true,force:true}));
+ await assert.rejects(command(process.execPath,[script,'--catalog','357'],{root,env:guardEnv}),/refused in temporary workspace/);
+ assert.equal(await exists(path.join(root,'tmp')),false);
+});
+
+test('stage-2 preparation and publisher updates share the same live lock',async t=>{
+ const root=await realpath(await mkdtemp(path.join(tmpdir(),'digest-preparation-lock-')));
+ t.after(()=>rm(root,{recursive:true,force:true}));
+ await withPublisherLock(root,'catalog',async()=>{
+  await assert.rejects(command(process.execPath,[script,'--catalog','357','--allow-temporary'],{root,env:guardEnv}),/Another catalogue release is running/);
+ });
+ assert.equal(await exists(path.join(root,'tmp/catalog-preparation')),false);
 });

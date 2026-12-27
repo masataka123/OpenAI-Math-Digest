@@ -1,6 +1,9 @@
 import {execFile} from 'node:child_process';
-import {statfs} from 'node:fs/promises';
+import {lstat,statfs} from 'node:fs/promises';
 import {promisify} from 'node:util';
+
+import path from 'node:path';
+import {scanExternal} from './external.mjs';
 
 const exec=promisify(execFile);
 const GB=1_000_000_000;
@@ -27,6 +30,15 @@ export async function measureUsage(root){
   usage.projectBytes=Number(project[1])*1024;
   usage.tmpBytes=Number(stdout.match(/^(\d+)\s+\.\/tmp$/m)?.[1]??0)*1024;
  }catch{usage.warnings.push('作業場所の使用量を取得できませんでした。');}
+ // Keep public reports free of machine-specific paths. A full inventory is
+ // available locally only on explicit request via storage:external.
+ if(await lstat(path.join(root,'.git')).catch(()=>null)){
+  try{
+   const scan=await scanExternal({projectRoot:path.resolve(root),quick:true});
+   usage.externalCount=scan.candidates.filter(c=>c.status==='confirmed').length;
+   if(usage.externalCount)usage.warnings.push('一時領域にこのプロジェクトの作業場所が'+usage.externalCount+'件あります。storage:external で確認し、管理外の資料を保全してください。');
+  }catch{usage.warnings.push('外部の一時領域を確認できませんでした。storage:external で再確認してください。');}
+ }
  usage.warnings.push(...warningsFor(usage));
  return usage;
 }

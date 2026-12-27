@@ -69,7 +69,8 @@ export function renderHandoff(state,directory){
  (runtime?`## 実行環境\n\n- Node：${cell(runtime.node)} (${cell(runtime.nodeVersion)})\n- Pythonの選択値：${cell(runtime.python)}\n- Chromeの選択値：${cell(runtime.browser)}\n- 設定ファイル：${link('tmp/pdf-runtime.json',runtime.settingsFile)}（存在する場合のみ読み込む）\n\n実行時の選択値です。Python・Chromeの起動成功は該当工程のログを参照してください。次回はこの環境と下記コマンドを確認し、変更やエラーがある場合だけ再調査します。\n\n`:'')+
  `## 容量と公開用の作業場所\n\nこの第2段階は作業場所の共通distを再利用します。今回のHANDOFF・ログ・画像一覧は残し、共通distや過去の成果物を自動削除しません。\n\n`+
  `| 計測時点 | 作業場所全体 | tmp | ディスク空き |\n|---|---:|---:|---:|\n${usageRow('開始前',usage?.before)}\n${usageRow('終了後',usage?.after)}\n\n`+
- [...new Set([...(usage?.before?.warnings??[]),...(usage?.after?.warnings??[])])].map(w=>'- 容量：'+cell(w)+'\n').join('')+
+ [...new Set([...(usage?.before?.warnings??[]),...(usage?.after?.warnings??[]),...(usage?.warnings??[])])].map(w=>'- 容量：'+cell(w)+'\n').join('')+
+ (state.storageCompletion?`\n終了時の非公開容量記録：${state.storageCompletion.file?link('保存済み（共通distと検査記録は保持）',state.storageCompletion.file):cell(state.storageCompletion.error??state.storageCompletion.status)}。この第2段階は整理済みとは記録しません。\n`:'')+
  `\n第3段階では、同じ公開用チェックアウトを再利用します。\`npm run storage:publisher -- --kind catalog\`で案内されるきれいな作業場所を使い、公開対象コミットのHEADで\`npm run catalog:release -- prepare --catalog ${state.catalog}\`を実行してください。run ID、HEAD、対象の日英ページ・PDF・資産のハッシュを記録し、出力は\`tmp/runs/catalog/<run>/dist\`へ限定します。第2段階のPDF内容・画面の目視確認を置き換える工程ではありません。\n\n公開指示に基づくpushは別工程です。対象版のPages反映後に、同じHEADとrun IDで\`npm run catalog:release -- verify --run <run>\`を実行します。対象コミットのGitHub Actionsのbuild/deploy成功と実サイトのハッシュ一致を取得できた場合だけ、そのrunに登録したdistを削除します。失敗時は出力と記録を残すので、原因を確認して同じverifyを再実行してください。毎回のgit archive展開や、公開時のサイト全体コピーは不要です。\n\n`+
  `## 工程結果\n\n| 工程 | 結果 | 秒 | 証拠 |\n|---|---|---:|---|\n${stepRows}\n\n`+
  `未掲載の工程は未実施です。${state.activeStep?`実行中または停止工程：${state.activeStep}。`:''}${state.failedStep?`失敗工程：${state.failedStep}。`:''}\n${state.error?'\nエラー：'+cell(state.error)+'\n':''}\n`+

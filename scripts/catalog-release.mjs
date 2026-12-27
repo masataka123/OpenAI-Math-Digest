@@ -6,6 +6,8 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {verifyPages} from './storage/pages.mjs';
 import {withPublisherLock,beginRun,assertEmptyRun,sealRun,failRun,finishRun,cleanRun,readRun} from './storage/managed.mjs';
+import {persistCompletion,readCompletion,growthWarnings} from './storage/completion.mjs';
+import {assertWorkspace} from './storage/workspace.mjs';
 
 const exec=promisify(execFile),hash=data=>createHash('sha256').update(data).digest('hex');
 const validId=id=>typeof id==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(id);
@@ -22,6 +24,7 @@ export function parseReleaseArgs(args){
   const key=rest[i],value=rest[i+1];
   if(key==='--catalog'&&command==='prepare'&&!options.catalog&&/^\d{3}$/.test(value??''))options.catalog=rest[++i];
   else if(key==='--run'&&!options.id&&validId(value))options.id=rest[++i];
+  else if(key==='--allow-temporary'&&!options.allowTemporary)options.allowTemporary=true;
   else throw Error('Unknown or incomplete argument: '+key);
  }
  if(command==='prepare'&&!options.catalog)throw Error('prepare requires --catalog NNN.');
@@ -97,6 +100,7 @@ export async function prepareRelease({root=process.cwd(),catalog,id,base,gitComm
   const execute=run??((name,argv)=>runNode(root,folder,name,argv));
   async function step(name,work){const start=performance.now();await work();report.steps.push({name,seconds:Number(((performance.now()-start)/1000).toFixed(2))});await writeJSON(reportFile,report);}
   try{
+   await persistCompletion({...args,record:storage,phase:'started'});
    await step('build',async()=>{await assertEmptyRun(args);const result=await execute('build',['node_modules/astro/astro.js','build','--outDir',storage.dist]);if(result?.code&&result.code!==0)throw Error('Release build failed.');});
    await step('pdf-hashes',()=>checkPDFs(root,dist,catalog.id));
    await step('links',async()=>{
@@ -108,8 +112,10 @@ export async function prepareRelease({root=process.cwd(),catalog,id,base,gitComm
    if(await cleanHead(root,gitCommand)!==commit)throw Error('HEAD changed during release preparation.');
    report.manifest={schemaVersion:1,id,catalog:catalog.id,commit,base:report.base,dist:storage.dist,targets:report.targets};
    const sealed=await sealRun({...args,metadata:{commit,releaseSha256:hash(JSON.stringify(report.manifest))}});report.bytes=sealed.bytes;report.status='prepared';report.finishedAt=new Date().toISOString();
+   report.storage={status:sealed.status,before:sealed.before,prepared:sealed.prepared,bytes:sealed.bytes,warnings:growthWarnings(sealed.before,sealed.prepared)};
+   await persistCompletion({...args,record:sealed});
    await writeJSON(reportFile,report);return report;
-  }catch(error){report.status='failed';report.error=error.message;report.finishedAt=new Date().toISOString();await writeJSON(reportFile,report);await failRun({...args,error:error.message});throw error;}
+  }catch(error){report.status='failed';report.error=error.message;report.finishedAt=new Date().toISOString();await writeJSON(reportFile,report);const failed=await failRun({...args,error:error.message});try{await persistCompletion({...args,record:failed});}catch(storageError){error.message+=' Private completion record: '+storageError.message;}throw error;}
  });
 }
 
@@ -140,6 +146,7 @@ export async function verifyRelease({root=process.cwd(),id,fetcher=releaseHttp,g
   if(!['prepared','verified'].includes(report.status)||!report.targets?.length)throw Error('Prepare this release successfully before verification.');
   if(report.id!==id||report.dist!==storage.dist)throw Error('Release and managed-storage records differ.');
   if(await cleanHead(root,gitCommand)!==report.commit)throw Error('HEAD differs from the commit prepared for this run. Use its original clean checkout.');
+  await persistCompletion({...args,record:storage});
   const repository=githubRepository(await gitCommand(['remote','get-url','origin']));
   // Recheck GitHub and the live site on every invocation, even after dist cleanup.
   const actions=await verifyWorkflow({repository,commit:report.commit,fetcher});
@@ -155,21 +162,27 @@ export async function verifyRelease({root=process.cwd(),id,fetcher=releaseHttp,g
   if(proof.passed!==proof.checks)throw Error('Public verification failed; keep the run and inspect public-checks.json, then retry verify.');
   if(await cleanHead(root,gitCommand)!==report.commit)throw Error('HEAD changed during public verification.');
   report.status='verified';report.public=proof;await writeJSON(reportFile,report);
-  return {report,storage:await finishRun({...args,commit:report.commit})};
+  let finished;
+  try{finished=await finishRun({...args,commit:report.commit});}
+  catch(error){try{await persistCompletion({...args,record:await readRun(args)});}catch(storageError){error.message+=' Private completion record: '+storageError.message;}throw error;}
+  const completion=await persistCompletion({...args,record:finished});
+  return {report,storage:finished,completion};
  });
 }
 export async function releaseCLI(args=process.argv.slice(2)){
  const options=parseReleaseArgs(args),root=process.cwd();let result;
+ if(options.command!=='status'){const workspace=await assertWorkspace(root,{operation:'catalog release '+options.command,allowTemporary:options.allowTemporary});for(const warning of workspace.warnings)console.error('容量管理: '+warning);}
  if(options.command==='prepare'){
   const {catalogs}=await import('../src/data/site.mjs'),catalog=catalogs.find(c=>c.id===options.catalog);if(!catalog)throw Error('Unknown catalogue: '+options.catalog);
   const {default:config}=await import('../astro.config.mjs');
   result=await prepareRelease({root,catalog,id:options.id,base:config.site.replace(/\/$/,'')+config.base.replace(/\/$/,'')+'/'});
   console.log(`Prepared ${result.id} at ${result.commit}. Keep the stage-2 human review records.\nAfter the separately authorized push and Pages deployment: npm run catalog:release -- verify --run ${result.id}`);
  }else if(options.command==='verify')result=await verifyRelease({root,id:options.id});
- else if(options.command==='clean')result=await withReleaseLock(root,()=>cleanRun(runArgs(root,options.id)));
+ else if(options.command==='clean')result=await withReleaseLock(root,async()=>{const args=runArgs(root,options.id),record=await cleanRun(args);await persistCompletion({...args,record});return record;});
  else result=await readRun(runArgs(root,options.id));
  const stored=options.command==='prepare'?await readRun(runArgs(root,result.id)):result?.storage??result;
+ const completion=stored?await readCompletion(runArgs(root,stored.id)):undefined;
  console.log(JSON.stringify({command:options.command,id:stored?.id??options.id,status:stored?.status??'not-found',commit:stored?.commit??result?.commit,bytes:stored?.bytes,
-  before:stored?.before,prepared:stored?.prepared,after:stored?.after,checks:result?.report?.public?.checks,record:stored?path.join(directory(root,stored.id),'release.json'):undefined},null,2));return result;
+  before:stored?.before,prepared:stored?.prepared,after:stored?.after,warnings:[...growthWarnings(stored?.before,stored?.prepared),...growthWarnings(stored?.before,stored?.after)],completion,checks:result?.report?.public?.checks,record:stored?path.join(directory(root,stored.id),'release.json'):undefined},null,2));return result;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){try{await releaseCLI();}catch(error){console.error(error.message);process.exitCode=1;}}

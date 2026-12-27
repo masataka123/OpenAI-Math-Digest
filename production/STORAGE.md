@@ -4,16 +4,44 @@
 
 ## 作業場所を選ぶ
 
-開始時に `git status -sb` と `npm run storage:report` を確認する。全体コピー、`git archive` の展開、プレビューの丸ごと退避を毎回繰り返さない。普段の作業場所で公開対象を分離できればそこで続ける。他の未公開作業がある場合、`git fetch origin main` の後で下表のコマンドを使う。
+開始時に `git status -sb` と `npm run storage:report` を確認する。全体コピー、`git archive` の展開、プレビューの丸ごと退避を毎回繰り返さない。普段の作業場所で公開対象を分離できればそこで続ける。入力ZIP・検証記録は最初から通常の保存先に置く。他の未公開作業がある場合は下表で専用の場所を確認する。
 
 | 用途 | 確認コマンド | 再利用する場所 | ブランチ |
 |---|---|---|---|
 | 解説版 | `npm run storage:publisher -- --kind catalog` | `tmp/catalog-publisher` | `codex/catalog-publish` |
 | 漫画版 | `npm run storage:publisher -- --kind comics` | `tmp/comics-publisher` | `codex/comics-fast-publish` |
 
-- `absent` で専用の場所が必要な時だけ末尾に `--create` を付ける。初回に限り `origin/main` から作る。表示された場所へ移動し、依存パッケージを用意する。
-- `ready` は変更がなく取得済みの `origin/main` と同じ状態。実行中の担当者や中断中の作業も確認する。
-- `dirty` は既存作業を保護し、担当に引き継ぐ。`different-head` は差分を調べ、専用ブランチが単に遅れていて作業中の実行がない場合だけ、その場所で `git merge --ff-only origin/main` を使える。未送信コミットや分岐は個別に確認する。
+確認だけでは履歴も作業場所も変更しない。通常の作業先の変更（`primaryDirty`）を公開に混ぜない。
+
+1. GitHub の main と取得済みの版が異なるときは上記の末尾に `--fetch` を付ける。main の差分を取得し、履歴が前進するときだけ追跡情報を更新する。照合不能なら更新・公開を保留する。
+2. `absent` で必要な場合だけ `--create` で初回の作業場所を用意する。Git の履歴を共有するが、ファイル展開分の空きは必要。
+3. `different-head` で `canFastForward: true` の場合、担当者の作業や中断中の処理がないことを確認して `--ff-only --confirm-idle` を付ける。登録済みの専用作業場所だけを更新する。通常の作業先は自動同期しない。
+4. `ready` かつ `remoteVerification: verified` なら表示された場所へ移動する。`dirty`・`busy`・未送信・分岐・想定外の登録先では担当者が状態を調べ、同じ場所から再開する。エラーを理由に別のコピーを作らない。
+
+OSの一時領域にある独立コピーでの準備・公開は標準で止める。CIと永続的な親に登録された作業場所は区別する。`--allow-temporary` は既存作業の救出時に限定し、先に入力と検証記録を保全する。復旧時の `DIGEST_STORAGE_HOME` は通常の作業先にある `.digest-private/storage` の絶対パスを指定する。公開許可と履歴検査は引き続き必要。
+
+## 必要な原典だけを取得する
+
+以下は固定版の書誌から選択する例。末尾に `--fetch` を付けるまで通信も保存もしない。
+
+```sh
+npm run storage:sources -- --manifest coordination/comics/runs/ja-20261227-021-370/manifest.json
+npm run storage:sources -- --source coordination/comics/source/20261221 --catalog 021 --paper 1
+```
+
+掲載記録では `targetSourcePaths` のみを選ぶ。番号指定で `--paper` を省略すると該当番号の全論文を選ぶ。複数番号はカンマで区切る。取得時は固定コミットのファイル情報を使い、通常の作業先の登録済みPDFと共通キャッシュを照合する。足りない本文だけを取得し、サイズ・Gitの内容識別子・PDF形式を確認する。1回40本、取得合計256 MiB、1本64 MiBまで。結果の `output` をそのまま使う。内容が一致しないものは上書きしない。
+
+## 一時資料の点検と保全
+
+1. 開始時・引継ぎ時・終了時に `npm run storage:report` の警告を確認する。容量計測時はOSの一時領域の直下で既知の名前とプロジェクトの印を調べ、確認できた件数だけを残す。通常の計測に外部コピーの容量は含まない。
+2. 警告時は `npm run storage:external` で場所ごとの概算量・未登録の資料候補・調査漏れを調べる。名前だけの一致は中へ入らない。全フォルダを検出できる保証はなく、候補や重複は削除許可を意味しない。
+3. 独自の入力・検証記録・未送信の編集を担当者が選ぶ。Git の除外対象も確認する。以下で内容と合計を確認し、同じ指定に `--apply` を付けて別名で保全する。例の場所とファイル名は実際のものに置き換える。
+
+```sh
+npm run storage:preserve -- --id review-001 --from /absolute/source --file review.json --file proofs/01.jpg
+```
+
+通常の作業先の `.digest-private/collections` に指定したファイルだけを保存し、SHA-256と保存後の内容を照合する。既存の保存先・リンク・秘密情報の疑いがあるファイルは拒否する。標準は1件8 MiB、合計64 MiBまで。対象外の原本は永続的な原本置き場で確認する。保全失敗・作業中・所有者不明なら整理を保留する。私有領域はGitに追加しない。別媒体のバックアップも確認する。
 
 ## 解説版の公開
 
@@ -54,4 +82,6 @@ npm run catalog:release -- verify --run ID
 | `npm run storage:audit` | 必要時だけ走らせる読み取り専用調査。tmp内の容量上位と、同サイズのファイルをSHA-256で比較した重複例を示す。専用作業場所、依存環境、リンクを除外。重複量は削除可能量を保証しない。 |
 | `npm run storage:clean -- --kind catalog --run ID` | 公開確認を記録済みの1件のみ整理を再試行。漫画は `--kind comics`。未確認なら元の公開確認手順から再開する。 |
 
-標準では tmp が10 GB以上、ディスクの空きが10 GB未満のときに容量警告を出す。未完了で7日以上更新のない実行は確認を促す。経過日数や容量だけでファイルは消さない。
+実行時の要約は通常の作業先の `.digest-private/storage` に保存する。公開用の記録と、公開後に確定する整理結果を区別する。確認には `npm run storage:receipt -- --kind comics --run ID` を使う。解説は `catalog`、第2段階は `catalog-preparation`。旧版の整理済み記録を取り込む場合に限り、`catalog` または `comics` に `--save --from /absolute/project` を追加する。記録だけの再保存で再公開しない。
+
+開始時から作業場所または tmp が1 GB以上増えたら増加を報告する。標準では tmp が10 GB以上、ディスクの空きが10 GB未満のときに容量警告を出す。未完了で7日以上更新のない実行は確認を促す。経過日数や容量だけでファイルは消さない。

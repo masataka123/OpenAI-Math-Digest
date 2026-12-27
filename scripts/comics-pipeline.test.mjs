@@ -11,7 +11,7 @@ import {registration,validateManifest,runDirectory,checkComicCredits} from './co
 import {parseArgs} from './comics/run.mjs';
 import {withLock,writeJSON,hash,readJSON,directoryHash,command,exists} from './comics/common.mjs';
 import {publish,verify,verifyPublic,verifyWorkflow,assertRegistryScope,repository,publicationTarget} from './comics/release.mjs';
-import {beginComicStorage,assertEmptyComicStorage,sealComicStorage,readComicStorage,comicStorageArgs} from './comics/storage.mjs';
+import {beginComicStorage,assertEmptyComicStorage,sealComicStorage,readComicStorage,comicStorageArgs,comicStorageSummary,readComicCompletion} from './comics/storage.mjs';
 
 const source='a'.repeat(40),manuscript={title:'Paper',path:'preprints/Paper/paper.pdf'};
 const index={sourceCommit:source,catalogs:[{id:'071',title:{en:'Circle domains'},manuscripts:[manuscript]}]};
@@ -79,6 +79,7 @@ test('unconfirmed scopes, invalid sources and duplicate catalogues stop before r
 test('publication options cannot be smuggled through plan and outside registry edits are refused',()=>{
  assert.throws(()=>parseArgs(['plan','--run','batch','--authorized']),/Publication flags/);
  assert.equal(repository('git@github.com:owner/repo.git'),'owner/repo');
+ assert.equal(parseArgs(['prepare','--run','recovery','--allow-temporary']).options.allowTemporary,true);
  assert.throws(()=>assertRegistryScope([{catalogId:'034',text:'old'}],[{catalogId:'034',text:'changed'}],['071'],'catalogId'),/Unrelated registry edits/);
 });
 
@@ -99,7 +100,7 @@ async function releaseFixture(t,{managed=false,dedicated=false,asset=false}={}){
  const report={run,catalogIds:['071'],steps:{tests:{status:'passed'}},siteFingerprint:'current',manifestHash:'manifest',dist,htmlHashes:{'comics/':hash('checked page')},routes:[{route:'comics/',kind:'home'}],status:'ready'};
  if(asset){await writeFile(path.join(root,dist,'comic.png'),'image bytes');report.routes.push({route:'comics/catalog/071/',kind:'catalog',pages:[{png:'comic.png'}]});report.publicAssets={'comic.png':{sha256:hash('image bytes'),bytes:11}};}
  await writeJSON(path.join(directory,'report.json'),report);
- if(managed)await sealComicStorage(root,directory,report);
+ if(managed){report.storage=comicStorageSummary(await sealComicStorage(root,directory,report));await writeJSON(path.join(directory,'report.json'),report);}
  await writeJSON(path.join(directory,'manifest.json'),manifest);
  const calls=[],state={staged:[],commits:0,head:'a'.repeat(40),remote:'a'.repeat(40),branch:dedicated?'codex/comics-fast-publish':'main',registered:true,failPush:false,pushFailed:false,failRecordPush:false,recordPushFailed:false};
  const gitCommand=async args=>{calls.push(args);const key=args.join(' ');
@@ -170,10 +171,20 @@ test('only the new managed build is removed after publication verification and r
  assert.equal(await readFile(path.join(other,'keep'),'utf8'),'retained');
  assert.ok(await exists(path.join(f.root,path.dirname(storage.dist),'.storage-owner.json')));
  assert.ok(await exists(path.join(f.directory,'public-checks.json')));
+ const receipt=await readComicCompletion(f.root,f.directory);assert.equal(receipt.phase,'cleaned');assert.equal(receipt.phases.prepared.status,'prepared');assert.equal(receipt.phases.cleaned.status,'cleaned');
+ assert.equal((await readJSON(path.join(f.directory,'report.json'))).storage.status,'prepared','committed publication report remains its prepared observation');
+ assert.equal(f.state.commits,2,'final storage receipt never introduces a third push');
  assert.equal((await verify(f.root,{run:f.run,fetcher:f.fetcher})).passed,2);
  const count=f.calls.length;
  await publish(f.root,{...f,authorized:true,ready:async()=>{throw Error('must not rebuild');}});
  assert.equal(f.calls.length,count,'a completed run does not publish or record twice');
+ assert.equal((await readComicCompletion(f.root,f.directory)).status,'cleaned','a completed run can re-save private cleanup evidence without a new Git write');
+});
+
+test('the comics production entry point refuses temporary output before intake or build',async t=>{
+ const root=await temporary(t),script=fileURLToPath(new URL('./comics/run.mjs',import.meta.url));
+ await assert.rejects(command(process.execPath,[script,'plan','--run','guarded'],{root,env:{CI:'',GITHUB_ACTIONS:''}}),/refused in temporary workspace/);
+ assert.equal(await exists(path.join(root,'coordination')),false);assert.equal(await exists(path.join(root,'tmp')),false);
 });
 
 test('status prints current managed usage and leaves legacy runs without a storage section',async t=>{

@@ -3,6 +3,7 @@
 ## 公開作業の容量管理
 
 解説版と漫画版は[共通手順](production/STORAGE.md)を使う。作業場所ごとに容量を測り、公開の確認後に専用の生成物を整理する。再開時は同じ作業場所の記録を確認し、作業用コピーを増やさない。
+開始時と終了時に一時領域の残存も点検する。必要な資料だけを取得し、保全した入力と整理結果を通常の作業先から参照できるようにする。
 
 ## 漫画掲載の入口（2026-10-24）
 
@@ -20,7 +21,7 @@ OpenAI math の論文群について、博士院生以上・研究者が、証�
 
 採用名称は **OpenAI Math Digest**。数学の複数分野を対象とし、幾何学に限定しない。トップは分野一覧とし、最初の収録分野を代数幾何学・複素幾何学とする。非公式の概説サイトであることを明記する。
 
-作業先は `/Users/iwai/Desktop/GitHub/OpenAI-Math-Digest`。2026-10-08 の移行時に既存ファイルなし・初回コミット前を確認。remote は `https://github.com/masataka123/OpenAI-Math-Digest.git` で、`git ls-remote origin` に参照なし。試作からソースとlockfileを移し、依存パッケージは新規インストールした。元の試作は変更していない。
+作業先は `/Users/iwai/Developer/GitHub/OpenAI-Math-Digest`。2026-10-08 の移行時に既存ファイルなし・初回コミット前を確認。remote は `https://github.com/masataka123/OpenAI-Math-Digest.git` で、`git ls-remote origin` に参照なし。試作からソースとlockfileを移し、依存パッケージは新規インストールした。元の試作は変更していない。
 
 ## 最初の完成単位
 

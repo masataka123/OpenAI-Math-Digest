@@ -8,7 +8,8 @@
 
 ```text
 OpenAI Math Digest のカタログNNN本部を担当してください。
-作業先：/Users/iwai/Desktop/GitHub/OpenAI-Math-Digest
+作業先：/Users/iwai/Developer/GitHub/OpenAI-Math-Digest
+開始時・終了時に npm run storage:report で容量と一時領域を確認してください。production/STORAGE.md に従い、登録済みの作業先を再利用し、原典は対象分だけ取得してください。独自資料を保全し、公開後は整理結果も確認してください。
 本部はgpt-6.1-sol / xhigh、数学の執筆・別担当の内容点検はgpt-6-astra / highとするproduction/MODEL_ROLES.mdに従ってください。
 
 production/FORMAT_CONTRACT.mdの4項目を必須として、AGENTS.md、PROJECT_PLAN.md、production/README.mdとそこから参照する制作セットを読み、Git状態と既存ファイルを確認してください。過去の033・034の担当数・分類数・公開許可を新しいカタログへコピーしないでください。

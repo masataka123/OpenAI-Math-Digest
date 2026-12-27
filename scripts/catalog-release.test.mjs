@@ -6,6 +6,9 @@ import path from 'node:path';
 import {tmpdir} from 'node:os';
 import {parseReleaseArgs,cleanHead,prepareRelease,verifyRelease,verifyWorkflow,githubRepository} from './catalog-release.mjs';
 import {readRun} from './storage/managed.mjs';
+import {readCompletion} from './storage/completion.mjs';
+import {command} from './comics/common.mjs';
+import {fileURLToPath} from 'node:url';
 const commit='a'.repeat(40),otherCommit='b'.repeat(40),base='https://example.github.io/OpenAI-Math-Digest/';
 const catalog={id:'357',paperIds:['example-paper']};
 const sha=data=>createHash('sha256').update(data).digest('hex');
@@ -37,6 +40,7 @@ async function fixture(work){
 test('release arguments require explicit catalogue/run IDs and reject paths',()=>{
  assert.deepEqual(parseReleaseArgs(['prepare','--catalog','357']),{command:'prepare',catalog:'357'});
  assert.deepEqual(parseReleaseArgs(['verify','--run','release-one']),{command:'verify',id:'release-one'});
+ assert.equal(parseReleaseArgs(['verify','--run','release-one','--allow-temporary']).allowTemporary,true);
  for(const args of [[],['prepare'],['prepare','--catalog','35'],['verify'],['verify','--run','../other'],['verify','--run','x','--catalog','357'],['prepare','--catalog','357','--catalog','356']])assert.throws(()=>parseReleaseArgs(args));
  assert.equal(githubRepository('git@github.com:example/repo.git'),'example/repo');assert.throws(()=>githubRepository('https://example.test/repo'));
 });
@@ -74,6 +78,13 @@ test('public mismatch keeps output; same run retry removes only verified generat
  assert.equal(await readFile(path.join(root,'dist/retained.txt'),'utf8'),'shared build');
  assert.equal(await readFile(path.join(root,'tmp/runs/catalog/unrelated/dist/retained.txt'),'utf8'),'other run');
  assert.equal(await exists(path.join(root,'tmp/runs/catalog/release-one/public-checks.json')),true);
+ const completion=await readCompletion({root,kind:'catalog',id:report.id});assert.equal(completion.phase,'cleaned');assert.equal(completion.phases.prepared.status,'prepared');assert.equal(completion.phases.cleaned.commit,commit);
+ assert.equal(JSON.parse(await readFile(path.join(root,'tmp/runs/catalog/release-one/release.json'),'utf8')).storage.status,'prepared');
+}));
+test('the catalogue release entry point refuses temporary preparation before output registration',async()=>fixture(async({root})=>{
+ const script=fileURLToPath(new URL('./catalog-release.mjs',import.meta.url));
+ await assert.rejects(command(process.execPath,[script,'prepare','--catalog','357'],{root,env:{CI:'',GITHUB_ACTIONS:''}}),/refused in temporary workspace/);
+ assert.equal(await readRun({root,kind:'catalog',id:'release-one'}),null);
 }));
 test('published flags are insufficient: cleaned runs recheck Actions and live site',async()=>fixture(async({prepare,root,gitCommand,fetcher,requests})=>{
  const report=await prepare();await verifyRelease({root,id:report.id,gitCommand,fetcher});const count=requests.length;
