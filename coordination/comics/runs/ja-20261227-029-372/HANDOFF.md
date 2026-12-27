@@ -1,6 +1,6 @@
 # 漫画掲載の実行記録
 
-状態: ready
+状態: published
 
 対象: 029・080・084・096・115・188・212・328・372
 
@@ -29,7 +29,7 @@
 
 このreport.storageは公開記録に含める準備時の値です。整理後の最終値は通常リポジトリの非公開領域 .digest-private/storage/comics/567f820868ed3575805294708d205d6f.json に別保存し、statusで表示します。未公開・中断・管理外の出力と検査記録は保持します。
 
-次: 公開指示があれば publish --authorized。既存版の確認だけなら verify。
+次: 公開確認済み。本人の補足は提供・公開指示を受けて追記。
 
 再開: /Users/iwai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node scripts/comics/run.mjs prepare --run "coordination/comics/runs/ja-20261227-029-372"
 
