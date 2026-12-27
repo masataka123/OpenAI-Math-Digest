@@ -223,9 +223,39 @@ def prepare(manifest, root):
         return list(executor.map(prepare_one, sources))
 
 
+def preview(manifest, directory):
+    """Read new images directly from the supplied file or ZIP, never extract originals."""
+    rows = []
+    for comic in manifest['catalogs']:
+        number = comic['catalogId']
+        if not re.fullmatch(r'[0-9]{3}', number):
+            raise ValueError('Invalid preview catalogue')
+        for index, page in enumerate(comic['pages'], 1):
+            if page.get('reuse'):
+                continue
+            data = read_source(page['input'])
+            if hashlib.sha256(data).hexdigest() != page['sha256']:
+                raise ValueError(f'Preview source changed: {number}/{index}')
+            with Image.open(io.BytesIO(data)) as image:
+                if image.format not in ('PNG', 'JPEG') or image.size != (page['width'], page['height']):
+                    raise ValueError(f'Preview dimensions or format differ: {number}/{index}')
+                image.thumbnail((1080, 1620), Image.Resampling.LANCZOS)
+                rgba = image.convert('RGBA')
+                paper = Image.new('RGB', image.size, 'white')
+                paper.paste(rgba, mask=rgba.getchannel('A'))
+                buffer = io.BytesIO()
+                paper.save(buffer, 'JPEG', quality=90, subsampling=0)
+            name = f'{number}-{index:03d}.jpg'
+            with (directory / name).open('xb') as output:
+                output.write(buffer.getvalue())
+            rows.append({'path': name, 'sha256': hashlib.sha256(buffer.getvalue()).hexdigest(),
+                         'source': page['sha256']})
+    return rows
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['inventory', 'prepare'])
+    parser.add_argument('command', choices=['inventory', 'prepare', 'preview'])
     parser.add_argument('--input', action='append', default=[])
     parser.add_argument('--renumber', action='store_true', help='Order supplied images before preserved existing pages.')
     parser.add_argument('--lang', choices=('ja', 'en'), default='ja')
@@ -233,6 +263,9 @@ if __name__ == '__main__':
     parser.add_argument('--root', default=str(Path(__file__).resolve().parents[2]))
     parser.add_argument('--output', required=True)
     args = parser.parse_args()
+    if args.command == 'preview':
+        print(json.dumps(preview(json.loads(Path(args.manifest).read_text()), Path(args.output))))
+        raise SystemExit(0)
     result = inventory(args.input, renumber=args.renumber, lang=args.lang) if args.command == 'inventory' else prepare(
         json.loads(Path(args.manifest).read_text()), Path(args.root).resolve())
     output = Path(args.output)

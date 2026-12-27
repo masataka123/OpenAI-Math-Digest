@@ -9,9 +9,11 @@ import {parseCatalogues,catalogIndex} from './comics/catalog-index.mjs';
 import {fromHtml} from 'hast-util-from-html';
 import {registration,validateManifest,runDirectory,checkComicCredits} from './comics/pipeline.mjs';
 import {parseArgs} from './comics/run.mjs';
+import {authorNotes,currentStatus,publicationNote} from './comics/handoff.mjs';
+import {previewComics,previewStatus,finishPreviews} from './comics/preview.mjs';
 import {withLock,writeJSON,hash,readJSON,directoryHash,command,exists} from './comics/common.mjs';
 import {publish,verify,verifyPublic,verifyWorkflow,assertRegistryScope,repository,publicationTarget} from './comics/release.mjs';
-import {beginComicStorage,assertEmptyComicStorage,sealComicStorage,readComicStorage,comicStorageArgs,comicStorageSummary,readComicCompletion} from './comics/storage.mjs';
+import {beginComicStorage,finishComicStorage,assertEmptyComicStorage,sealComicStorage,readComicStorage,comicStorageArgs,comicStorageSummary,readComicCompletion} from './comics/storage.mjs';
 
 const source='a'.repeat(40),manuscript={title:'Paper',path:'preprints/Paper/paper.pdf'};
 const index={sourceCommit:source,catalogs:[{id:'071',title:{en:'Circle domains'},manuscripts:[manuscript]}]};
@@ -193,10 +195,109 @@ test('status prints current managed usage and leaves legacy runs without a stora
  await publish(f.root,{...f,authorized:true});
  const status=JSON.parse((await command(process.execPath,[script,'status','--run',f.run],{root:f.root})).output);
  assert.equal(status.storage.id,comicStorageArgs(f.root,f.directory).id);
+ assert.equal(status.cleanup,'cleaned');assert.match(status.next,/公開・整理完了/);
+ const handoff=await readFile(path.join(f.directory,'HANDOFF.md'),'utf8');assert.match(handoff,/run.mjs status/);assert.doesNotMatch(handoff,/run.mjs prepare/);
  assert.equal(status.storage.status,'cleaned');assert.ok(status.storage.bytes>0);
  for(const key of ['before','prepared','after'])assert.ok(status.storage[key]);
  const legacy=await releaseFixture(t);
  assert.equal(Object.hasOwn(JSON.parse((await command(process.execPath,[script,'status','--run',legacy.run],{root:legacy.root})).output),'storage'),false);
+});
+
+test('note coverage follows the inspected routes, including retained notes, missing data and English editions',()=>{
+ const routes=['071','072'].map(catalogId=>({kind:'catalog',catalogId,supplement:{status:'approved',text:'既存の補足'}}));
+ const report={status:'published',routes,catalogIds:['071','072'],release:{verifiedAt:'verified',commit:'a'.repeat(40),workflow:{conclusion:'success'}}};
+ assert.equal(authorNotes(report).status,'all');
+ assert.match(publicationNote(report),/2\/2件/);
+ assert.doesNotMatch(publicationNote(report),/提供・公開指示/);
+ assert.equal(currentStatus(report).cleanup,'check');
+ const storage={status:'cleaned',commit:report.release.commit},receipt={status:'cleaned',phases:{cleaned:storage}};
+ assert.equal(currentStatus(report,storage,receipt).cleanup,'cleaned');
+ assert.equal(currentStatus({...report,previewId:'expected'},storage,receipt).cleanup,'check');
+ assert.equal(currentStatus(report,storage,receipt,{status:'prepared'}).cleanup,'check');
+ assert.equal(currentStatus(report,storage,{...receipt,phases:{}}).cleanup,'check');
+ assert.equal(currentStatus(report,{...storage,commit:'other'},receipt).cleanup,'check');
+ routes[1].supplement={status:'awaiting-author',text:null};
+ assert.equal(authorNotes(report).status,'partial');
+ assert.deepEqual(authorNotes(report).pending,['072']);
+ routes[0].supplement=routes[1].supplement;
+ assert.equal(authorNotes(report).status,'none');
+ for(const row of routes){row.lang='en';row.supplement={status:'omitted',text:null};}
+ assert.equal(authorNotes(report).status,'omitted');
+ routes.pop();assert.equal(authorNotes(report).status,'unknown');
+});
+
+async function previewFixture(t){
+ const root=await temporary(t),run='coordination/comics/runs/preview',directory=path.join(root,run);
+ const input=structuredClone(manifest),file=images[0].images[0].path,bytes=Buffer.from('reviewed original');
+ input.catalogs[0].pages[0].sha256=hash(bytes);
+ await writeJSON(path.join(directory,'manifest.json'),input);
+ const generate=async(root,manifest,dist)=>{
+  await writeFile(path.join(root,dist,'071-001.jpg'),'thumbnail',{flag:'wx'});
+  return [{path:'071-001.jpg',sha256:hash('thumbnail'),source:hash(bytes)}];
+ };
+ const options=[root,directory,generate];
+ const first=await previewComics(...options),thumbnail=path.join(root,first.images[0].preview);
+ assert.equal(first.generated,1);assert.equal((await previewComics(...options)).generated,0);
+ const report={run,status:'published',catalogIds:['071'],manifestHash:hash(await readFile(path.join(directory,'manifest.json'))),
+  steps:{images:{result:images}},release:{commit:'c'.repeat(40),verifiedAt:'checked',workflow:{conclusion:'success'}}};
+ const build=await beginComicStorage(root,directory,report);
+ report.dist=build.dist;
+ await writeFile(path.join(root,build.dist,'page'),'rendered');
+ await sealComicStorage(root,directory,report);
+ const blob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+ const tree=async()=> '100644 blob '+blob+'\t'+file+'\0';
+ const args=[root,directory,report,tree];
+ await mkdir(path.dirname(path.join(root,file)),{recursive:true});
+ await writeFile(path.join(root,file),bytes);
+ await assert.rejects(finishPreviews(...args),/completed build/);
+ assert.equal(await exists(thumbnail),true);
+ await finishComicStorage(root,directory,report);
+ return {root,directory,report,thumbnail,args,bytes,original:path.join(root,file)};
+}
+
+test('never adopts other material while registering generated previews',async t=>{
+ const root=await temporary(t),directory=path.join(root,'coordination/comics/runs/preview');
+ await writeJSON(path.join(directory,'manifest.json'),manifest);
+ let note;
+ await assert.rejects(previewComics(root,directory,async(root,file,dist)=>{
+  note=path.join(root,dist,'review.md');
+  await writeFile(note,'original notes');
+  await writeFile(path.join(root,dist,'071-001.jpg'),'thumbnail');
+  return [{path:'071-001.jpg',source:manifest.catalogs[0].pages[0].sha256,sha256:hash('thumbnail')}];
+ }),/inventory differs/);
+ assert.equal((await previewStatus(root,directory)).status,'building');
+ assert.equal(await readFile(note,'utf8'),'original notes');
+});
+
+test('previews require preserved matching originals in the published tree, and never copy them on replay',async t=>{
+ const f=await previewFixture(t);
+ await assert.rejects(finishPreviews(f.root,f.directory,f.report,async()=>''),/Published original missing/);
+ await writeFile(f.original,'changed');
+ await assert.rejects(finishPreviews(...f.args),/Original changed/);
+ await writeFile(f.original,f.bytes);
+ assert.equal(await exists(f.thumbnail),true);
+ await finishPreviews(...f.args);await finishPreviews(...f.args);
+ assert.equal((await previewStatus(f.root,f.directory)).status,'cleaned');
+ assert.equal(await exists(f.thumbnail),false);
+ assert.deepEqual(await readFile(f.original),f.bytes);
+ await writeJSON(path.join(f.directory,'report.json'),f.report);
+ const preview=await previewComics(f.root,f.directory);
+ assert.equal(preview.generated,0);assert.equal(preview.images[0].original,images[0].images[0].path);
+});
+
+test('changed previews, unrelated files and mismatched edition evidence are retained',async t=>{
+ const f=await previewFixture(t);
+ const note=path.join(path.dirname(f.thumbnail),'notes.txt');
+ await writeFile(note,'unique review');
+ await assert.rejects(finishPreviews(...f.args),/added, replaced or changed/);
+ assert.equal(await readFile(note,'utf8'),'unique review');
+ assert.equal(await exists(f.thumbnail),true);
+ const g=await previewFixture(t);
+ await writeFile(g.thumbnail,'edited');
+ await assert.rejects(finishPreviews(...g.args),/added, replaced or changed/);
+ assert.equal(await readFile(g.thumbnail,'utf8'),'edited');
+ g.report.manifestHash='changed';
+ await assert.rejects(finishPreviews(...g.args),/evidence does not match/);
 });
 
 test('failed record pushes retain the build and resume without a second content publication',async t=>{

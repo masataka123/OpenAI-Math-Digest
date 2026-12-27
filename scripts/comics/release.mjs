@@ -4,6 +4,8 @@ import path from 'node:path';
 import {hash,readJSON,writeJSON,inside,relative,git,withLock,exists} from './common.mjs';
 import {assertReady,comicDirectory,isComicSupportFile,runDirectory,saveReport} from './pipeline.mjs';
 import {readComicStorage,failComicStorage,finishComicStorage,persistComicCompletion} from './storage.mjs';
+import {finishPreviews} from './preview.mjs';
+import {publicationNote} from './handoff.mjs';
 
 const recordSubject='Record comics publication verification [skip ci]';
 
@@ -129,9 +131,15 @@ export async function publish(root,{run,authorized=false,dryRun=false,waitMs=900
   try{
   await readComicStorage(root,directory,report);
   let target;
+  async function finishStorage(){
+   await finishComicStorage(root,directory,report);
+   // The immutable public receipt must not be rewritten on a preview problem.
+   try{await finishPreviews(root,directory,report,gitCommand);}
+   catch(error){console.warn('確認画像の整理記録は要再確認です。'+error.message);}
+  }
   async function finishRecords(){
    if(target.dedicated)await assertDedicatedHistory(gitCommand,report,runPath,{records:true});
-   report.error=null;report.next='公開確認済み。本人の補足は提供・公開指示を受けて追記。';await saveReport(directory,report);
+   report.error=null;report.next=publicationNote(report);await saveReport(directory,report);
    const staged=(await gitCommand(['diff','--cached','--name-only'])).split('\n').filter(Boolean);if(staged.some(f=>!f.startsWith(runPath+'/')))throw Error('Unexpected staged changes before recording publication.');
    await gitCommand(['add','--',runPath]);const records=(await gitCommand(['diff','--cached','--name-only'])).split('\n').filter(Boolean);
    if(records.length)await gitCommand(['commit','-m',recordSubject]);await gitCommand(['push','origin',target.ref]);
@@ -140,13 +148,13 @@ export async function publish(root,{run,authorized=false,dryRun=false,waitMs=900
    const receipt=await publishedReceipt(directory,report);
    const storage=await readComicStorage(root,directory,report);
    if(dryRun)return {dryRun:true,resume:storage?.status==='cleaned'?'already complete':'record-only push',commit:report.release.commit};
-   if(storage?.status==='cleaned'){await finishComicStorage(root,directory,report);return report;}
+   if(storage?.status==='cleaned'){await finishStorage();return report;}
    if(!await exists(path.join(directory,'publication-receipt.json')))await writeJSON(path.join(directory,'publication-receipt.json'),receipt);
    target=await publicationTarget(root,gitCommand);
    const repo=repository(report.release.repository?'https://github.com/'+report.release.repository:await gitCommand(['remote','get-url','origin']));
    report.release.workflow=await verifyWorkflow(repo,report.release.commit,fetcher);
    const proof=await verifyPublic(root,{run,fetcher,retry:sleep});report.release.lastVerifiedAt=proof.recordedAt;
-   await finishRecords();await finishComicStorage(root,directory,report);return report;
+   await finishRecords();await finishStorage();return report;
   }
   target=await publicationTarget(root,gitCommand);
   const staged=(await gitCommand(['diff','--cached','--name-only'])).split('\n').filter(Boolean);
@@ -187,10 +195,10 @@ export async function publish(root,{run,authorized=false,dryRun=false,waitMs=900
   }
   if(report.release.workflow?.conclusion!=='success')throw Error('Publication is still pending; resume publish with this same run.');
   report.release.workflow=await verifyWorkflow(repo,report.release.commit,fetcher);
-  const proof=await verifyPublic(root,{run,fetcher,retry:sleep});await writeJSON(path.join(directory,'publication-receipt.json'),proof);report.release.verifiedAt=proof.recordedAt;report.release.checks=proof.checks;report.release.lastInvocationMs=Math.round(performance.now()-invocationClock);report.status='published';report.error=null;report.next='公開確認済み。本人の補足は提供・公開指示を受けて追記。';await saveReport(directory,report);
+  const proof=await verifyPublic(root,{run,fetcher,retry:sleep});await writeJSON(path.join(directory,'publication-receipt.json'),proof);report.release.verifiedAt=proof.recordedAt;report.release.checks=proof.checks;report.release.lastInvocationMs=Math.round(performance.now()-invocationClock);report.status='published';report.error=null;report.next=publicationNote(report);await saveReport(directory,report);
   await writeJSON(path.join(directory,'deployment.json'),report.release);
   // One small record-only commit; it never triggers a second site deployment.
-  await finishRecords();await finishComicStorage(root,directory,report);return report;
+  await finishRecords();await finishStorage();return report;
   }catch(error){
    if(!dryRun){report.status=report.release?.verifiedAt?'published':'publication-failed';report.error=error.message;report.next='同じrunで publish --authorized を再実行。完了済みのcommit・pushは再利用する。';try{await failComicStorage(root,directory,report);}catch(storageError){report.storageError=storageError.message;}await saveReport(directory,report);}
    throw error;

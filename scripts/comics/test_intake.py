@@ -22,6 +22,29 @@ class IntakeTest(unittest.TestCase):
         Image.new('RGB', (3, 4), (10, 50, 25)).save(buffer, format='PNG')
         self.png = buffer.getvalue()
 
+    def test_preview_reads_zip_without_extraction_and_never_overwrites(self):
+        source = self.root / 'input.zip'
+        data = io.BytesIO()
+        Image.new('RGB', (1200, 2000), 'green').save(data, 'PNG')
+        with zipfile.ZipFile(source, 'w') as archive:
+            archive.writestr('general/Catalog_071.png', data.getvalue())
+        page = intake.inventory([source])[0]
+        manifest = {'catalogs': [{'catalogId': '071', 'pages': [page, {'reuse': True}]}]}
+        out = self.root / 'preview'
+        out.mkdir()
+        rows = intake.preview(manifest, out)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['source'], page['sha256'])
+        self.assertEqual(list(out.iterdir()), [out / '071-001.jpg'])
+        self.assertFalse(list(self.root.rglob('*.png')))
+        with Image.open(out / '071-001.jpg') as thumbnail:
+            self.assertEqual(thumbnail.size, (972, 1620))
+        with self.assertRaises(FileExistsError):
+            intake.preview(manifest, out)
+        page['sha256'] = 'a' * 64
+        with self.assertRaisesRegex(ValueError, 'source changed'):
+            intake.preview(manifest, out)
+
     def test_zip_ignores_notes_and_finder_metadata_and_orders_pages(self):
         file = self.root / 'input.zip'
         with zipfile.ZipFile(file, 'w') as archive:

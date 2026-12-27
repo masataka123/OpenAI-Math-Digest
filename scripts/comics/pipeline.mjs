@@ -10,6 +10,8 @@ import {catalogIndex} from './catalog-index.mjs';
 import {hash,readJSON,writeJSON,exists,atomic,inside,relative,runtime,command,git,withLock,fingerprint,directoryHash} from './common.mjs';
 import {beginComicStorage,assertEmptyComicStorage,sealComicStorage,failComicStorage,comicStorageSummary} from './storage.mjs';
 import {formatBytes} from '../storage/usage.mjs';
+import {authorNotes} from './handoff.mjs';
+import {previewStatus} from './preview.mjs';
 
 export function runDirectory(root,name){
  if(!name)throw Error('Specify --run NAME (or the saved run directory).');
@@ -77,7 +79,7 @@ export async function plan(root,{run,inputs=[],catalogs=[],edition,prepend=false
    title:known?.title??{ja:normalCat?.title.ja??null,en:cat.titleNeedsReview?null:cat.title.en},targetSourcePaths:old?.targetSourcePaths??(cat.manuscripts.length===1?[cat.manuscripts[0].path]:[])});
  }
  await writeJSON(path.join(directory,'manifest.json'),manifest);await writeJSON(path.join(directory,'runtime.json'),env);
- await atomic(path.join(directory,'HANDOFF.md'),`# 漫画掲載の受付\n\n対象: ${manifest.catalogs.map(e=>e.catalogId).join('・')}\n\nmanifest.json の題名・対象論文・scopeと各画像の reading（対象読者、日付の根拠、制作モデルまたは推定区分）を確認し、準備を実行してください。補足文は自動生成しません。\n\n再開: ${env.node} scripts/comics/run.mjs prepare --run ${JSON.stringify(relative(root,directory))}\n`);
+ await atomic(path.join(directory,'HANDOFF.md'),`# 漫画掲載の受付\n\n対象: ${manifest.catalogs.map(e=>e.catalogId).join('・')}\n\n画像の確認には npm run comics:preview -- --run ${JSON.stringify(relative(root,directory))} を使い、原本を複製しません。\n\nmanifest.json の題名・対象論文・scopeと各画像の reading（対象読者、日付の根拠、制作モデルまたは推定区分）を確認し、準備を実行してください。補足文は自動生成しません。\n\n再開: ${env.node} scripts/comics/run.mjs prepare --run ${JSON.stringify(relative(root,directory))}\n`);
  return {directory,manifest,indexCacheReused:index.cacheReused};
 }
 
@@ -196,7 +198,12 @@ async function saveReport(directory,report){
  const steps=Object.entries(report.steps??{}).map(([name,s])=>`| ${name} | ${s.reused?'reused':s.result?.cacheHit?'cached':s.status} | ${s.durationMs??0} ms |`).join('\n');
  const storage=report.storage,usageRow=(label,value)=>`| ${label} | ${formatBytes(value?.projectBytes)} | ${formatBytes(value?.tmpBytes)} | ${formatBytes(value?.freeBytes)} |`;
  const capacity=storage?`\n## 容量の準備時記録\n\n| 計測時点 | 作業場所全体 | tmp | ディスク空き |\n|---|---:|---:|---:|\n${usageRow('開始前',storage.before)}\n${usageRow('生成後',storage.prepared)}\n\n${(storage.warnings??[]).map(w=>'- '+w+'\n').join('')}\nこのreport.storageは公開記録に含める準備時の値です。整理後の最終値は通常リポジトリの非公開領域 .digest-private/storage/comics/${storage.id}.json に別保存し、statusで表示します。未公開・中断・管理外の出力と検査記録は保持します。\n`:'';
- await atomic(path.join(directory,'HANDOFF.md'),`# 漫画掲載の実行記録\n\n状態: ${report.status}\n\n対象: ${report.catalogIds.join('・')}\n\n| 工程 | 状態 | 実行時間 |\n|---|---|---|\n${steps}\n\n実測は各機械処理の時間です。対象範囲の判断・目視・AIの操作間隔は含みません。\n${capacity}\n次: ${report.next??'report.json を確認'}\n\n再開: ${report.runtime?.node??'node'} scripts/comics/run.mjs prepare --run ${JSON.stringify(report.run)}\n\n${report.error?'失敗: '+report.error+'\n':''}`);
+ const command=report.status==='published'||report.release?.commit?'status':
+  report.status==='awaiting-review'?'serve':report.status==='ready'?'status':'prepare';
+ const testMode=report.steps?.tests?.result?.workspaceTests;
+ const detail=testMode?'Git作業場所のテストは'+(testMode==='reused'?'前回の合格記録を再利用しました。':'今回実行しました。')+'その他のテストは今回実行しました。\n\n':'';
+ const notes=report.routes&&['ready','awaiting-review'].includes(report.status)?authorNotes(report).message+'\n\n':'';
+ await atomic(path.join(directory,'HANDOFF.md'),`# 漫画掲載の実行記録\n\n状態: ${report.status}\n\n対象: ${report.catalogIds.join('・')}\n\n| 工程 | 状態 | 実行時間 |\n|---|---|---|\n${steps}\n\n実測は各機械処理の時間です。対象範囲の判断・目視・AIの操作間隔は含みません。\n${detail}${notes}${capacity}\n次: ${report.next??'report.json を確認'}\n\n${command==='status'?'状態確認':'再開'}: ${report.runtime?.node??'node'} scripts/comics/run.mjs ${command} --run ${JSON.stringify(report.run)}\n\n${report.error?'失敗: '+report.error+'\n':''}`);
 }
 export async function prepare(root,{run}){return withLock(root,async()=>{
  const invocationStarted=new Date().toISOString(),invocationClock=performance.now();
@@ -208,6 +215,8 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
  if(report.release?.commit)throw Error('This run already has a publication commit; resume publish or use verify. Use a new run for new changes.');
  const env=await runtime(root),signature=hash(await readFile(manifestFile));
  if(report.manifestHash&&report.manifestHash!==signature)throw Error('Manifest changed after preparation. Use a new run to preserve its previous evidence.');
+ const preview=await previewStatus(root,directory);
+ if(preview?.status==='prepared')report.previewId=preview.id;
  const storage=await beginComicStorage(root,directory,report,{existing});
  if(storage&&['published','cleaned'].includes(storage.status))throw Error('This managed run is already published. Use a new run for new changes.');
  if(storage){report.dist=storage.dist;report.storage=comicStorageSummary(storage);}
@@ -221,7 +230,7 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
   const failure=results.find(r=>r.status==='rejected');
   if(failure)throw failure.reason;
  }
- async function step(name,key,work,artifacts=[]){const previous=report.steps[name];if(previous?.status==='passed'&&previous.key===key&&(await Promise.all(artifacts.map(exists))).every(Boolean)){previous.reused=true;return previous.result;}
+ async function step(name,key,work,artifacts=[],always=false){const previous=report.steps[name];if(!always&&previous?.status==='passed'&&previous.key===key&&(await Promise.all(artifacts.map(exists))).every(Boolean)){previous.reused=true;return previous.result;}
   const start=performance.now();report.steps[name]={status:'running',key,startedAt:new Date().toISOString()};await flush();
   try{const result=await work();report.steps[name]={...report.steps[name],status:'passed',durationMs:Math.round(performance.now()-start),result,reused:false};await flush();return result;}catch(error){report.steps[name]={...report.steps[name],status:'failed',durationMs:Math.round(performance.now()-start),error:error.message};throw error;}}
  try{
@@ -252,16 +261,20 @@ export async function prepare(root,{run}){return withLock(root,async()=>{
   }
   report.siteFingerprint=signatureSite;report.dist=relative(root,dist);
   await together([
-   step('tests',signatureSite,async()=>{const tests=(await readdir(path.join(root,'scripts'))).filter(f=>f.endsWith('.test.mjs')).map(f=>'scripts/'+f);await command(env.node,['--test',...tests],{root,log:path.join(directory,'tests.log')});return {log:'tests.log'};},[path.join(directory,'tests.log')]),
-   step('image-tests',signatureSite,async()=>{await command(env.python,['-m','unittest','discover','-s','scripts/comics','-p','test_*.py'],{root,log:path.join(directory,'image-tests.log')});return {log:'image-tests.log'};},[path.join(directory,'image-tests.log')]),
-   step('citations',signatureSite,async()=>{await command(env.node,['scripts/sync-citations.mjs','--check'],{root,log:path.join(directory,'citations.log')});return {log:'citations.log'};},[path.join(directory,'citations.log')]),
+   step('tests',signatureSite,async()=>{
+    const {output}=await command(env.node,['scripts/preparation-tests.mjs'],{root,log:path.join(directory,'tests.log')});
+    const summary=JSON.parse(output.trimEnd().split('\n').at(-1).replace(/^Digest tests /,''));
+    return {log:'tests.log',...summary};
+   },[],true),
+   step('image-tests',signatureSite,async()=>{await command(env.python,['-m','unittest','discover','-s','scripts/comics','-p','test_*.py'],{root,log:path.join(directory,'image-tests.log')});return {log:'image-tests.log'};},[path.join(directory,'image-tests.log')],true),
+   step('citations',signatureSite,async()=>{await command(env.node,['scripts/sync-citations.mjs','--check'],{root,log:path.join(directory,'citations.log')});return {log:'citations.log'};},[path.join(directory,'citations.log')],true),
   ]);
   const buildKey=signatureSite;
   if(!storage&&report.steps.build?.result?.outputHash&&await exists(dist)&&await directoryHash(dist)!==report.steps.build.result.outputHash)throw Error('Unregistered build changed. Preserve it and prepare a new run.');
   await step('build',buildKey,async()=>{await assertEmptyComicStorage(root,directory,report);await command(env.node,['node_modules/astro/astro.js','build','--outDir',dist],{root,log:path.join(directory,'build.log')});return {dist:report.dist,outputHash:await directoryHash(dist)};},[path.join(dist,'comics/index.html')]);
   const outputKey=signatureSite+':'+report.steps.build.result.outputHash;
   await together([
-   step('links',outputKey,async()=>{const result=await checkLinks({root:dist});await writeJSON(path.join(directory,'links.json'),result);if(result.errors.length)throw Error(result.errors.slice(0,5).join('\n'));return {pages:result.pages,checked:result.checked};},[path.join(directory,'links.json')]),
+   step('links',outputKey,async()=>{const result=await checkLinks({root:dist});await writeJSON(path.join(directory,'links.json'),result);if(result.errors.length)throw Error(result.errors.slice(0,5).join('\n'));return {pages:result.pages,checked:result.checked};},[path.join(directory,'links.json')],true),
    step('pdf',outputKey+':'+invocationStarted,()=>checkPdfs(root,dist,env.node,path.join(directory,'pdf.log')),[path.join(directory,'pdf.log')])
   ]);
   const built=await inspectBuilt(root,directory,dist);Object.assign(report,built);

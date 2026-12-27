@@ -17,8 +17,8 @@ function metadata(root,directory,report){
 
 export function comicStorageSummary(record){
  if(!record)return undefined;
- const {kind,id,status,dist,bytes,before,prepared,after}=record;
- return {kind,id,status,dist,bytes,before,prepared,after,warnings:[...growthWarnings(before,prepared),...growthWarnings(before,after)]};
+ const {kind,id,status,dist,bytes,commit,before,prepared,after}=record;
+ return {kind,id,status,dist,bytes,...(commit?{commit}:{}),before,prepared,after,warnings:[...growthWarnings(before,prepared),...growthWarnings(before,after)]};
 }
 
 export async function readComicStorage(root,directory,report){

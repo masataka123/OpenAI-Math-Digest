@@ -43,6 +43,12 @@ npm run storage:preserve -- --id review-001 --from /absolute/source --file revie
 
 通常の作業先の `.digest-private/collections` に指定したファイルだけを保存し、SHA-256と保存後の内容を照合する。既存の保存先・リンク・秘密情報の疑いがあるファイルは拒否する。標準は1件8 MiB、合計64 MiBまで。対象外の原本は永続的な原本置き場で確認する。保全失敗・作業中・所有者不明なら整理を保留する。私有領域はGitに追加しない。別媒体のバックアップも確認する。
 
+## 公開準備のテスト
+
+解説版の `catalog:prepare` と漫画版の `comics:prepare` は `scripts/preparation-tests.mjs` を使う。記事・漫画・画像・引用・リンクの検査は毎回行う。作業先、公開の許可、履歴、出力の内容、削除直前の照合も毎回行う。
+
+ローカルで再利用するのは、仮の Git リポジトリで作業場所の挙動を試す `scripts/storage-workspace.test.mjs` の合格記録だけ。容量管理コード、テスト本体、共通処理、依存関係の記録、実行環境、Git 設定を照合する。初回・変更・記録不備・判定不能時は全件実行する。実行中に入力が変化したら停止する。記録は各作業場所の `tmp/preparation-workspace-tests.json` に置き、実行か再利用かは当該回の HANDOFF.md と tests.log で確認する。再検査には準備コマンドの前に `DIGEST_FULL_TESTS=1` を付ける。`npm test` と GitHub Actions は常に全件実行する。
+
 ## 解説版の公開
 
 第2段階は `npm run catalog:prepare -- --catalog NNN` を使う。共有の `dist/` は再利用し、各回の容量や検査結果を `tmp/catalog-preparation/` の HANDOFF.md に残す。数学的確認、PDFの内容照合、画面の目視と必要な再検査も済ませる。
@@ -66,6 +72,10 @@ npm run catalog:release -- verify --run ID
 ## 漫画版の公開
 
 [漫画掲載の手順](../scripts/comics/README.md)で制作を開始する。公開許可後の `comics:publish` が、Actions成功、公開照合、記録の保存と送信を確認して今回の専用出力を整理する。未登録の旧プレビューは自動削除しない。制作時の run 名と容量管理のIDは異なる。整理だけを再試行する時は表示された容量管理のIDを使う。
+
+入稿時の目視には `npm run comics:preview -- --run NAME` を使う。作成した縮小画像は `tmp/runs/comics/preview-<storage-id>/dist/` に限定し、ビルドとは別に登録する。公開・記録送信・ビルド整理を確認後、原本と公開コミットを照合してから共通処理でこの縮小画像だけを整理する。確認画像の変更や別ファイルの混入があれば保留する。確認画像を使わない回にはこの出力はない。
+
+`comics:status` の `storage` はビルド、`previews` は縮小画像の状態。公開済みでも整理が未完了なら、保全資料と照合記録を確認する。ビルド整理済みの回は同じ run の承認済み公開コマンドで再開すれば、追加の送信なしで整理を再試行できる。管理外の確認資料、手元の原本、原典 PDF、編集・目視記録は保持する。
 
 公開処理が中断しても、同じマシンで前のプロセスの終了が確認できれば次の実行でロックを回収する。実行中のロック、所有者が不明なロック、旧形式のロックディレクトリは残して停止する。担当者と作業状況を確認する。
 

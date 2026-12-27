@@ -194,6 +194,14 @@ export async function sealRun(args){
   if(r.sealedAt&&metadata!==undefined&&json(r.metadata)!==json(metadata))refuse('Sealed run metadata cannot be changed.');
   if(['published','cleaned'].includes(r.status))return r;
   const entries=await snapshot(c,r);
+  // Generated previews declare their own inventory. Never adopt an extra
+  // file that appeared in the directory while the generator was running.
+  if(args.expectedFiles){
+   const expected=new Map(args.expectedFiles.map(f=>[f.path,f.sha256]));
+   if(!expected.size||entries.length!==expected.size||expected.size!==args.expectedFiles.length||
+    entries.some(e=>e.type!=='file'||expected.get(e.path)!==e.sha256))
+    refuse('Generated inventory differs; retain all files for review.');
+  }
   if(r.sealedAt){exactEntries(r.entries,entries);if(r.status==='prepared')return r;}
   else{r.entries=entries;r.bytes=entries.filter(e=>e.type==='file').reduce((sum,e)=>sum+e.bytes,0);if(!Number.isSafeInteger(r.bytes))refuse('Managed output is too large to measure safely.');r.sealedAt=now();if(metadata!==undefined)r.metadata=metadata;}
   r.status='prepared';r.prepared=await measure(c.root);delete r.failure;return save(c,loaded,r);

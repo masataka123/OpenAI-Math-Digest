@@ -1,4 +1,4 @@
-import {readFile,writeFile,mkdir,readdir,rename} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
 import {createWriteStream} from 'node:fs';
 import {finished} from 'node:stream/promises';
@@ -46,6 +46,7 @@ export async function runPreparation({catalog,forcePdf=false,browserOutput='tmp/
   const start=performance.now();
   let result,executionError;
   try {result=await run(name,args);}catch(error){executionError=error.message;result={code:1,output:executionError};}
+  if(name==='tests'&&result.code===0)state.workspaceTests=result.output?.match(/Digest tests \{"workspaceTests":"(ran|reused)"/)?.[1];
   steps.push({name,seconds:Number(((performance.now()-start)/1000).toFixed(2)),exitCode:result.code,...(executionError?{error:executionError}:{})});
   await record(state);
   if(result.code!==0&&!allowFailure)throw Error(`${name} failed. ${executionError??`See the ${name}.log file.`}`);
@@ -53,7 +54,7 @@ export async function runPreparation({catalog,forcePdf=false,browserOutput='tmp/
  };
  try {
   await step('citations',['scripts/sync-citations.mjs','--check']);
-  await step('tests',['--test',...((await readdir('scripts')).filter(f=>f.endsWith('.test.mjs')).map(f=>'scripts/'+f))]);
+  await step('tests',['scripts/preparation-tests.mjs']);
   await step('build',['node_modules/astro/astro.js','build']);
   const current=await step('pdf-status',['scripts/build-catalog-pdf.mjs','--check','--catalog',catalog],{allowFailure:true});
   // Validate unexpected failures even when explicit regeneration is requested.

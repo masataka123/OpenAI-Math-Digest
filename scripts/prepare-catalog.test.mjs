@@ -30,6 +30,7 @@ test('current PDF is reused without PDF rendering or a second build; browser ins
  const r=await simulate();
  assert.equal(r.failure,undefined);
  assert.deepEqual(r.names,['citations','tests','build','pdf-status','links','browser']);
+ assert.deepEqual(r.calls.find(call=>call.name==='tests').args,['scripts/preparation-tests.mjs']);
  assert.equal(r.state.pdf,'reused');
  assert.equal(r.state.status,'automated-checks-passed');
  assert.equal(r.state.visualReview,'required');
