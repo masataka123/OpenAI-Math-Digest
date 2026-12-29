@@ -12438,5 +12438,85 @@
       "status": "topics-recorded-not-proof-verified",
       "sourceCommit": "25d68c071b4859f800ddbe07a3d51f37830104d2"
     }
+  },
+  {
+    "id": "catalog-387",
+    "catalogId": "387",
+    "status": "published",
+    "imageLanguage": "ja",
+    "updatedOn": "2026-12-29",
+    "targetSourcePaths": [
+      "preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf"
+    ],
+    "scope": "前作に登場した楕円曲線のL関数で、ゼロになる因子を取り除くと、どんな値が残るでしょうか。院生向けでは、二つの楕円曲線を例に、佐藤–テイト予想と強いBSD予想を見比べます。",
+    "verificationNote": "原稿の主張を紹介するAI生成の漫画です。証明全体の独立検証は行っていません。正確な仮定・結論・出典は原論文でご確認ください。",
+    "original": {
+      "path": "assets/comics/catalog-387/original/Catalog_387.png",
+      "sha256": "b7cbd2c6fe0a523a3ca43404bb4e0659f1eba27ce029373b15a9dfdbc997b0b4"
+    },
+    "originalPages": [
+      {
+        "path": "assets/comics/catalog-387/original/Catalog_387.png",
+        "sha256": "b7cbd2c6fe0a523a3ca43404bb4e0659f1eba27ce029373b15a9dfdbc997b0b4"
+      },
+      {
+        "path": "assets/comics/catalog-387/original/Catalog_387_002.png",
+        "sha256": "2e71590dcfb3bb0122c00271e2595fe758b4c41000e5fd724465b7f6216f72b4"
+      }
+    ],
+    "pages": [
+      {
+        "id": "page-001",
+        "width": 2480,
+        "height": 3508,
+        "webp": "images/comics/catalog-387/v1/page-001.webp",
+        "png": "images/comics/catalog-387/v1/page-001.png",
+        "label": "一般向け",
+        "alt": "カタログ387「数体上のアーベル多様体のBSD予想」を紹介する日本語の漫画",
+        "reading": {
+          "audience": "general",
+          "createdOn": "2026-12-29",
+          "model": "GPT-6.3 Astra"
+        }
+      },
+      {
+        "id": "page-002",
+        "width": 2480,
+        "height": 3508,
+        "webp": "images/comics/catalog-387/v1/page-002.webp",
+        "png": "images/comics/catalog-387/v1/page-002.png",
+        "label": "院生向け",
+        "alt": "カタログ387「数体上のアーベル多様体のBSD予想」を紹介する日本語の漫画",
+        "reading": {
+          "audience": "graduate",
+          "createdOn": "2026-12-29",
+          "model": "GPT-6.3 Astra"
+        }
+      }
+    ],
+    "supplement": {
+      "status": "approved",
+      "author": "岩井雅崇",
+      "receivedOn": "2026-12-29",
+      "text": "BSD予想って、これで終わりじゃなかったのか？ と思ったので、続編も描いた。佐藤–テイト予想も名前を聞いたことがある程度だったので、せっかくなので、その説明も入れることにした。いやー、主定理を理解するのですら難しいのに、証明ってどうやってやるんですかね？ このあたりは、あらゆる分野を網羅的に理解しているAIの方が強いと思う。\n\nちなみに、一般向けも院生向けも難しい。これ、一般向けとか言いつつ院生向けである。一般向けでは、先頭係数が具体的にわかると書いているが、院生向けの6コマ目を見ると、「いや、これ、訳のわからんものがいっぱい出てくるけど、本当にわかるんか？」ってなった。\n\n多分、玉川数などの数論的な量と、L関数の先頭係数という解析的な量がつながるっていうのが面白いんですかね？ いやー、でも、ザ・数論って感じで、多くの知識が要求されるので難しい……。",
+      "links": [
+        {
+          "label": "BSD予想って、これで終わりじゃなかったのか？",
+          "href": "comics/catalog/386/"
+        }
+      ]
+    },
+    "review": {
+      "status": "publication-checks-only",
+      "record": "coordination/comics/runs/ja-20261229-387/HANDOFF.md",
+      "imageSha256": "b7cbd2c6fe0a523a3ca43404bb4e0659f1eba27ce029373b15a9dfdbc997b0b4",
+      "requestedModel": "gpt-6.1-sol",
+      "requestedReasoningEffort": "xhigh"
+    },
+    "scopeRecord": {
+      "basis": "supplied-image-topic-reading",
+      "status": "topics-recorded-not-proof-verified",
+      "sourceCommit": "0364b3e06d1c3b91010358658966a9ae79491f15"
+    }
   }
 ]
