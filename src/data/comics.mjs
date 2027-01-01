@@ -5,7 +5,9 @@ import {catalogs, fields, papers} from './site.mjs';
 // Official bibliography is independent of the usual editions' publication state.
 export function resolveComics(records, normalCatalogs=catalogs, normalPapers=papers, bibliography=official) {
 const result = records.map(entry => {
-  const catalog = bibliography.catalogs.find(item => item.id === entry.catalogId);
+  const current = bibliography.catalogs.find(item => item.id === entry.catalogId);
+  // A later Japanese sequel need not change the bibliography of the translated first installment.
+  const catalog = entry.imageLanguage === 'en' && current?.englishEdition ? current.englishEdition : current;
   if (!catalog) throw new Error(`Missing official catalogue metadata for comic ${entry.catalogId}`);
   const normalCatalog = normalCatalogs.find(item => item.id === entry.catalogId) ?? null;
   const sourceCommit=catalog.sourceCommit??bibliography.sourceCommit;
@@ -15,7 +17,7 @@ const result = records.map(entry => {
       sourceUrl:`https://github.com/openai/math/blob/${sourceCommit}/${manuscript.path}`,
       normalPaperId:normalPaper?.id ?? null};
   });
-  const targetPaths = [...(entry.targetSourcePaths ?? [])];
+  const targetPaths = [...(catalog.targetSourcePaths ?? entry.targetSourcePaths ?? [])];
   for (const id of entry.targetPaperIds ?? []) {
     const paper = normalPapers.find(item => item.id === id);
     if (!paper || !normalCatalog?.paperIds.includes(id)) throw new Error(`Unknown target paper ${id} in comic ${entry.catalogId}`);
